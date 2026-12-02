@@ -39,7 +39,7 @@ dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh 
 <section class="frame tests" id="tests" aria-labelledby="tests-title">
   <h2 class="section-title" id="tests-title">Узнай, что тебе ближе</h2>
   <p class="section-lead">Начни с любой темы. После последнего вопроса сайт подготовит зашифрованную анкету.</p>
-  <p id="availability" class="takeaway" role="status">Опросники откроются после подключения ключа Ксении Геннадьевны.</p><div class="cards" id="cards"></div>
+  <p id="availability" class="takeaway" role="status">Подключаем защищённое прохождение…</p><div class="cards" id="cards"></div>
   <noscript><p>Чтобы открывать опросники и видеть итоги, включи JavaScript в браузере.</p></noscript>
 </section>
 <section class="about" id="about" aria-labelledby="about-title">
@@ -226,7 +226,7 @@ function showQuestion() {
   title.focus();
 }
 
-const publicJwk = null; // Only the verified public key from the recipient belongs here.
+const publicJwk = {"kty":"RSA","n":"tzvCFcOUKJ3QLRpS6Efp9P1YaQqzB7hip7ykS-dPycHfpPsfMD6s4Hb-L39vwXlSIkeXoKYHungxcxZiaYRpVPamWUIdNp5Qg1OybuLvIkTxwytG-9FEop2SomJWyVnGOw1ccy5Xof2meAavafYRfY3DSu9TRcMxXiO_0YLJGij1igmNHKpK8JqeMZVK5H6Dg-koBoTQVNkZA3gK-Tuiguz-pI5OQBF1nx_mfOcazsKa7qxWoHgGzqjFraAV3iBjkIaIPJe60mc2yf_1Crpd3283EbTZu-nBBLthJ7khpzjfK1Ud-KSjM9L64wqMyhxXsFRedB8PNUHmUglRY7vV-9CIEp3Sf0Wr7J4N8pIL3b8Zs9JQ_Ye_9EZU6M1f0CypoVz7-AgYfvJ4Y-g0eRRmKDslw1QoYVGPcxvHQX5azMhPl3oqScELiCLRlys6drCbUWzoeZXIOpvILqKva6wLaoOfRugsq9xWjuOHEC07oInZauy2CsAZ4xQml_m3BBuz","e":"AQAB","alg":"RSA-OAEP-256","ext":true,"key_ops":["encrypt"]}; // Only the verified public key from the recipient belongs here.
 const reportKind = "prof-navigator-report-v1";
 const subtle = globalThis.crypto?.subtle;
 const encoder = new TextEncoder();
@@ -251,7 +251,10 @@ let recipientKey;
 let stage = "question";
 
 async function enableCollection() {
-  if (!publicJwk || !subtle) return;
+  if (!publicJwk || !subtle) {
+    notice.textContent = "Защищённое прохождение сейчас недоступно. Открой сайт в актуальном браузере.";
+    return;
+  }
   try {
     recipientKey = await subtle.importKey("jwk", publicJwk, {name:"RSA-OAEP",hash:"SHA-256"}, false, ["encrypt"]);
     if (recipientKey.algorithm.modulusLength < 3072) throw Error("Key is too short");
