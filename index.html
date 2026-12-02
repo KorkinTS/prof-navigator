@@ -3,148 +3,280 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Проф-Навигатор — профориентация для подростков 14–17 лет с Ксенией Геннадьевной.">
-<meta name="color-scheme" content="dark">
+<meta name="description" content="Четыре самостоятельных опросника по профориентации. Исследуй свои интересы, рабочие привычки и подходящие направления.">
+<meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Проф-Навигатор — профориентация с Ксенией Геннадьевной</title>
+<title>Проф-Навигатор — профориентация онлайн</title>
 <style>
-:root{color-scheme:dark;--bg:#0e1013;--surface:#181b20;--line:#30353d;--text:#f4f4ef;--muted:#b6bcc3;--lime:#dafa79;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--text);font-size:16px;line-height:1.55}a{color:inherit;text-decoration:none}button{font:inherit}button,a,summary{touch-action:manipulation}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:5px}.wrap{width:min(1240px,calc(100% - 88px));margin-inline:auto}
-header .wrap{height:83px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px}.brand{display:inline-flex;align-items:center;gap:12px;font-weight:720;letter-spacing:-.03em}.brand em{font-size:1.15rem;font-style:normal;color:var(--lime)}nav{display:flex;gap:30px;font-size:.95rem;color:var(--muted)}nav a:hover,footer a:hover{color:var(--lime)}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;min-height:585px;gap:2%;padding:45px 0 62px}.eyebrow{font-size:.875rem;letter-spacing:.13em;text-transform:uppercase;font-weight:650;color:var(--lime);margin:0 0 21px}.hero h1{font-size:clamp(3.35rem,6.6vw,7.1rem);letter-spacing:-.085em;line-height:.96;margin:0;font-weight:750}.hero h1 span{display:block;color:var(--lime)}.hero .lead{max-width:31rem;color:var(--muted);font-size:clamp(1.05rem,1.55vw,1.26rem);margin:29px 0 32px}.actions{display:flex;gap:12px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:100px;border:1px solid transparent;background:var(--lime);color:#182008;font-weight:720;padding:10px 24px;cursor:pointer;text-align:center}.button:hover{background:#e8ff9d}.button.secondary{color:var(--text);border-color:#515760;background:transparent}.button.secondary:hover{border-color:var(--lime);color:var(--lime)}
-.art{height:auto;aspect-ratio:1.13;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:28px;background:radial-gradient(ellipse at 51% 49%,#222c21 0%,#191e20 45%,#15191d 71%);border:1px solid #2e352f;isolation:isolate}.art:before{content:"";position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(90deg,transparent 0 31px,#353e38 32px 33px),repeating-linear-gradient(0deg,transparent 0 31px,#353e38 32px 33px);mask-image:radial-gradient(ellipse,#000 20%,transparent 77%)}.dial{position:relative;width:67%;aspect-ratio:1;display:grid;place-items:center;border:1px solid #8b9b6a;border-radius:50%;box-shadow:0 0 50px #c5ff6320,inset 0 0 50px #c5ff6318}.dial:before{content:"";position:absolute;inset:5%;border-radius:50%;background:repeating-conic-gradient(from -.4deg,#a4ae85 0deg .8deg,transparent .8deg 6deg);mask-image:radial-gradient(transparent 65%,#000 65.5% 69%,transparent 70%)}.dial:after{content:"";position:absolute;inset:15%;border-radius:50%;border:1px solid #616f54;background:linear-gradient(90deg,transparent 49.8%,#525e49 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#525e49 50%,transparent 50.2%);z-index:-1}.needle{position:absolute;height:74%;width:30%;transform:rotate(38deg);filter:drop-shadow(0 0 28px #dafa7965)}.needle:before,.needle:after{content:"";position:absolute;width:100%;height:50%;left:0}.needle:before{top:0;background:linear-gradient(90deg,#f3ffb5 49%,#a7cb58 50%);clip-path:polygon(50% 0,99% 100%,50% 88%,1% 100%)}.needle:after{bottom:0;background:linear-gradient(90deg,#526046 49%,#759354 50%);clip-path:polygon(1% 0,50% 12%,99% 0,50% 100%)}.pivot{width:7%;aspect-ratio:1;z-index:2;border-radius:50%;background:#161b14;border:2px solid #e4faad;box-shadow:0 0 0 5px #1e2716aa}.mark{position:absolute;inset:5%;display:grid;place-items:start center;color:#9da789;font-size:clamp(.65rem,1vw,.85rem);letter-spacing:.1em}.mark i{font-style:normal;transform:translateY(-47%);background:#212a21;padding:0 5px}.mark.e{transform:rotate(90deg)}.mark.s{transform:rotate(180deg)}.mark.w{transform:rotate(270deg)}.mark.e i{rotate:-90deg}.mark.s i{rotate:-180deg}.mark.w i{rotate:90deg}
-.intro{border-block:1px solid var(--line);display:grid;grid-template-columns:.75fr 1.25fr;gap:7%;padding:49px 0 51px}.intro h2,.tools h2,.steps h2{font-size:clamp(2rem,4vw,4rem);line-height:1.03;letter-spacing:-.065em;margin:0;font-weight:730}.intro p{font-size:1.1rem;color:var(--muted);margin:0}.intro p+p{margin-top:13px}.tools{padding:68px 0}.tools-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:28px}.tools-head p{margin:0;color:var(--muted);max-width:26rem}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:21px;padding:24px 26px;min-height:151px}.card .tag{font-size:.88rem;color:var(--lime)}.card h3{margin:8px 0 4px;line-height:1.15;letter-spacing:-.025em;font-size:1.37rem}.card p{margin:0;color:var(--muted)}.steps{padding:44px;background:#1a221a;border:1px solid #334333;border-radius:26px;margin-bottom:64px}.step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:27px}.step-grid div{border-top:1px solid #475540;padding-top:14px}.step-grid p{margin:4px 0 0;color:#c0c8b7}footer .wrap{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding:24px 0 35px;color:var(--muted);font-size:.9rem}
-dialog{width:min(540px,calc(100% - 28px));max-height:calc(100% - 28px);border:1px solid #535e4d;border-radius:24px;padding:29px;background:#191e20;color:var(--text)}dialog::backdrop{background:#07090de0}dialog h2{letter-spacing:-.05em;line-height:1.12;margin:7px 38px 13px 0;font-size:clamp(1.5rem,5vw,2.1rem)}dialog p{margin:0 0 15px;color:var(--muted)}.close{position:absolute;right:13px;top:13px;width:40px;height:40px;background:transparent;border:1px solid var(--line);border-radius:50%;color:var(--text);cursor:pointer;font-size:1.35rem}.options{display:grid;gap:8px;margin:17px 0}.option{display:flex;align-items:center;gap:12px;border:1px solid #42494f;border-radius:11px;padding:10px 13px;cursor:pointer}.option:has(:checked){border-color:var(--lime);background:#252e21}.option:focus-within{outline:1px solid var(--lime)}input{accent-color:var(--lime);width:18px;height:18px;margin:0}[hidden]{display:none!important}.button:disabled{opacity:.45;cursor:default}#demo-progress{width:100%;accent-color:var(--lime);margin-top:4px}#demo-actions{margin-top:20px}
-@media(max-width:850px){.wrap{width:calc(100% - 48px)}.hero{min-height:unset;padding:60px 0 50px;gap:20px}.hero h1{font-size:clamp(2.8rem,8vw,5rem)}.hero .lead{margin:20px 0}.art{aspect-ratio:1}.steps{padding:28px}}
-@media(max-width:620px){.wrap{width:calc(100% - 34px)}header .wrap{height:66px}nav{gap:13px;font-size:.88rem}.hero{grid-template-columns:1fr;padding:48px 0 38px;gap:28px}.hero h1{font-size:clamp(3rem,12.5vw,5rem)}.art{aspect-ratio:1.28}.dial{width:57%}.intro{grid-template-columns:1fr;gap:17px;padding:34px 0}.tools{padding:46px 0}.tools-head{display:block}.tools-head p{margin-top:13px}.cards,.step-grid{grid-template-columns:1fr}.steps{padding:24px;margin-bottom:42px}.step-grid{gap:15px}footer .wrap{flex-direction:column}.button{padding-inline:19px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{color:#1d1d1f;background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--muted:#555861;--blue:#065dcc;--line:#dedfe6;--surface:#f5f5f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}body{margin:0;font-size:16px;line-height:1.55}button,a,input{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0758d1;outline-offset:4px}[hidden]{display:none!important}.frame{width:min(1120px,calc(100% - 56px));margin-inline:auto}
+header{position:sticky;z-index:5;top:0;background:#ffffffec;backdrop-filter:blur(18px);border-bottom:1px solid #ececf0}.nav{height:61px;display:flex;align-items:center;justify-content:space-between;gap:14px}.wordmark{display:flex;align-items:center;gap:10px;font-weight:720;letter-spacing:-.03em}.brandmark{display:grid;place-items:center;width:25px;height:25px;border:1.5px solid #1d1d1f;border-radius:50%}.brandmark:before{content:"";width:10px;height:16px;background:#1d1d1f;clip-path:polygon(50% 0,100% 100%,50% 72%,0 100%);transform:rotate(38deg)}nav{display:flex;gap:26px;font-size:.94rem}nav a:hover,footer a:hover{color:var(--blue)}
+.hero{padding-top:78px;background:radial-gradient(ellipse at 50% 85%,#dce7fe 0%,#edf1fc 37%,#fff 70%);text-align:center;overflow:hidden}.hero h1{font-size:clamp(3.55rem,8vw,7.3rem);line-height:.96;font-weight:750;letter-spacing:-.085em;margin:0 auto 20px;max-width:970px}.hero h1 span{display:block;color:#164cb3}.hero p{margin:0 auto 26px;max-width:560px;font-size:clamp(1.05rem,2.1vw,1.35rem);line-height:1.45;color:#464c60}.button{display:inline-flex;min-height:47px;align-items:center;justify-content:center;gap:7px;border-radius:999px;border:1px solid transparent;padding:8px 22px;background:var(--blue);color:#fff;font-weight:650;cursor:pointer}.button:hover{background:#074eaa}.button.secondary{color:#1d1d1f;background:#fff;border-color:#cdd0d9}.button.secondary:hover{background:#f0f3fa}.button:disabled{opacity:.42;cursor:default}
+.scene{height:clamp(230px,36vw,410px);width:min(740px,100%);position:relative;margin:18px auto 0;isolation:isolate}.scene:before{content:"";position:absolute;inset:13% 0 0;background:radial-gradient(ellipse at 50% 48%,#759bf581,transparent 58%);filter:blur(20px);z-index:-1}.track{position:absolute;left:50%;top:51%;width:81%;height:43%;transform:translate(-50%,-50%) rotate(-18deg);border:1px solid #7497e6;border-radius:50%;box-shadow:0 10px 24px #87a7e44d,inset 0 0 16px #fff8}.track.second{width:91%;height:51%;transform:translate(-50%,-50%) rotate(18deg);border-color:#a6a2d4}.track.third{width:64%;height:32%;transform:translate(-50%,-50%) rotate(-18deg);border-color:#a9bdeb}.sphere{position:absolute;border-radius:50%;z-index:1}.sphere.big{width:46%;aspect-ratio:1;left:27%;top:48%;transform:translateY(-50%);background:radial-gradient(ellipse at 31% 21%,#fff 0%,#eff4ff 17%,#abc0ff 35%,#5982d8 57%,#274caa 72%,#142b66 91%);box-shadow:inset -12px -14px 35px #0f246f5c,0 25px 65px #3558b345}.sphere.big:after{content:"";position:absolute;inset:15%;border-radius:50%;border:1px solid #d5e0ff88;background:radial-gradient(circle,#fff 0 3%,transparent 4%),linear-gradient(90deg,transparent 49.7%,#d5e0ff65 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.7%,#d5e0ff65 50%,transparent 50.3%);box-shadow:inset 0 0 30px #f7fbff44}.pointer{position:absolute;inset:26% 40%;background:linear-gradient(90deg,#fff 0 49.8%,#bbd0ff 50%);clip-path:polygon(50% 0,100% 100%,50% 74%,0 100%);transform:rotate(38deg);z-index:2;filter:drop-shadow(0 7px 8px #173a8e55)}.sphere.small{width:9%;aspect-ratio:1;left:79%;top:36%;background:radial-gradient(circle at 30% 28%,#fff,#d5c9ff 28%,#8173c4 76%);box-shadow:0 12px 25px #8871c84d}.sphere.tiny{width:4%;aspect-ratio:1;left:15%;top:62%;background:radial-gradient(circle at 27% 28%,#fff,#bcd4ff 33%,#6284cd 78%)}
+.tests{padding:71px 0}.section-title{font-size:clamp(2.4rem,5.6vw,4.7rem);line-height:1.01;font-weight:740;letter-spacing:-.075em;margin:0 0 12px}.section-lead{color:var(--muted);max-width:670px;margin:0 0 28px;font-size:1.1rem}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{--tint:#edf3ff;--tone:#245bb5;background:var(--tint);position:relative;display:flex;align-items:flex-start;flex-direction:column;isolation:isolate;overflow:hidden;border-radius:27px;padding:31px;min-height:278px}.card:nth-child(2){--tint:#f5effd;--tone:#6f4a91}.card:nth-child(3){--tint:#eaf6f0;--tone:#296653}.card:nth-child(4){--tint:#fdf1e8;--tone:#8e5235}.card h3{margin:6px 0 7px;font-size:clamp(1.6rem,3vw,2.65rem);letter-spacing:-.065em;line-height:1.08;max-width:87%}.card p{margin:0 0 22px;color:#42454e;max-width:28ch}.card .meta{font-size:.875rem;font-weight:700;color:var(--tone)}.card .button{margin-top:auto;color:#1d1d1f;background:#fffffff0;border-color:#9c9cac4a}.card .button:hover{background:#fff;border-color:var(--tone)}.motif{position:absolute;z-index:-1;right:-43px;bottom:-75px;width:240px;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 10px,currentColor 11px 12px,transparent 13px 20px);color:var(--tone);opacity:.28;mask-image:linear-gradient(130deg,transparent 18%,#000 73%)}.card:nth-child(2) .motif{border-radius:32%;transform:rotate(-25deg);background:repeating-linear-gradient(45deg,transparent 0 12px,currentColor 13px 14px,transparent 15px 20px)}.card:nth-child(3) .motif{background:repeating-conic-gradient(currentColor 0deg 1deg,transparent 1deg 13deg)}.card:nth-child(4) .motif{background:radial-gradient(currentColor 1.5px,transparent 2.5px) 0 0/16px 16px}
+.about{background:var(--surface);padding:58px 0}.about .frame{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:start}.about h2{font-size:clamp(1.8rem,3.8vw,3rem);line-height:1.1;letter-spacing:-.06em;margin:0}.about p{margin:0;color:var(--muted);font-size:1.05rem}.about p+p{margin-top:11px}footer{background:var(--surface);color:var(--muted);font-size:.91rem}footer .frame{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:21px 0 27px}
+dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid #d9deeb;border-radius:26px;padding:32px;background:#fff;color:#1d1d1f;box-shadow:0 24px 80px #15233d3b}dialog::backdrop{background:#14244061;backdrop-filter:blur(5px)}.close{position:absolute;top:16px;right:16px;border:0;border-radius:50%;background:#eef1f7;color:#24324d;font:700 1.45rem/1 system-ui;width:42px;height:42px;cursor:pointer}.close:hover{background:#e2e8f4}.quiz-name{margin:0 48px 3px 0;color:var(--blue);font-size:.93rem;font-weight:700}#quiz-title{line-height:1.1;letter-spacing:-.05em;font-size:clamp(1.65rem,5vw,2.6rem);margin:7px 32px 13px 0}#quiz-note{margin:0 0 15px;color:var(--muted)}progress{display:block;width:100%;height:8px;border:0;border-radius:999px;overflow:hidden;accent-color:var(--blue);background:#dce7fa}progress::-webkit-progress-bar{background:#dce7fa}progress::-webkit-progress-value{background:var(--blue);border-radius:999px}.options{display:grid;gap:7px;margin-top:17px}.option{display:flex;align-items:center;gap:11px;cursor:pointer;border:1px solid var(--line);background:#fafbfe;border-radius:12px;padding:9px 13px}.option:has(:checked){background:#eaf2ff;border-color:#3e78d0}.option:focus-within{outline:2px solid #3e78d0;outline-offset:2px}.option input{margin:0;width:17px;height:17px;accent-color:var(--blue)}.quiz-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:9px;margin-top:20px}.scores{display:grid;gap:9px;margin:15px 0 0;padding:0;list-style:none}.scores li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:center}.scores small{color:var(--muted);font-size:.88rem}.scores meter{width:100%;height:12px;grid-column:1/-1;accent-color:var(--blue)}meter::-webkit-meter-bar{background:#e9edf7;border:0}meter::-webkit-meter-optimum-value{background:linear-gradient(90deg,#4075d9,#1255c4);border-radius:12px}.takeaway{margin:14px 0 0;padding:10px 13px;border-radius:12px;background:#eef4ff;color:#203a69}
+@media(min-width:1450px){.hero{padding-top:91px}}@media(max-width:680px){.frame{width:calc(100% - 32px)}.hero{padding-top:52px}.hero h1{font-size:clamp(2.9rem,11vw,5rem);letter-spacing:-.075em}.hero p{max-width:25rem}.scene{height:clamp(165px,48vw,248px);margin-top:25px}.tests{padding:49px 0}.cards,.about .frame{grid-template-columns:1fr}.card{min-height:218px;padding:24px}.card h3{max-width:100%}.about{padding:37px 0}.about .frame{gap:12px}nav{gap:13px;font-size:.87rem}.nav{height:56px}.wordmark{font-size:.94rem}.brandmark{width:22px;height:22px}.brandmark:before{width:9px;height:14px}dialog{padding:24px 19px}.close{top:12px;right:12px}}
+@media(max-width:345px){nav a:last-child{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body id="top">
-<header><div class="wrap"><a class="brand" href="#top"><em aria-hidden="true">✦</em> Проф-Навигатор</a><nav aria-label="Основное меню"><a href="#tests">Методики</a><a href="#process">Как это работает</a></nav></div></header>
-<main class="wrap">
+<header><div class="frame nav"><a class="wordmark" href="#top"><span class="brandmark" aria-hidden="true"></span>Проф-Навигатор</a><nav aria-label="Основное меню"><a href="#tests">Опросники</a><a href="#about">О проекте</a></nav></div></header>
+<main>
 <section class="hero" aria-labelledby="main-title">
-  <div>
-    <p class="eyebrow">Профориентация · 14–17 лет</p>
-    <h1 id="main-title">Найди своё <span>направление.</span></h1>
-    <p class="lead">Что тебе интересно, что даётся легко и какие профессии стоит попробовать? Разберёмся вместе с Ксенией Геннадьевной.</p>
-    <div class="actions"><a class="button" href="#tests">Смотреть методики</a><button type="button" class="button secondary" id="open-demo">Попробовать демо</button></div>
-  </div>
-  <div class="art" aria-hidden="true"><div class="dial"><span class="mark"><i>С</i></span><span class="mark e"><i>В</i></span><span class="mark s"><i>Ю</i></span><span class="mark w"><i>З</i></span><span class="needle"></span><span class="pivot"></span></div></div>
-</section>
-<section class="intro" aria-labelledby="intro-title">
-  <h2 id="intro-title">Будущее можно исследовать</h2>
-  <div><p>«Проф-Навигатор» — программа профориентации для подростков 14–17 лет. Здесь можно без давления и «правильных ответов» посмотреть, какие сферы тебе подходят.</p><p>Я помогу заметить, что тебе интересно и что получается. Ты можешь спорить, задавать вопросы и менять мнение. Какое направление выбрать, решаешь ты.</p></div>
-</section>
-<section class="tools" id="tests" aria-labelledby="tests-title">
-  <div class="tools-head"><h2 id="tests-title">Четыре методики</h2><p id="study-pending">Ксения Геннадьевна пока подключает опросники. Попробовать интерфейс можно в демо.</p><div id="study-ready" hidden><a class="button" id="study-link" data-study-url="" rel="noreferrer">Начать опросники на PsyTests</a></div></div>
-  <div class="cards">
-    <article class="card"><span class="tag">Интересы и профессии</span><h3>Тест по модели Голланда</h3><p>Какие задачи и рабочая среда тебе ближе.</p></article>
-    <article class="card"><span class="tag">Любимые занятия</span><h3>Опросник профессиональных склонностей</h3><p>Какие виды деятельности ты чаще выбираешь.</p></article>
-    <article class="card"><span class="tag">Темы для исследования</span><h3>Карта интересов Голомштока</h3><p>Какие предметы, увлечения и сферы хочется изучить глубже.</p></article>
-    <article class="card"><span class="tag">Самонаблюдение</span><h3>Семь качеств личности</h3><p>Как ты описываешь свои привычки и подход к разным ситуациям.</p></article>
+  <div class="frame">
+    <h1 id="main-title">Будущее начинается <span>с любопытства.</span></h1>
+    <p>Четыре опросника для тех, кто хочет лучше понять свои интересы и выбрать, что попробовать дальше.</p>
+    <a class="button" href="#tests">Выбрать опросник</a>
+    <div class="scene" aria-hidden="true"><div class="track"></div><div class="track second"></div><div class="track third"></div><div class="sphere big"><div class="pointer"></div></div><div class="sphere small"></div><div class="sphere tiny"></div></div>
   </div>
 </section>
-<section class="steps" id="process" aria-labelledby="process-title">
-  <h2 id="process-title">Как будет проходить работа</h2>
-  <div class="step-grid">
-    <div><strong>Ответь на вопросы</strong><p>Выбирай варианты, которые действительно тебе подходят.</p></div>
-    <div><strong>Ответы увидит специалист</strong><p>Передай бланк с ответами Ксении Геннадьевне через PsyTests. Она откроет его в своём кабинете.</p></div>
-    <div><strong>Получи личный отчёт</strong><p>Ксения Геннадьевна сама разберёт ответы и передаст тебе отчёт лично. На встрече можно обсудить, что попробовать дальше.</p></div>
+<section class="frame tests" id="tests" aria-labelledby="tests-title">
+  <h2 class="section-title" id="tests-title">Узнай, что тебе ближе</h2>
+  <p class="section-lead">Начни с любой темы. После последнего вопроса появится краткий итог.</p>
+  <div class="cards" id="cards"></div>
+  <noscript><p>Чтобы открывать опросники и видеть итоги, включи JavaScript в браузере.</p></noscript>
+</section>
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="frame">
+    <h2 id="about-title">Четыре способа узнать себя</h2>
+    <div><p>Опросники подходят для самостоятельного знакомства с профориентацией. Итог можно использовать, чтобы выбрать проект, кружок или пробное занятие.</p><p>Здесь не нужны имя и регистрация. Опросники считают итог в браузере и очищают ответы при закрытии.</p></div>
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span>Проф-Навигатор · Ксения Геннадьевна</span><a href="#top">К началу страницы</a></div></footer>
-<dialog id="demo" aria-labelledby="demo-title">
-  <button type="button" class="close" id="close-demo" aria-label="Закрыть демо">×</button>
-  <p class="eyebrow" id="demo-status">Демо</p>
-  <h2 id="demo-title" tabindex="-1"></h2>
-  <p id="demo-note"></p>
-  <progress id="demo-progress" aria-label="Ход прохождения"></progress>
-  <div class="options" id="demo-options" role="group" aria-labelledby="demo-title"></div>
-  <div class="actions" id="demo-actions"><button type="button" class="button secondary" id="demo-back">Назад</button><button type="button" class="button" id="demo-next">Дальше</button></div>
+<footer><div class="frame"><span>Проф-Навигатор</span><a href="#top">К началу страницы</a></div></footer>
+<dialog id="quiz" aria-labelledby="quiz-title" aria-describedby="quiz-note">
+  <button type="button" class="close" id="close" aria-label="Закрыть опросник">×</button>
+  <p class="quiz-name" id="quiz-name"></p>
+  <h2 id="quiz-title" tabindex="-1"></h2>
+  <p id="quiz-note"></p>
+  <progress id="quiz-progress" aria-label="Ход прохождения"></progress>
+  <div class="options" id="choices" role="group" aria-labelledby="quiz-title"></div>
+  <ol class="scores" id="scores" aria-label="Оценки по темам" hidden></ol>
+  <p class="takeaway" id="takeaway" hidden></p>
+  <div class="quiz-actions">
+    <button type="button" class="button secondary" id="back">Назад</button>
+    <button type="button" class="button" id="next">Дальше</button>
+  </div>
 </dialog>
 <script>
-const prompts = [
-  ["Какой проект ты бы выбрал?", ["Собрать и испытать устройство", "Придумать оформление для события", "Помочь команде договориться"]],
-  ["Что тебе хочется попробовать?", ["Разобраться, как устроена программа", "Записать короткий подкаст", "Организовать встречу или мероприятие"]],
-  ["Что тебе приятнее в конце проекта?", ["Увидеть, что идея заработала", "Показать результат другим", "Понять, что кому-то помог"]]
+const interestScale = ["Совсем не хочется", "Скорее не хочется", "Пока не знаю", "Скорее хочется", "Очень хочется"];
+const frequencyScale = ["Почти никогда", "Редко", "Иногда", "Часто", "Почти всегда"];
+const quizzes = [
+  {
+    title: "Твой профиль интересов",
+    category: "Шесть направлений модели Голланда",
+    description: "Узнай, какая рабочая среда тебя привлекает.",
+    prompt: "Насколько тебе хочется попробовать это занятие?",
+    scale: interestScale,
+    dimensions: [
+      ["Практика", "собери простое устройство или сделай вещь своими руками", "Настроить датчик, который включает свет при движении.", "Сделать устойчивую подставку из реек или картона."],
+      ["Исследование", "поставь простой эксперимент и сравни результаты", "Проверить, при каком освещении ростки тянутся быстрее.", "Разобраться, почему один способ поиска находит нужную информацию быстрее другого."],
+      ["Творчество", "придумай оформление для небольшого проекта", "Оформить афишу для вымышленного музыкального фестиваля.", "Собрать из звуков короткую заставку для подкаста."],
+      ["Помощь людям", "проведи небольшое занятие по теме, которую знаешь", "Объяснить новичку правила игры и помочь сделать первые ходы.", "Подготовить подсказки для ребят, которые впервые пришли в кружок."],
+      ["Инициатива", "предложи команде идею и собери отклики", "Представить одноклассникам идею нового клуба и пригласить их участвовать.", "Договориться с двумя командами о совместном школьном событии."],
+      ["Порядок", "составь понятный план и проверь, что ничего не упущено", "Наладить хранение файлов большого проекта, чтобы команда находила нужную версию.", "Составить таблицу инвентаря для кружка и сверить записи с вещами."]
+    ]
+  },
+  {
+    title: "Чем хочется заниматься",
+    category: "Профессиональные склонности",
+    description: "Сравни рабочие задачи, которые могут тебе подойти.",
+    prompt: "Насколько тебе хочется взять на себя такую задачу?",
+    scale: interestScale,
+    dimensions: [
+      ["Создавать", "выбери маленький проект, который закончится готовой вещью", "Превратить идею в макет, который можно показать или испытать.", "Сделать первую версию игры или экспоната для выставки."],
+      ["Разбираться", "выбери вопрос и проверь несколько возможных объяснений", "Выяснить, почему у двух похожих проектов получились разные результаты.", "Найти, на каком этапе возникает ошибка в длинной цепочке действий."],
+      ["Объяснять", "попробуй научить кого-то одному конкретному навыку", "Придумать, как объяснить сложную тему через знакомый пример.", "Провести короткое занятие и помочь каждому попробовать новое."],
+      ["Координировать", "возьми на себя расписание небольшого группового проекта", "Распределить работу на неделю так, чтобы никто не ждал чужой части.", "Подготовить план события и собрать команду на репетицию."],
+      ["Улучшать", "попроси человека попробовать твою идею и доработай один неудобный шаг", "Посмотреть, где люди спотыкаются в инструкции, и упростить эти места.", "Доработать уже работающую вещь после нескольких проб."]
+    ]
+  },
+  {
+    title: "Карта твоих увлечений",
+    category: "Сферы интересов",
+    description: "Найди темы для первого кружка, проекта или пробы.",
+    prompt: "Насколько тебе интересно заняться этим в свободное время?",
+    scale: interestScale,
+    dimensions: [
+      ["Технологии", "сделай простую веб-страницу или попробуй собрать электронный проект", "Сделать мини-сайт о любимом занятии.", "Понять, как телефон определяет наклон и поворот."],
+      ["Наука и природа", "понаблюдай за чем-то в природе и запиши закономерности", "Составить карту птиц, которых можно увидеть рядом с домом.", "Сравнить способы очистки воды на безопасной модели."],
+      ["Дизайн и медиа", "сделай небольшой визуальный или аудиопроект", "Снять минутное видео, в котором история понятна без слов.", "Собрать серию иллюстраций в едином стиле."],
+      ["Люди и общество", "возьми короткое интервью или найди школьный волонтёрский проект", "Расспросить людей, чего им не хватает в вашем районе.", "Придумать удобную памятку для новых учеников."],
+      ["Бизнес и организация", "посчитай ресурсы для небольшой ярмарки или встречи", "Распланировать бюджет и задачи команды для школьной ярмарки.", "Придумать небольшое мероприятие и понять, кому оно пригодится."],
+      ["Движение и здоровье", "придумай и проведи понятную разминку для себя или команды", "Подобрать несколько упражнений для разминки перед командной игрой.", "Собрать маршрут для прогулки с разным уровнем нагрузки."]
+    ]
+  },
+  {
+    title: "Твои рабочие привычки",
+    category: "Семь качеств в повседневных ситуациях",
+    description: "Посмотри, какие привычки помогают тебе в учёбе и проектах.",
+    prompt: "Как часто это похоже на тебя?",
+    scale: frequencyScale,
+    dimensions: [
+      ["Любопытство", "выбери вопрос и проверь ответ на практике", "Если замечаю что-то неожиданное, ищу этому объяснение.", "Сравниваю несколько способов решения, чтобы понять, чем они отличаются."],
+      ["Самостоятельность", "выбери посильную задачу и сам реши, с чего начать", "Приступаю к понятной задаче без напоминания.", "Пробую первый способ самостоятельно и обращаюсь за помощью, если застреваю."],
+      ["Настойчивость", "вернись к сложной задаче и попробуй один новый подход", "После неудачной попытки выделяю время попробовать иначе.", "Возвращаюсь к делу после перерыва, если с первого раза не получилось."],
+      ["Гибкость", "сделай запасной план для проекта, в котором могут поменяться условия", "Когда условия меняются, перестраиваю план.", "Могу отказаться от своей идеи, если появляется способ получше."],
+      ["Сотрудничество", "попробуй взять совместную задачу с понятным распределением ролей", "Спрашиваю участников команды, какая роль им удобна.", "При разногласии стараюсь понять, что важно каждому."],
+      ["Организованность", "разбей ближайшее дело на три понятных шага", "Перед большим заданием продумываю, какие шаги нужны.", "Перед сдачей проверяю, что все части работы на месте."],
+      ["Инициативность", "предложи одно изменение, которое сделает общее дело удобнее", "Предлагаю идею, когда вижу возможность улучшить общее дело.", "Если обсуждение зашло в тупик, предлагаю конкретный следующий шаг."]
+    ]
+  }
 ];
 const byId = id => document.getElementById(id);
-const studyLink = byId("study-link");
-const commonStudy = /^https:\/\/psytests\.org\/study\.html\?b=[a-zA-Z0-9_-]+$/;
-const studyUrl = studyLink.dataset.studyUrl.trim();
-if (commonStudy.test(studyUrl)) {
-  studyLink.href = studyUrl;
-  byId("study-pending").hidden = true;
-  byId("study-ready").hidden = false;
+const dialog = byId("quiz");
+const quizName = byId("quiz-name");
+const title = byId("quiz-title");
+const note = byId("quiz-note");
+const progress = byId("quiz-progress");
+const choices = byId("choices");
+const scores = byId("scores");
+const takeaway = byId("takeaway");
+const back = byId("back");
+const next = byId("next");
+let active;
+let questions = [];
+let answers = [];
+let position = 0;
+
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  if (className) node.className = className;
+  return node;
 }
 
-const dialog = byId("demo");
-const title = byId("demo-title");
-const status = byId("demo-status");
-const note = byId("demo-note");
-const progress = byId("demo-progress");
-const options = byId("demo-options");
-const back = byId("demo-back");
-const next = byId("demo-next");
-let step = 0;
-let picks = [];
+for (const quiz of quizzes) {
+  const card = element("article", "", "card");
+  const count = quiz.dimensions.reduce((total, [, , ...items]) => total + items.length, 0);
+  const start = element("button", "Начать", "button");
+  start.type = "button";
+  start.setAttribute("aria-label", "Начать опросник «" + quiz.title + "»");
+  start.addEventListener("click", () => startQuiz(quiz));
+  const motif = element("div", "", "motif");
+  motif.setAttribute("aria-hidden", "true");
+  card.append(
+    element("span", quiz.category + " · " + count + " вопросов", "meta"),
+    element("h3", quiz.title),
+    element("p", quiz.description),
+    start,
+    motif
+  );
+  byId("cards").append(card);
+}
 
-function showStep() {
-  const complete = step === prompts.length;
-  status.textContent = complete ? "Демо завершено" : "Демо · " + (step + 1) + " из " + prompts.length;
-  title.textContent = complete ? "Спасибо за ответы!" : prompts[step][0];
-  note.textContent = complete ? "Ты прошёл пробный опрос. Ответы не сохранялись и никуда не отправлялись." : "Это пример интерфейса. Здесь не нужны имя и фамилия.";
-  progress.max = prompts.length;
-  progress.value = complete ? prompts.length : step + 1;
-  options.replaceChildren();
-  if (!complete) {
-    prompts[step][1].forEach((label, index) => {
-      const row = document.createElement("label");
-      row.className = "option";
-      const field = document.createElement("input");
-      field.type = "radio";
-      field.name = "demo-option";
-      field.checked = picks[step] === index;
-      field.addEventListener("change", () => {
-        picks[step] = index;
-        next.disabled = false;
-      });
-      row.append(field, document.createTextNode(label));
-      options.append(row);
+function startQuiz(quiz) {
+  active = quiz;
+  const questionCount = Math.max(...quiz.dimensions.map(dimension => dimension.length - 2));
+  questions = [];
+  for (let round = 0; round < questionCount; round++) {
+    quiz.dimensions.forEach((dimension, index) => {
+      const text = dimension[round + 2];
+      if (text) questions.push({ text, index });
     });
   }
-  back.hidden = complete || step === 0;
-  next.textContent = complete ? "Закрыть" : step === prompts.length - 1 ? "Завершить демо" : "Дальше";
-  next.disabled = !complete && picks[step] === undefined;
+  answers = [];
+  position = 0;
+  dialog.showModal();
+  showQuestion();
+}
+
+function showQuestion() {
+  quizName.textContent = active.title;
+  title.textContent = questions[position].text;
+  note.textContent = (position + 1) + " из " + questions.length + " · " + active.prompt;
+  progress.max = questions.length;
+  progress.value = position + 1;
+  progress.hidden = false;
+  choices.hidden = false;
+  scores.hidden = true;
+  takeaway.hidden = true;
+  choices.replaceChildren();
+  active.scale.forEach((label, value) => {
+    const row = element("label", "", "option");
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "quiz-choice";
+    radio.checked = answers[position] === value;
+    radio.addEventListener("change", () => {
+      answers[position] = value;
+      next.disabled = false;
+    });
+    row.append(radio, document.createTextNode(label));
+    choices.append(row);
+  });
+  back.hidden = position === 0;
+  next.textContent = position === questions.length - 1 ? "Показать итог" : "Дальше";
+  next.disabled = answers[position] === undefined;
   title.focus();
 }
 
-byId("open-demo").addEventListener("click", () => {
-  step = 0;
-  picks = [];
-  dialog.showModal();
-  showStep();
-});
-back.addEventListener("click", () => {
-  step -= 1;
-  showStep();
-});
+function showResult() {
+  const totals = active.dimensions.map(([label, hint, ...items]) => ({ label, hint, raw: 0, max: items.length * 4 }));
+  questions.forEach(({ index }, i) => { totals[index].raw += answers[i]; });
+  totals.forEach(total => { total.value = total.raw / total.max; });
+  totals.sort((a, b) => b.value - a.value);
+  const top = totals[0];
+  const leaders = totals.filter(item => item.value === top.value);
+  const noPreference = top.value <= 0.5;
+  title.textContent = "Твой итог";
+  note.textContent = noPreference
+    ? "По ответам пока не выделилось направление. Можно начать с небольшой пробы и посмотреть, что захочется продолжить."
+    : leaders.length === totals.length
+      ? "Ты оценил все темы одинаково. Выбери одну для пробы, а затем сравни её с другой."
+      : "У тебя выше всего " + new Intl.ListFormat("ru").format(leaders.map(item => "«" + item.label.toLowerCase() + "»")) + ".";
+  takeaway.textContent = !noPreference && leaders.length === 1
+    ? "Что попробовать дальше — " + top.hint + "."
+    : "Выбери одно занятие на 30 минут. После него отметь, что понравилось и что захотелось изменить.";
+  takeaway.hidden = false;
+  scores.replaceChildren();
+  for (const total of totals) {
+    const meter = document.createElement("meter");
+    meter.min = 0;
+    meter.max = total.max;
+    meter.value = total.raw;
+    meter.setAttribute("aria-label", total.label);
+    const line = document.createElement("li");
+    line.append(element("span", total.label), element("small", total.raw + " из " + total.max), meter);
+    scores.append(line);
+  }
+  progress.hidden = true;
+  choices.replaceChildren();
+  choices.hidden = true;
+  scores.hidden = false;
+  back.hidden = false;
+  next.textContent = "К опросникам";
+  title.focus();
+  dialog.scrollTop = 0;
+}
+
 next.addEventListener("click", () => {
-  if (step === prompts.length) {
+  if (position === questions.length) {
     dialog.close();
     return;
   }
-  step += 1;
-  if (step === prompts.length) picks = [];
-  showStep();
+  if (answers[position] === undefined) return;
+  position += 1;
+  if (position === questions.length) showResult();
+  else showQuestion();
 });
-byId("close-demo").addEventListener("click", () => dialog.close());
+back.addEventListener("click", () => {
+  if (position === 0) return;
+  position -= 1;
+  showQuestion();
+});
+byId("close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("close", () => {
-  picks = [];
-  options.replaceChildren();
+  active = undefined;
+  position = 0;
+  questions = [];
+  answers = [];
+  scores.replaceChildren();
+  choices.replaceChildren();
+  note.textContent = "";
+  takeaway.textContent = "";
 });
 </script>
 </body>
