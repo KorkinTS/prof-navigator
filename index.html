@@ -27,6 +27,8 @@ dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh 
 #identity input,#invite-code{font:inherit;border:1px solid #aeb8c9;border-radius:10px;padding:8px 11px;max-width:100%;background:#fafbfe;color:#1d1d1f}
 #delivery label{display:block;font-weight:650}#invite-code{margin:5px 6px 6px 0;width:min(100%,285px)}
 #delivery-status,#choose-status{color:var(--muted);min-height:1em}
+.about-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--blue);font-weight:650}.about-link:hover{text-decoration:underline}
+.privacy-note{background:var(--surface);padding:0 0 19px}.privacy-note p{margin-block:0;color:var(--muted);font-size:.875rem;line-height:1.55}
 </style>
 </head>
 <body id="top">
@@ -48,11 +50,18 @@ dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh 
 </section>
 <section class="about" id="about" aria-labelledby="about-title">
   <div class="frame">
-    <h2 id="about-title">Четыре способа узнать себя</h2>
-    <div><p>Ксения Геннадьевна откроет полученный зашифрованный файл у себя и разберёт ответы. В анкете будут результаты всех опросников, пройденных за один раз.</p><p>Имя и фамилия добавляются в анкету перед шифрованием. Сайт не отправляет файл и не хранит имена и ответы после закрытия опросника.</p></div>
+    <h2 id="about-title">От интересов к выбору профессии</h2>
+    <div>
+      <p>Любишь придумывать новое, разбираться в сложном или собирать людей вокруг идеи? Профориентация помогает понять, какие задачи тебя увлекают и в каких профессиях они встречаются.</p>
+      <p>Попробуй четыре опросника об интересах, склонностях и рабочих привычках. Твои ответы помогут начать разговор с Ксенией Геннадьевной и выбрать, что попробовать дальше — кружок, мини-проект или пробное занятие.</p>
+      <a class="about-link" href="#tests">Выбрать опросник</a>
+    </div>
   </div>
 </section>
 </main>
+<aside class="privacy-note" aria-label="Обработка данных">
+  <p class="frame">Имя и фамилия добавляются в анкету перед шифрованием. Сайт не отправляет файл и не хранит имена и ответы после закрытия опросника.</p>
+</aside>
 <footer><div class="frame"><span>Проф-Навигатор</span><a href="#top">К началу страницы</a></div></footer>
 <dialog id="quiz" aria-labelledby="quiz-title" aria-describedby="quiz-note">
   <button type="button" class="close" id="close" aria-label="Закрыть опросник">×</button>
