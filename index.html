@@ -38,7 +38,7 @@ dialog{width:min(540px,calc(100% - 28px));max-height:calc(100% - 28px);border:1p
   <div><p>«Проф-Навигатор» — программа профориентации для подростков 14–17 лет. Здесь можно без давления и «правильных ответов» посмотреть, какие сферы тебе подходят.</p><p>Я помогу заметить, что тебе интересно и что получается. Ты можешь спорить, задавать вопросы и менять мнение. Какое направление выбрать, решаешь ты.</p></div>
 </section>
 <section class="tools" id="tests" aria-labelledby="tests-title">
-  <div class="tools-head"><h2 id="tests-title">Четыре методики</h2><p>Полные опросники появятся после подключения закрытого кабинета. Пока можно попробовать короткое демо.</p></div>
+  <div class="tools-head"><h2 id="tests-title">Четыре методики</h2><p id="study-pending">Ксения Геннадьевна пока подключает опросники. Попробовать интерфейс можно в демо.</p><div id="study-ready" hidden><a class="button" id="study-link" data-study-url="" rel="noreferrer">Начать опросники на PsyTests</a></div></div>
   <div class="cards">
     <article class="card"><span class="tag">Интересы и профессии</span><h3>Тест по модели Голланда</h3><p>Какие задачи и рабочая среда тебе ближе.</p></article>
     <article class="card"><span class="tag">Любимые занятия</span><h3>Опросник профессиональных склонностей</h3><p>Какие виды деятельности ты чаще выбираешь.</p></article>
@@ -50,7 +50,7 @@ dialog{width:min(540px,calc(100% - 28px));max-height:calc(100% - 28px);border:1p
   <h2 id="process-title">Как будет проходить работа</h2>
   <div class="step-grid">
     <div><strong>Ответь на вопросы</strong><p>Выбирай варианты, которые действительно тебе подходят.</p></div>
-    <div><strong>Ответы увидит специалист</strong><p>Ксения Геннадьевна откроет твои ответы в закрытом кабинете. После отправки ты увидишь подтверждение.</p></div>
+    <div><strong>Ответы увидит специалист</strong><p>Передай бланк с ответами Ксении Геннадьевне через PsyTests. Она откроет его в своём кабинете.</p></div>
     <div><strong>Получи личный отчёт</strong><p>Ксения Геннадьевна сама разберёт ответы и передаст тебе отчёт лично. На встрече можно обсудить, что попробовать дальше.</p></div>
   </div>
 </section>
@@ -72,6 +72,15 @@ const prompts = [
   ["Что тебе приятнее в конце проекта?", ["Увидеть, что идея заработала", "Показать результат другим", "Понять, что кому-то помог"]]
 ];
 const byId = id => document.getElementById(id);
+const studyLink = byId("study-link");
+const commonStudy = /^https:\/\/psytests\.org\/study\.html\?b=[a-zA-Z0-9_-]+$/;
+const studyUrl = studyLink.dataset.studyUrl.trim();
+if (commonStudy.test(studyUrl)) {
+  studyLink.href = studyUrl;
+  byId("study-pending").hidden = true;
+  byId("study-ready").hidden = false;
+}
+
 const dialog = byId("demo");
 const title = byId("demo-title");
 const status = byId("demo-status");
