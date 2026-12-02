@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Четыре самостоятельных опросника по профориентации. Исследуй свои интересы, рабочие привычки и подходящие направления.">
+<meta name="description" content="Четыре опросника по профориентации с зашифрованными анкетами для Ксении Геннадьевны.">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
@@ -16,9 +16,13 @@ header{position:sticky;z-index:5;top:0;background:#ffffffec;backdrop-filter:blur
 .scene{height:clamp(230px,36vw,410px);width:min(740px,100%);position:relative;margin:18px auto 0;isolation:isolate}.scene:before{content:"";position:absolute;inset:13% 0 0;background:radial-gradient(ellipse at 50% 48%,#759bf581,transparent 58%);filter:blur(20px);z-index:-1}.track{position:absolute;left:50%;top:51%;width:81%;height:43%;transform:translate(-50%,-50%) rotate(-18deg);border:1px solid #7497e6;border-radius:50%;box-shadow:0 10px 24px #87a7e44d,inset 0 0 16px #fff8}.track.second{width:91%;height:51%;transform:translate(-50%,-50%) rotate(18deg);border-color:#a6a2d4}.track.third{width:64%;height:32%;transform:translate(-50%,-50%) rotate(-18deg);border-color:#a9bdeb}.sphere{position:absolute;border-radius:50%;z-index:1}.sphere.big{width:46%;aspect-ratio:1;left:27%;top:48%;transform:translateY(-50%);background:radial-gradient(ellipse at 31% 21%,#fff 0%,#eff4ff 17%,#abc0ff 35%,#5982d8 57%,#274caa 72%,#142b66 91%);box-shadow:inset -12px -14px 35px #0f246f5c,0 25px 65px #3558b345}.sphere.big:after{content:"";position:absolute;inset:15%;border-radius:50%;border:1px solid #d5e0ff88;background:radial-gradient(circle,#fff 0 3%,transparent 4%),linear-gradient(90deg,transparent 49.7%,#d5e0ff65 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.7%,#d5e0ff65 50%,transparent 50.3%);box-shadow:inset 0 0 30px #f7fbff44}.pointer{position:absolute;inset:26% 40%;background:linear-gradient(90deg,#fff 0 49.8%,#bbd0ff 50%);clip-path:polygon(50% 0,100% 100%,50% 74%,0 100%);transform:rotate(38deg);z-index:2;filter:drop-shadow(0 7px 8px #173a8e55)}.sphere.small{width:9%;aspect-ratio:1;left:79%;top:36%;background:radial-gradient(circle at 30% 28%,#fff,#d5c9ff 28%,#8173c4 76%);box-shadow:0 12px 25px #8871c84d}.sphere.tiny{width:4%;aspect-ratio:1;left:15%;top:62%;background:radial-gradient(circle at 27% 28%,#fff,#bcd4ff 33%,#6284cd 78%)}
 .tests{padding:71px 0}.section-title{font-size:clamp(2.4rem,5.6vw,4.7rem);line-height:1.01;font-weight:740;letter-spacing:-.075em;margin:0 0 12px}.section-lead{color:var(--muted);max-width:670px;margin:0 0 28px;font-size:1.1rem}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{--tint:#edf3ff;--tone:#245bb5;background:var(--tint);position:relative;display:flex;align-items:flex-start;flex-direction:column;isolation:isolate;overflow:hidden;border-radius:27px;padding:31px;min-height:278px}.card:nth-child(2){--tint:#f5effd;--tone:#6f4a91}.card:nth-child(3){--tint:#eaf6f0;--tone:#296653}.card:nth-child(4){--tint:#fdf1e8;--tone:#8e5235}.card h3{margin:6px 0 7px;font-size:clamp(1.6rem,3vw,2.65rem);letter-spacing:-.065em;line-height:1.08;max-width:87%}.card p{margin:0 0 22px;color:#42454e;max-width:28ch}.card .meta{font-size:.875rem;font-weight:700;color:var(--tone)}.card .button{margin-top:auto;color:#1d1d1f;background:#fffffff0;border-color:#9c9cac4a}.card .button:hover{background:#fff;border-color:var(--tone)}.motif{position:absolute;z-index:-1;right:-43px;bottom:-75px;width:240px;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 10px,currentColor 11px 12px,transparent 13px 20px);color:var(--tone);opacity:.28;mask-image:linear-gradient(130deg,transparent 18%,#000 73%)}.card:nth-child(2) .motif{border-radius:32%;transform:rotate(-25deg);background:repeating-linear-gradient(45deg,transparent 0 12px,currentColor 13px 14px,transparent 15px 20px)}.card:nth-child(3) .motif{background:repeating-conic-gradient(currentColor 0deg 1deg,transparent 1deg 13deg)}.card:nth-child(4) .motif{background:radial-gradient(currentColor 1.5px,transparent 2.5px) 0 0/16px 16px}
 .about{background:var(--surface);padding:58px 0}.about .frame{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:start}.about h2{font-size:clamp(1.8rem,3.8vw,3rem);line-height:1.1;letter-spacing:-.06em;margin:0}.about p{margin:0;color:var(--muted);font-size:1.05rem}.about p+p{margin-top:11px}footer{background:var(--surface);color:var(--muted);font-size:.91rem}footer .frame{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:21px 0 27px}
-dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid #d9deeb;border-radius:26px;padding:32px;background:#fff;color:#1d1d1f;box-shadow:0 24px 80px #15233d3b}dialog::backdrop{background:#14244061;backdrop-filter:blur(5px)}.close{position:absolute;top:16px;right:16px;border:0;border-radius:50%;background:#eef1f7;color:#24324d;font:700 1.45rem/1 system-ui;width:42px;height:42px;cursor:pointer}.close:hover{background:#e2e8f4}.quiz-name{margin:0 48px 3px 0;color:var(--blue);font-size:.93rem;font-weight:700}#quiz-title{line-height:1.1;letter-spacing:-.05em;font-size:clamp(1.65rem,5vw,2.6rem);margin:7px 32px 13px 0}#quiz-note{margin:0 0 15px;color:var(--muted)}progress{display:block;width:100%;height:8px;border:0;border-radius:999px;overflow:hidden;accent-color:var(--blue);background:#dce7fa}progress::-webkit-progress-bar{background:#dce7fa}progress::-webkit-progress-value{background:var(--blue);border-radius:999px}.options{display:grid;gap:7px;margin-top:17px}.option{display:flex;align-items:center;gap:11px;cursor:pointer;border:1px solid var(--line);background:#fafbfe;border-radius:12px;padding:9px 13px}.option:has(:checked){background:#eaf2ff;border-color:#3e78d0}.option:focus-within{outline:2px solid #3e78d0;outline-offset:2px}.option input{margin:0;width:17px;height:17px;accent-color:var(--blue)}.quiz-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:9px;margin-top:20px}.scores{display:grid;gap:9px;margin:15px 0 0;padding:0;list-style:none}.scores li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:center}.scores small{color:var(--muted);font-size:.88rem}.scores meter{width:100%;height:12px;grid-column:1/-1;accent-color:var(--blue)}meter::-webkit-meter-bar{background:#e9edf7;border:0}meter::-webkit-meter-optimum-value{background:linear-gradient(90deg,#4075d9,#1255c4);border-radius:12px}.takeaway{margin:14px 0 0;padding:10px 13px;border-radius:12px;background:#eef4ff;color:#203a69}
+dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid #d9deeb;border-radius:26px;padding:32px;background:#fff;color:#1d1d1f;box-shadow:0 24px 80px #15233d3b}dialog::backdrop{background:#14244061;backdrop-filter:blur(5px)}.close{position:absolute;top:16px;right:16px;border:0;border-radius:50%;background:#eef1f7;color:#24324d;font:700 1.45rem/1 system-ui;width:42px;height:42px;cursor:pointer}.close:hover{background:#e2e8f4}.quiz-name{margin:0 48px 3px 0;color:var(--blue);font-size:.93rem;font-weight:700}#quiz-title{line-height:1.1;letter-spacing:-.05em;font-size:clamp(1.65rem,5vw,2.6rem);margin:7px 32px 13px 0}#quiz-note{margin:0 0 15px;color:var(--muted)}progress{display:block;width:100%;height:8px;border:0;border-radius:999px;overflow:hidden;accent-color:var(--blue);background:#dce7fa}progress::-webkit-progress-bar{background:#dce7fa}progress::-webkit-progress-value{background:var(--blue);border-radius:999px}.options{display:grid;gap:7px;margin-top:17px}.option{display:flex;align-items:center;gap:11px;cursor:pointer;border:1px solid var(--line);background:#fafbfe;border-radius:12px;padding:9px 13px}.option:has(:checked){background:#eaf2ff;border-color:#3e78d0}.option:focus-within{outline:2px solid #3e78d0;outline-offset:2px}.option input{margin:0;width:17px;height:17px;accent-color:var(--blue)}.quiz-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:9px;margin-top:20px}.takeaway{margin:14px 0 0;padding:10px 13px;border-radius:12px;background:#eef4ff;color:#203a69}
 @media(min-width:1450px){.hero{padding-top:91px}}@media(max-width:680px){.frame{width:calc(100% - 32px)}.hero{padding-top:52px}.hero h1{font-size:clamp(2.9rem,11vw,5rem);letter-spacing:-.075em}.hero p{max-width:25rem}.scene{height:clamp(165px,48vw,248px);margin-top:25px}.tests{padding:49px 0}.cards,.about .frame{grid-template-columns:1fr}.card{min-height:218px;padding:24px}.card h3{max-width:100%}.about{padding:37px 0}.about .frame{gap:12px}nav{gap:13px;font-size:.87rem}.nav{height:56px}.wordmark{font-size:.94rem}.brandmark{width:22px;height:22px}.brandmark:before{width:9px;height:14px}dialog{padding:24px 19px}.close{top:12px;right:12px}}
 @media(max-width:345px){nav a:last-child{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#availability{margin:0 0 16px}
+#identity{border:0;padding:0;margin:20px 0 0;display:grid;gap:6px}
+#identity legend{font-weight:680;padding:0 0 7px}
+#identity input{font:inherit;border:1px solid #aeb8c9;border-radius:10px;padding:8px 11px;margin:0 0 6px;max-width:100%;width:100%;background:#fafbfe;color:#1d1d1f}
 </style>
 </head>
 <body id="top">
@@ -27,21 +31,21 @@ dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh 
 <section class="hero" aria-labelledby="main-title">
   <div class="frame">
     <h1 id="main-title">Будущее начинается <span>с любопытства.</span></h1>
-    <p>Четыре опросника для тех, кто хочет лучше понять свои интересы и выбрать, что попробовать дальше.</p>
+    <p>Четыре опросника о твоих интересах и рабочих привычках. Анкеты предназначены для Ксении Геннадьевны.</p>
     <a class="button" href="#tests">Выбрать опросник</a>
     <div class="scene" aria-hidden="true"><div class="track"></div><div class="track second"></div><div class="track third"></div><div class="sphere big"><div class="pointer"></div></div><div class="sphere small"></div><div class="sphere tiny"></div></div>
   </div>
 </section>
 <section class="frame tests" id="tests" aria-labelledby="tests-title">
   <h2 class="section-title" id="tests-title">Узнай, что тебе ближе</h2>
-  <p class="section-lead">Начни с любой темы. После последнего вопроса появится краткий итог.</p>
-  <div class="cards" id="cards"></div>
+  <p class="section-lead">Начни с любой темы. После последнего вопроса сайт подготовит зашифрованную анкету.</p>
+  <p id="availability" class="takeaway" role="status">Опросники откроются после подключения ключа Ксении Геннадьевны.</p><div class="cards" id="cards"></div>
   <noscript><p>Чтобы открывать опросники и видеть итоги, включи JavaScript в браузере.</p></noscript>
 </section>
 <section class="about" id="about" aria-labelledby="about-title">
   <div class="frame">
     <h2 id="about-title">Четыре способа узнать себя</h2>
-    <div><p>Опросники подходят для самостоятельного знакомства с профориентацией. Итог можно использовать, чтобы выбрать проект, кружок или пробное занятие.</p><p>Здесь не нужны имя и регистрация. Опросники считают итог в браузере и очищают ответы при закрытии.</p></div>
+    <div><p>В конце опросника скачай зашифрованный файл с анкетой и передай его Ксении Геннадьевне. Она откроет файл у себя и разберёт ответы.</p><p>Имя и фамилия добавляются в анкету перед шифрованием. Сайт не отправляет файл и не хранит имена и ответы после закрытия опросника.</p></div>
   </div>
 </section>
 </main>
@@ -53,8 +57,13 @@ dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh 
   <p id="quiz-note"></p>
   <progress id="quiz-progress" aria-label="Ход прохождения"></progress>
   <div class="options" id="choices" role="group" aria-labelledby="quiz-title"></div>
-  <ol class="scores" id="scores" aria-label="Оценки по темам" hidden></ol>
-  <p class="takeaway" id="takeaway" hidden></p>
+  <fieldset id="identity" hidden>
+    <legend>Данные для анкеты</legend>
+    <label for="first-name">Имя</label>
+    <input id="first-name" autocomplete="off" maxlength="80" required>
+    <label for="last-name">Фамилия</label>
+    <input id="last-name" autocomplete="off" maxlength="80" required>
+  </fieldset>
   <div class="quiz-actions">
     <button type="button" class="button secondary" id="back">Назад</button>
     <button type="button" class="button" id="next">Дальше</button>
@@ -132,14 +141,15 @@ const title = byId("quiz-title");
 const note = byId("quiz-note");
 const progress = byId("quiz-progress");
 const choices = byId("choices");
-const scores = byId("scores");
-const takeaway = byId("takeaway");
+
+
 const back = byId("back");
 const next = byId("next");
 let active;
 let questions = [];
 let answers = [];
 let position = 0;
+let session = 0;
 
 function element(tag, value, className) {
   const node = document.createElement(tag);
@@ -153,6 +163,7 @@ for (const quiz of quizzes) {
   const count = quiz.dimensions.reduce((total, [, , ...items]) => total + items.length, 0);
   const start = element("button", "Начать", "button");
   start.type = "button";
+  start.disabled = true;
   start.setAttribute("aria-label", "Начать опросник «" + quiz.title + "»");
   start.addEventListener("click", () => startQuiz(quiz));
   const motif = element("div", "", "motif");
@@ -168,6 +179,8 @@ for (const quiz of quizzes) {
 }
 
 function startQuiz(quiz) {
+  if (!recipientKey) return;
+  session += 1;
   active = quiz;
   const questionCount = Math.max(...quiz.dimensions.map(dimension => dimension.length - 2));
   questions = [];
@@ -191,8 +204,8 @@ function showQuestion() {
   progress.value = position + 1;
   progress.hidden = false;
   choices.hidden = false;
-  scores.hidden = true;
-  takeaway.hidden = true;
+  fieldset.hidden = true;
+  stage = "question";
   choices.replaceChildren();
   active.scale.forEach((label, value) => {
     const row = element("label", "", "option");
@@ -208,76 +221,152 @@ function showQuestion() {
     choices.append(row);
   });
   back.hidden = position === 0;
-  next.textContent = position === questions.length - 1 ? "Показать итог" : "Дальше";
+  next.textContent = position === questions.length - 1 ? "Завершить ответы" : "Дальше";
   next.disabled = answers[position] === undefined;
   title.focus();
 }
 
-function showResult() {
-  const totals = active.dimensions.map(([label, hint, ...items]) => ({ label, hint, raw: 0, max: items.length * 4 }));
-  questions.forEach(({ index }, i) => { totals[index].raw += answers[i]; });
-  totals.forEach(total => { total.value = total.raw / total.max; });
-  totals.sort((a, b) => b.value - a.value);
-  const top = totals[0];
-  const leaders = totals.filter(item => item.value === top.value);
-  const noPreference = top.value <= 0.5;
-  title.textContent = "Твой итог";
-  note.textContent = noPreference
-    ? "По ответам пока не выделилось направление. Можно начать с небольшой пробы и посмотреть, что захочется продолжить."
-    : leaders.length === totals.length
-      ? "Ты оценил все темы одинаково. Выбери одну для пробы, а затем сравни её с другой."
-      : "У тебя выше всего " + new Intl.ListFormat("ru").format(leaders.map(item => "«" + item.label.toLowerCase() + "»")) + ".";
-  takeaway.textContent = !noPreference && leaders.length === 1
-    ? "Что попробовать дальше — " + top.hint + "."
-    : "Выбери одно занятие на 30 минут. После него отметь, что понравилось и что захотелось изменить.";
-  takeaway.hidden = false;
-  scores.replaceChildren();
-  for (const total of totals) {
-    const meter = document.createElement("meter");
-    meter.min = 0;
-    meter.max = total.max;
-    meter.value = total.raw;
-    meter.setAttribute("aria-label", total.label);
-    const line = document.createElement("li");
-    line.append(element("span", total.label), element("small", total.raw + " из " + total.max), meter);
-    scores.append(line);
+const publicJwk = null; // Only the verified public key from the recipient belongs here.
+const reportKind = "prof-navigator-report-v1";
+const subtle = globalThis.crypto?.subtle;
+const encoder = new TextEncoder();
+const toBase64 = source => btoa(Array.from(new Uint8Array(source), byte => String.fromCharCode(byte)).join(""));
+const randomBytes = size => crypto.getRandomValues(new Uint8Array(size));
+
+function saveFile(content, filename) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(content)], {type:"application/octet-stream"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+const fieldset = byId("identity");
+const first = byId("first-name");
+const last = byId("last-name");
+const notice = byId("availability");
+let recipientKey;
+let stage = "question";
+
+async function enableCollection() {
+  if (!publicJwk || !subtle) return;
+  try {
+    recipientKey = await subtle.importKey("jwk", publicJwk, {name:"RSA-OAEP",hash:"SHA-256"}, false, ["encrypt"]);
+    if (recipientKey.algorithm.modulusLength < 3072) throw Error("Key is too short");
+    notice.hidden = true;
+    byId("cards").querySelectorAll("button").forEach(button => { button.disabled = false; });
+  } catch {
+    recipientKey = undefined;
+    notice.textContent = "Защищённое прохождение сейчас недоступно.";
   }
+}
+
+function showIdentity() {
+  stage = "identity";
+  title.textContent = "Подготовь файл для Ксении Геннадьевны";
+  note.textContent = "Введи имя и фамилию. Сайт зашифрует их вместе с ответами. После скачивания передай файл Ксении Геннадьевне лично в согласованном с ней канале.";
   progress.hidden = true;
   choices.replaceChildren();
   choices.hidden = true;
-  scores.hidden = false;
-  back.hidden = false;
-  next.textContent = "К опросникам";
-  title.focus();
-  dialog.scrollTop = 0;
+  fieldset.hidden = false;
+  next.textContent = "Скачать зашифрованный файл";
+  next.disabled = false;
+  first.focus();
+}
+
+async function saveReport() {
+  first.setCustomValidity(first.value.trim() ? "" : "Введи имя.");
+  last.setCustomValidity(last.value.trim() ? "" : "Введи фамилию.");
+  if (!first.reportValidity() || !last.reportValidity()) return;
+  stage = "saving";
+  const request = session;
+  next.disabled = true;
+  back.disabled = true;
+  byId("close").disabled = true;
+  const report = {
+    quiz:active.title, firstName:first.value.trim(), lastName:last.value.trim(),
+    themes:active.dimensions.map(([label,hint]) => ({label,hint})),
+    responses:questions.map(({text,index}, i) => ({question:text, theme:index, answer:active.scale[answers[i]], value:answers[i]}))
+  };
+  try {
+    const key = await subtle.generateKey({name:"AES-GCM",length:256}, true, ["encrypt"]);
+    const iv = randomBytes(12);
+    const rawKey = new Uint8Array(await subtle.exportKey("raw", key));
+    let wrapped;
+    try {
+      wrapped = await subtle.encrypt({name:"RSA-OAEP"}, recipientKey, rawKey);
+    } finally {
+      rawKey.fill(0);
+    }
+    const encrypted = await subtle.encrypt(
+      {name:"AES-GCM", iv, additionalData:encoder.encode(reportKind)},
+      key,
+      encoder.encode(JSON.stringify(report))
+    );
+    if (request !== session || !dialog.open) return;
+    saveFile({kind:reportKind, iv:toBase64(iv), key:toBase64(wrapped), data:toBase64(encrypted)}, "prof-navigator-" + crypto.randomUUID() + ".pnreport");
+    first.value = last.value = "";
+    answers = [];
+    stage = "done";
+    title.textContent = "Файл подготовлен";
+    note.textContent = "Проверь загрузки браузера и передай файл Ксении Геннадьевне. Сайт сам файл не отправляет.";
+    fieldset.hidden = true;
+    back.hidden = true;
+    next.textContent = "К опросникам";
+    title.focus();
+  } catch {
+    if (request !== session || !dialog.open) return;
+    stage = "identity";
+    note.textContent = "Не удалось зашифровать или скачать файл. Попробуй ещё раз.";
+  } finally {
+    if (request === session && dialog.open) {
+      next.disabled = false;
+      back.disabled = false;
+      byId("close").disabled = false;
+    }
+  }
 }
 
 next.addEventListener("click", () => {
-  if (position === questions.length) {
-    dialog.close();
-    return;
-  }
-  if (answers[position] === undefined) return;
+  if (stage === "done") dialog.close();
+  if (stage === "identity") void saveReport();
+  if (stage !== "question" || answers[position] === undefined) return;
   position += 1;
-  if (position === questions.length) showResult();
+  if (position === questions.length) showIdentity();
   else showQuestion();
 });
 back.addEventListener("click", () => {
-  if (position === 0) return;
+  if (stage === "saving" || stage === "done" || position === 0) return;
   position -= 1;
   showQuestion();
 });
+for (const field of [first,last]) {
+  field.addEventListener("input", () => field.setCustomValidity(""));
+  field.addEventListener("keydown", event => {
+    if (event.key === "Enter" && stage === "identity") {
+      event.preventDefault();
+      if (field === first) last.focus();
+      else void saveReport();
+    }
+  });
+}
 byId("close").addEventListener("click", () => dialog.close());
+dialog.addEventListener("cancel", event => {
+  if (stage === "saving") event.preventDefault();
+});
 dialog.addEventListener("close", () => {
+  session += 1;
   active = undefined;
   position = 0;
   questions = [];
   answers = [];
-  scores.replaceChildren();
+  first.value = last.value = "";
   choices.replaceChildren();
   note.textContent = "";
-  takeaway.textContent = "";
 });
+void enableCollection();
 </script>
 </body>
 </html>
