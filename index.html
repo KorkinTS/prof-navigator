@@ -23,6 +23,10 @@ dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh 
 #identity{border:0;padding:0;margin:20px 0 0;display:grid;gap:6px}
 #identity legend{font-weight:680;padding:0 0 7px}
 #identity input{font:inherit;border:1px solid #aeb8c9;border-radius:10px;padding:8px 11px;margin:0 0 6px;max-width:100%;width:100%;background:#fafbfe;color:#1d1d1f}
+.program-actions{display:flex;flex-wrap:wrap;gap:8px 11px;margin:12px 0 18px}.program-actions button{margin:0}
+#identity input,#invite-code{font:inherit;border:1px solid #aeb8c9;border-radius:10px;padding:8px 11px;max-width:100%;background:#fafbfe;color:#1d1d1f}
+#delivery label{display:block;font-weight:650}#invite-code{margin:5px 6px 6px 0;width:min(100%,285px)}
+#delivery-status,#choose-status{color:var(--muted);min-height:1em}
 </style>
 </head>
 <body id="top">
@@ -38,14 +42,14 @@ dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh 
 </section>
 <section class="frame tests" id="tests" aria-labelledby="tests-title">
   <h2 class="section-title" id="tests-title">Узнай, что тебе ближе</h2>
-  <p class="section-lead">Начни с любой темы. После последнего вопроса сайт подготовит зашифрованную анкету.</p>
-  <p id="availability" class="takeaway" role="status">Подключаем защищённое прохождение…</p><div class="cards" id="cards"></div>
+  <p class="section-lead">Пройди один опросник или собери свою подборку. В конце получишь одну зашифрованную анкету.</p>
+  <p id="availability" class="takeaway" role="status">Подключаем защищённое прохождение…</p><div class="program-actions"><button type="button" class="button start-control" id="start-all" disabled>Пройти все четыре</button><button type="button" class="button secondary start-control" id="choose" disabled>Выбрать несколько</button></div><div class="cards" id="cards"></div>
   <noscript><p>Чтобы открывать опросники и видеть итоги, включи JavaScript в браузере.</p></noscript>
 </section>
 <section class="about" id="about" aria-labelledby="about-title">
   <div class="frame">
     <h2 id="about-title">Четыре способа узнать себя</h2>
-    <div><p>В конце опросника скачай зашифрованный файл с анкетой и передай его Ксении Геннадьевне. Она откроет файл у себя и разберёт ответы.</p><p>Имя и фамилия добавляются в анкету перед шифрованием. Сайт не отправляет файл и не хранит имена и ответы после закрытия опросника.</p></div>
+    <div><p>Ксения Геннадьевна откроет полученный зашифрованный файл у себя и разберёт ответы. В анкете будут результаты всех опросников, пройденных за один раз.</p><p>Имя и фамилия добавляются в анкету перед шифрованием. Сайт не отправляет файл и не хранит имена и ответы после закрытия опросника.</p></div>
   </div>
 </section>
 </main>
@@ -64,10 +68,29 @@ dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh 
     <label for="last-name">Фамилия</label>
     <input id="last-name" autocomplete="off" maxlength="80" required>
   </fieldset>
+  <div id="file-actions" hidden>
+    <div id="delivery" hidden>
+      <label for="invite-code">Код приглашения</label>
+      <input id="invite-code" autocomplete="off" spellcheck="false" maxlength="24">
+      <button type="button" class="button" id="send">Отправить Ксении Геннадьевне</button>
+    </div>
+    <div class="program-actions">
+      <button type="button" class="button secondary" id="download">Скачать файл</button>
+      <button type="button" class="button secondary" id="share" hidden>Поделиться файлом</button>
+    </div>
+    <p id="delivery-status" role="status"></p>
+  </div>
   <div class="quiz-actions">
     <button type="button" class="button secondary" id="back">Назад</button>
     <button type="button" class="button" id="next">Дальше</button>
   </div>
+</dialog>
+<dialog id="chooser" aria-labelledby="chooser-title">
+  <button type="button" class="close" id="choose-close" aria-label="Закрыть выбор">×</button>
+  <h2 id="chooser-title">Выбери опросники</h2>
+  <div class="options" id="select-list"></div>
+  <p id="choose-status" role="status"></p>
+  <button type="button" class="button" id="choose-start">Начать выбранные</button>
 </dialog>
 <script>
 const interestScale = ["Совсем не хочется", "Скорее не хочется", "Пока не знаю", "Скорее хочется", "Очень хочется"];
@@ -145,7 +168,6 @@ const choices = byId("choices");
 
 const back = byId("back");
 const next = byId("next");
-let active;
 let questions = [];
 let answers = [];
 let position = 0;
@@ -161,11 +183,11 @@ function element(tag, value, className) {
 for (const quiz of quizzes) {
   const card = element("article", "", "card");
   const count = quiz.dimensions.reduce((total, [, , ...items]) => total + items.length, 0);
-  const start = element("button", "Начать", "button");
+  const start = element("button", "Начать", "button start-control");
   start.type = "button";
   start.disabled = true;
   start.setAttribute("aria-label", "Начать опросник «" + quiz.title + "»");
-  start.addEventListener("click", () => startQuiz(quiz));
+  start.addEventListener("click", () => startQuiz([quiz]));
   const motif = element("div", "", "motif");
   motif.setAttribute("aria-hidden", "true");
   card.append(
@@ -178,18 +200,20 @@ for (const quiz of quizzes) {
   byId("cards").append(card);
 }
 
-function startQuiz(quiz) {
+function startQuiz(selection) {
   if (!recipientKey) return;
   session += 1;
-  active = quiz;
-  const questionCount = Math.max(...quiz.dimensions.map(dimension => dimension.length - 2));
+  selected = selection;
   questions = [];
-  for (let round = 0; round < questionCount; round++) {
-    quiz.dimensions.forEach((dimension, index) => {
-      const text = dimension[round + 2];
-      if (text) questions.push({ text, index });
-    });
-  }
+  selection.forEach((quiz,group) => {
+    const rounds = Math.max(...quiz.dimensions.map(dimension => dimension.length - 2));
+    for (let round = 0; round < rounds; round++) {
+      quiz.dimensions.forEach((dimension,index) => {
+        const text = dimension[round + 2];
+        if (text) questions.push({text,index,group});
+      });
+    }
+  });
   answers = [];
   position = 0;
   dialog.showModal();
@@ -197,8 +221,10 @@ function startQuiz(quiz) {
 }
 
 function showQuestion() {
-  quizName.textContent = active.title;
-  title.textContent = questions[position].text;
+  const {text,group} = questions[position];
+  const active = selected[group];
+  quizName.textContent = selected.length === 1 ? active.title : (group + 1) + " из " + selected.length + " · " + active.title;
+  title.textContent = text;
   note.textContent = (position + 1) + " из " + questions.length + " · " + active.prompt;
   progress.max = questions.length;
   progress.value = position + 1;
@@ -206,6 +232,7 @@ function showQuestion() {
   choices.hidden = false;
   fieldset.hidden = true;
   stage = "question";
+  byId("file-actions").hidden = true;
   choices.replaceChildren();
   active.scale.forEach((label, value) => {
     const row = element("label", "", "option");
@@ -227,28 +254,27 @@ function showQuestion() {
 }
 
 const publicJwk = {"kty":"RSA","n":"tzvCFcOUKJ3QLRpS6Efp9P1YaQqzB7hip7ykS-dPycHfpPsfMD6s4Hb-L39vwXlSIkeXoKYHungxcxZiaYRpVPamWUIdNp5Qg1OybuLvIkTxwytG-9FEop2SomJWyVnGOw1ccy5Xof2meAavafYRfY3DSu9TRcMxXiO_0YLJGij1igmNHKpK8JqeMZVK5H6Dg-koBoTQVNkZA3gK-Tuiguz-pI5OQBF1nx_mfOcazsKa7qxWoHgGzqjFraAV3iBjkIaIPJe60mc2yf_1Crpd3283EbTZu-nBBLthJ7khpzjfK1Ud-KSjM9L64wqMyhxXsFRedB8PNUHmUglRY7vV-9CIEp3Sf0Wr7J4N8pIL3b8Zs9JQ_Ye_9EZU6M1f0CypoVz7-AgYfvJ4Y-g0eRRmKDslw1QoYVGPcxvHQX5azMhPl3oqScELiCLRlys6drCbUWzoeZXIOpvILqKva6wLaoOfRugsq9xWjuOHEC07oInZauy2CsAZ4xQml_m3BBuz","e":"AQAB","alg":"RSA-OAEP-256","ext":true,"key_ops":["encrypt"]}; // Only the verified public key from the recipient belongs here.
-const reportKind = "prof-navigator-report-v1";
+const deliveryUrl = ""; // HTTPS origin plus /api/reports, configured when the inbox is deployed.
+const reportKind = "prof-navigator-report-v2";
 const subtle = globalThis.crypto?.subtle;
 const encoder = new TextEncoder();
 const toBase64 = source => btoa(Array.from(new Uint8Array(source), byte => String.fromCharCode(byte)).join(""));
-const randomBytes = size => crypto.getRandomValues(new Uint8Array(size));
-
-function saveFile(content, filename) {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(content)], {type:"application/octet-stream"}));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
-}
 const fieldset = byId("identity");
 const first = byId("first-name");
 const last = byId("last-name");
 const notice = byId("availability");
+const delivery = byId("delivery");
+const code = byId("invite-code");
+let invitationFromLink = /^#invite=([A-Za-z0-9_-]{22})$/.exec(location.hash)?.[1] || "";
+if (invitationFromLink) history.replaceState(null, "", location.pathname + location.search + "#tests");
+const send = byId("send");
+const share = byId("share");
+const feedback = byId("delivery-status");
 let recipientKey;
 let stage = "question";
+let selected = [];
+let prepared;
+let busy = false;
 
 async function enableCollection() {
   if (!publicJwk || !subtle) {
@@ -259,7 +285,7 @@ async function enableCollection() {
     recipientKey = await subtle.importKey("jwk", publicJwk, {name:"RSA-OAEP",hash:"SHA-256"}, false, ["encrypt"]);
     if (recipientKey.algorithm.modulusLength < 3072) throw Error("Key is too short");
     notice.hidden = true;
-    byId("cards").querySelectorAll("button").forEach(button => { button.disabled = false; });
+    document.querySelectorAll(".start-control").forEach(control => { control.disabled = false; });
   } catch {
     recipientKey = undefined;
     notice.textContent = "Защищённое прохождение сейчас недоступно.";
@@ -268,106 +294,192 @@ async function enableCollection() {
 
 function showIdentity() {
   stage = "identity";
-  title.textContent = "Подготовь файл для Ксении Геннадьевны";
-  note.textContent = "Введи имя и фамилию. Сайт зашифрует их вместе с ответами. После скачивания передай файл Ксении Геннадьевне лично в согласованном с ней канале.";
+  title.textContent = "Подготовь анкету для Ксении Геннадьевны";
+  note.textContent = "Введи имя и фамилию один раз. Ответы по всем выбранным опросникам попадут в один зашифрованный файл.";
   progress.hidden = true;
   choices.replaceChildren();
   choices.hidden = true;
   fieldset.hidden = false;
-  next.textContent = "Скачать зашифрованный файл";
+  next.textContent = "Подготовить анкету";
   next.disabled = false;
   first.focus();
 }
 
-async function saveReport() {
+async function prepareReport() {
   first.setCustomValidity(first.value.trim() ? "" : "Введи имя.");
   last.setCustomValidity(last.value.trim() ? "" : "Введи фамилию.");
   if (!first.reportValidity() || !last.reportValidity()) return;
-  stage = "saving";
   const request = session;
-  next.disabled = true;
-  back.disabled = true;
-  byId("close").disabled = true;
-  const report = {
-    quiz:active.title, firstName:first.value.trim(), lastName:last.value.trim(),
-    themes:active.dimensions.map(([label,hint]) => ({label,hint})),
-    responses:questions.map(({text,index}, i) => ({question:text, theme:index, answer:active.scale[answers[i]], value:answers[i]}))
-  };
+  const sections = selected.map(quiz => ({
+    quiz:quiz.title,
+    themes:quiz.dimensions.map(([label,hint]) => ({label,hint})),
+    responses:[]
+  }));
+  questions.forEach(({text,index,group}, i) => {
+    sections[group].responses.push({question:text, theme:index, answer:selected[group].scale[answers[i]], value:answers[i]});
+  });
+  const report = {firstName:first.value.trim(), lastName:last.value.trim(), sections};
+  setBusy(true);
   try {
     const key = await subtle.generateKey({name:"AES-GCM",length:256}, true, ["encrypt"]);
-    const iv = randomBytes(12);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
     const rawKey = new Uint8Array(await subtle.exportKey("raw", key));
     let wrapped;
     try {
       wrapped = await subtle.encrypt({name:"RSA-OAEP"}, recipientKey, rawKey);
-    } finally {
-      rawKey.fill(0);
-    }
-    const encrypted = await subtle.encrypt(
-      {name:"AES-GCM", iv, additionalData:encoder.encode(reportKind)},
-      key,
-      encoder.encode(JSON.stringify(report))
-    );
+    } finally { rawKey.fill(0); }
+    const encrypted = await subtle.encrypt({name:"AES-GCM",iv,additionalData:encoder.encode(reportKind)}, key, encoder.encode(JSON.stringify(report)));
     if (request !== session || !dialog.open) return;
-    saveFile({kind:reportKind, iv:toBase64(iv), key:toBase64(wrapped), data:toBase64(encrypted)}, "prof-navigator-" + crypto.randomUUID() + ".pnreport");
+    const envelope = {kind:reportKind, iv:toBase64(iv), key:toBase64(wrapped), data:toBase64(encrypted)};
+    const filename = "prof-navigator-" + crypto.randomUUID() + ".pnreport";
+    const file = new File([JSON.stringify(envelope)], filename, {type:"application/octet-stream"});
+    prepared = {envelope, file};
     first.value = last.value = "";
     answers = [];
     stage = "done";
-    title.textContent = "Файл подготовлен";
-    note.textContent = "Проверь загрузки браузера и передай файл Ксении Геннадьевне. Сайт сам файл не отправляет.";
+    title.textContent = "Зашифрованная анкета готова";
+    note.textContent = deliveryUrl
+      ? "Если Ксения Геннадьевна выдала код, можно отправить файл прямо с сайта."
+      : "Скачай файл и передай его Ксении Геннадьевне лично. Имя и ответы находятся внутри файла.";
     fieldset.hidden = true;
     back.hidden = true;
     next.textContent = "К опросникам";
+    byId("file-actions").hidden = false;
+    delivery.hidden = !deliveryUrl;
+    code.value ||= invitationFromLink;
+    share.hidden = !navigator.canShare?.({files:[file]});
     title.focus();
   } catch {
-    if (request !== session || !dialog.open) return;
-    stage = "identity";
-    note.textContent = "Не удалось зашифровать или скачать файл. Попробуй ещё раз.";
+    if (request === session && dialog.open) note.textContent = "Не удалось зашифровать анкету. Попробуй ещё раз.";
   } finally {
-    if (request === session && dialog.open) {
-      next.disabled = false;
-      back.disabled = false;
-      byId("close").disabled = false;
-    }
+    if (request === session && dialog.open) setBusy(false);
   }
 }
 
+function setBusy(value) {
+  busy = value;
+  for (const control of [next,back,byId("close"),send]) control.disabled = value;
+}
+
+function downloadReport() {
+  if (!prepared) return;
+  const url = URL.createObjectURL(prepared.file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = prepared.file.name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  feedback.textContent = "Проверь загрузки браузера и передай файл Ксении Геннадьевне.";
+}
+
+share.addEventListener("click", async () => {
+  if (!prepared) return;
+  try {
+    await navigator.share({files:[prepared.file]});
+    if (dialog.open) feedback.textContent = "Проверь отправку в выбранном приложении.";
+  } catch (error) {
+    if (error.name !== "AbortError" && dialog.open) feedback.textContent = "Не удалось открыть меню отправки. Скачай файл.";
+  }
+});
+
+send.addEventListener("click", async () => {
+  if (!deliveryUrl || busy || !prepared) return;
+  const invite = code.value.trim();
+  if (!/^[A-Za-z0-9_-]{22}$/.test(invite)) {
+    feedback.textContent = "Вставь код приглашения, который выдала Ксения Геннадьевна.";
+    code.focus();
+    return;
+  }
+  setBusy(true);
+  feedback.textContent = "Отправляю зашифрованную анкету…";
+  try {
+    const response = await fetch(deliveryUrl, {
+      method:"POST", headers:{"Content-Type":"application/json"}, credentials:"omit",
+      referrerPolicy:"no-referrer", redirect:"error", signal:AbortSignal.timeout(15000),
+      body:JSON.stringify({invite, report:prepared.envelope})
+    });
+    if (response.status === 403 || response.status === 409) {
+      feedback.textContent = "Код просрочен, уже использован для другой анкеты или введён с ошибкой. Можно скачать файл.";
+    } else if (response.ok && (await response.json()).received === true) {
+      feedback.textContent = "Анкета доставлена в закрытый кабинет.";
+      delivery.hidden = true;
+      invitationFromLink = code.value = "";
+    } else {
+      throw Error("No receipt");
+    }
+  } catch {
+    feedback.textContent = "Подтверждение не получено. Повтори отправку тем же кодом или скачай файл.";
+  } finally { setBusy(false); }
+});
+byId("download").addEventListener("click", downloadReport);
 next.addEventListener("click", () => {
+  if (busy) return;
   if (stage === "done") dialog.close();
-  if (stage === "identity") void saveReport();
+  if (stage === "identity") void prepareReport();
   if (stage !== "question" || answers[position] === undefined) return;
   position += 1;
   if (position === questions.length) showIdentity();
   else showQuestion();
 });
 back.addEventListener("click", () => {
-  if (stage === "saving" || stage === "done" || position === 0) return;
+  if (busy || stage === "done" || position === 0) return;
   position -= 1;
   showQuestion();
 });
 for (const field of [first,last]) {
   field.addEventListener("input", () => field.setCustomValidity(""));
   field.addEventListener("keydown", event => {
-    if (event.key === "Enter" && stage === "identity") {
+    if (event.key === "Enter" && stage === "identity" && !busy) {
       event.preventDefault();
       if (field === first) last.focus();
-      else void saveReport();
+      else void prepareReport();
     }
   });
 }
 byId("close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("cancel", event => {
-  if (stage === "saving") event.preventDefault();
+  if (busy) event.preventDefault();
 });
 dialog.addEventListener("close", () => {
   session += 1;
-  active = undefined;
   position = 0;
   questions = [];
   answers = [];
-  first.value = last.value = "";
+  selected = [];
+  prepared = undefined;
+  first.value = last.value = code.value = "";
+  byId("file-actions").hidden = true;
+  delivery.hidden = true;
+  feedback.textContent = note.textContent = "";
   choices.replaceChildren();
-  note.textContent = "";
+});
+const chooser = byId("chooser");
+const selectList = byId("select-list");
+quizzes.forEach((quiz,index) => {
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  box.value = index;
+  box.checked = true;
+  const row = element("label", "", "option");
+  row.append(box, document.createTextNode(quiz.title));
+  selectList.append(row);
+});
+byId("start-all").addEventListener("click", () => startQuiz(quizzes));
+byId("choose").addEventListener("click", () => {
+  byId("choose-status").textContent = "";
+  chooser.showModal();
+});
+byId("choose-close").addEventListener("click", () => chooser.close());
+byId("choose-start").addEventListener("click", () => {
+  const selection = Array.from(selectList.querySelectorAll(":checked"), box => quizzes[Number(box.value)]);
+  if (!selection.length) {
+    byId("choose-status").textContent = "Выбери хотя бы один опросник.";
+    return;
+  }
+  chooser.close();
+  startQuiz(selection);
 });
 void enableCollection();
 </script>
