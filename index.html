@@ -29,6 +29,7 @@ dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh 
 #delivery-status,#choose-status{color:var(--muted);min-height:1em}
 .about-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--blue);font-weight:650}.about-link:hover{text-decoration:underline}
 .privacy-note{background:var(--surface);padding:0 0 19px}.privacy-note p{margin-block:0;color:var(--muted);font-size:.875rem;line-height:1.55}
+.mode-note{margin:0 0 17px;padding:12px 15px;border-radius:12px;background:#edf3ff;color:#203b6a}.file-note{font-size:.875rem;color:var(--muted);overflow-wrap:anywhere}.chooser-item{display:flex;flex:1;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.chooser-item small{font-size:.875rem;color:var(--muted)}
 </style>
 </head>
 <body id="top">
@@ -45,8 +46,9 @@ dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh 
 <section class="frame tests" id="tests" aria-labelledby="tests-title">
   <h2 class="section-title" id="tests-title">Узнай, что тебе ближе</h2>
   <p class="section-lead">Пройди один опросник или собери свою подборку. В конце получишь одну зашифрованную анкету.</p>
+  <p id="demo-mode" class="mode-note" hidden><strong>Пробный режим.</strong> Пройди опросники и проверь скачивание файла. Для пробы сайт подставит вымышленные имя и фамилию.</p>
   <p id="availability" class="takeaway" role="status">Подключаем защищённое прохождение…</p><div class="program-actions"><button type="button" class="button start-control" id="start-all" disabled>Пройти все четыре</button><button type="button" class="button secondary start-control" id="choose" disabled>Выбрать несколько</button></div><div class="cards" id="cards"></div>
-  <noscript><p>Чтобы открывать опросники и видеть итоги, включи JavaScript в браузере.</p></noscript>
+  <noscript><p>Чтобы проходить опросники и создавать файл, включи JavaScript в браузере.</p></noscript>
 </section>
 <section class="about" id="about" aria-labelledby="about-title">
   <div class="frame">
@@ -60,7 +62,7 @@ dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh 
 </section>
 </main>
 <aside class="privacy-note" aria-label="Обработка данных">
-  <p class="frame">Имя и фамилия добавляются в анкету перед шифрованием. Сайт не отправляет файл и не хранит имена и ответы после закрытия опросника.</p>
+  <p id="privacy-copy" class="frame">Имя и фамилия добавляются в анкету перед шифрованием. Сайт не отправляет файл и не хранит имена и ответы после закрытия опросника.</p>
 </aside>
 <footer><div class="frame"><span>Проф-Навигатор</span><a href="#top">К началу страницы</a></div></footer>
 <dialog id="quiz" aria-labelledby="quiz-title" aria-describedby="quiz-note">
@@ -87,6 +89,7 @@ dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh 
       <button type="button" class="button secondary" id="download">Скачать файл</button>
       <button type="button" class="button secondary" id="share" hidden>Поделиться файлом</button>
     </div>
+    <p class="file-note" id="file-name"></p>
     <p id="delivery-status" role="status"></p>
   </div>
   <div class="quiz-actions">
@@ -189,9 +192,13 @@ function element(tag, value, className) {
   return node;
 }
 
+function countQuestions(quiz) {
+  return quiz.dimensions.reduce((total, dimension) => total + dimension.length - 2, 0);
+}
+
 for (const quiz of quizzes) {
   const card = element("article", "", "card");
-  const count = quiz.dimensions.reduce((total, [, , ...items]) => total + items.length, 0);
+  const count = countQuestions(quiz);
   const start = element("button", "Начать", "button start-control");
   start.type = "button";
   start.disabled = true;
@@ -236,7 +243,7 @@ function showQuestion() {
   title.textContent = text;
   note.textContent = (position + 1) + " из " + questions.length + " · " + active.prompt;
   progress.max = questions.length;
-  progress.value = position + 1;
+  progress.value = answers.filter(value => value !== undefined).length;
   progress.hidden = false;
   choices.hidden = false;
   fieldset.hidden = true;
@@ -251,6 +258,7 @@ function showQuestion() {
     radio.checked = answers[position] === value;
     radio.addEventListener("change", () => {
       answers[position] = value;
+      progress.value = answers.filter(answer => answer !== undefined).length;
       next.disabled = false;
     });
     row.append(radio, document.createTextNode(label));
@@ -263,6 +271,7 @@ function showQuestion() {
 }
 
 const publicJwk = {"kty":"RSA","n":"tzvCFcOUKJ3QLRpS6Efp9P1YaQqzB7hip7ykS-dPycHfpPsfMD6s4Hb-L39vwXlSIkeXoKYHungxcxZiaYRpVPamWUIdNp5Qg1OybuLvIkTxwytG-9FEop2SomJWyVnGOw1ccy5Xof2meAavafYRfY3DSu9TRcMxXiO_0YLJGij1igmNHKpK8JqeMZVK5H6Dg-koBoTQVNkZA3gK-Tuiguz-pI5OQBF1nx_mfOcazsKa7qxWoHgGzqjFraAV3iBjkIaIPJe60mc2yf_1Crpd3283EbTZu-nBBLthJ7khpzjfK1Ud-KSjM9L64wqMyhxXsFRedB8PNUHmUglRY7vV-9CIEp3Sf0Wr7J4N8pIL3b8Zs9JQ_Ye_9EZU6M1f0CypoVz7-AgYfvJ4Y-g0eRRmKDslw1QoYVGPcxvHQX5azMhPl3oqScELiCLRlys6drCbUWzoeZXIOpvILqKva6wLaoOfRugsq9xWjuOHEC07oInZauy2CsAZ4xQml_m3BBuz","e":"AQAB","alg":"RSA-OAEP-256","ext":true,"key_ops":["encrypt"]}; // Only the verified public key from the recipient belongs here.
+const trialMode = true; // Set false only after the recipient verifies her own public key.
 const deliveryUrl = ""; // HTTPS origin plus /api/reports, configured when the inbox is deployed.
 const reportKind = "prof-navigator-report-v2";
 const subtle = globalThis.crypto?.subtle;
@@ -284,6 +293,8 @@ let stage = "question";
 let selected = [];
 let prepared;
 let busy = false;
+let fileKept = false;
+const deliveryAvailable = !trialMode && Boolean(deliveryUrl);
 
 async function enableCollection() {
   if (!publicJwk || !subtle) {
@@ -294,6 +305,8 @@ async function enableCollection() {
     recipientKey = await subtle.importKey("jwk", publicJwk, {name:"RSA-OAEP",hash:"SHA-256"}, false, ["encrypt"]);
     if (recipientKey.algorithm.modulusLength < 3072) throw Error("Key is too short");
     notice.hidden = true;
+    byId("demo-mode").hidden = !trialMode;
+    if (trialMode) byId("privacy-copy").textContent = "Пробный файл зашифрован и скачивается на устройство. Сайт подставляет вымышленные имя и фамилию и очищает ответы после закрытия опросника.";
     document.querySelectorAll(".start-control").forEach(control => { control.disabled = false; });
   } catch {
     recipientKey = undefined;
@@ -303,21 +316,26 @@ async function enableCollection() {
 
 function showIdentity() {
   stage = "identity";
-  title.textContent = "Подготовь анкету для Ксении Геннадьевны";
-  note.textContent = "Введи имя и фамилию один раз. Ответы по всем выбранным опросникам попадут в один зашифрованный файл.";
+  title.textContent = trialMode ? "Подготовь пробную анкету" : "Подготовь анкету для Ксении Геннадьевны";
+  note.textContent = trialMode
+    ? "Ответы по выбранным опросникам попадут в один зашифрованный файл. Для пробы сайт подставит вымышленные имя и фамилию."
+    : "Введи имя и фамилию один раз. Ответы по всем выбранным опросникам попадут в один зашифрованный файл.";
   progress.hidden = true;
   choices.replaceChildren();
   choices.hidden = true;
-  fieldset.hidden = false;
+  fieldset.hidden = trialMode;
   next.textContent = "Подготовить анкету";
   next.disabled = false;
-  first.focus();
+  if (trialMode) title.focus();
+  else first.focus();
 }
 
 async function prepareReport() {
-  first.setCustomValidity(first.value.trim() ? "" : "Введи имя.");
-  last.setCustomValidity(last.value.trim() ? "" : "Введи фамилию.");
-  if (!first.reportValidity() || !last.reportValidity()) return;
+  if (!trialMode) {
+    first.setCustomValidity(first.value.trim() ? "" : "Введи имя.");
+    last.setCustomValidity(last.value.trim() ? "" : "Введи фамилию.");
+    if (!first.reportValidity() || !last.reportValidity()) return;
+  }
   const request = session;
   const sections = selected.map(quiz => ({
     quiz:quiz.title,
@@ -327,7 +345,11 @@ async function prepareReport() {
   questions.forEach(({text,index,group}, i) => {
     sections[group].responses.push({question:text, theme:index, answer:selected[group].scale[answers[i]], value:answers[i]});
   });
-  const report = {firstName:first.value.trim(), lastName:last.value.trim(), sections};
+  const report = {
+    firstName:trialMode ? "Пробная" : first.value.trim(),
+    lastName:trialMode ? "Анкета" : last.value.trim(),
+    sections
+  };
   setBusy(true);
   try {
     const key = await subtle.generateKey({name:"AES-GCM",length:256}, true, ["encrypt"]);
@@ -340,23 +362,26 @@ async function prepareReport() {
     const encrypted = await subtle.encrypt({name:"AES-GCM",iv,additionalData:encoder.encode(reportKind)}, key, encoder.encode(JSON.stringify(report)));
     if (request !== session || !dialog.open) return;
     const envelope = {kind:reportKind, iv:toBase64(iv), key:toBase64(wrapped), data:toBase64(encrypted)};
-    const filename = "prof-navigator-" + crypto.randomUUID() + ".pnreport";
+    const filename = (trialMode ? "prof-demo-" : "prof-navigator-") + crypto.randomUUID() + ".pnreport";
     const file = new File([JSON.stringify(envelope)], filename, {type:"application/octet-stream"});
     prepared = {envelope, file};
     first.value = last.value = "";
     answers = [];
     stage = "done";
-    title.textContent = "Зашифрованная анкета готова";
-    note.textContent = deliveryUrl
-      ? "Если Ксения Геннадьевна выдала код, можно отправить файл прямо с сайта."
-      : "Скачай файл и передай его Ксении Геннадьевне лично. Имя и ответы находятся внутри файла.";
+    title.textContent = trialMode ? "Пробный файл готов" : "Зашифрованная анкета готова";
+    note.textContent = trialMode
+      ? "Скачай файл, чтобы проверить загрузку и открытие в программе. В пробной анкете указано вымышленное имя."
+      : deliveryAvailable
+        ? "Если Ксения Геннадьевна выдала код, можно отправить файл прямо с сайта."
+        : "Скачай файл и прикрепи его в личном чате с Ксенией Геннадьевной.";
     fieldset.hidden = true;
     back.hidden = true;
     next.textContent = "К опросникам";
     byId("file-actions").hidden = false;
-    delivery.hidden = !deliveryUrl;
+    delivery.hidden = !deliveryAvailable;
+    byId("file-name").textContent = "Имя файла · " + filename;
     code.value ||= invitationFromLink;
-    share.hidden = !navigator.canShare?.({files:[file]});
+    share.hidden = trialMode || !canShareFile(file);
     title.focus();
   } catch {
     if (request === session && dialog.open) note.textContent = "Не удалось зашифровать анкету. Попробуй ещё раз.";
@@ -370,6 +395,11 @@ function setBusy(value) {
   for (const control of [next,back,byId("close"),send]) control.disabled = value;
 }
 
+function canShareFile(file) {
+  try { return Boolean(navigator.canShare?.({files:[file]}) && navigator.share); }
+  catch { return false; }
+}
+
 function downloadReport() {
   if (!prepared) return;
   const url = URL.createObjectURL(prepared.file);
@@ -380,21 +410,27 @@ function downloadReport() {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
-  feedback.textContent = "Проверь загрузки браузера и передай файл Ксении Геннадьевне.";
+  fileKept = true;
+  feedback.textContent = trialMode
+    ? "Проверь папку загрузок браузера."
+    : "Найди скачанный файл в загрузках и прикрепи его в личном чате.";
 }
 
 share.addEventListener("click", async () => {
   if (!prepared) return;
   try {
     await navigator.share({files:[prepared.file]});
-    if (dialog.open) feedback.textContent = "Проверь отправку в выбранном приложении.";
+    if (dialog.open) {
+      fileKept = true;
+      feedback.textContent = "Проверь отправку в выбранном приложении.";
+    }
   } catch (error) {
     if (error.name !== "AbortError" && dialog.open) feedback.textContent = "Не удалось открыть меню отправки. Скачай файл.";
   }
 });
 
 send.addEventListener("click", async () => {
-  if (!deliveryUrl || busy || !prepared) return;
+  if (!deliveryAvailable || busy || !prepared) return;
   const invite = code.value.trim();
   if (!/^[A-Za-z0-9_-]{22}$/.test(invite)) {
     feedback.textContent = "Вставь код приглашения, который выдала Ксения Геннадьевна.";
@@ -414,6 +450,7 @@ send.addEventListener("click", async () => {
     } else if (response.ok && (await response.json()).received === true) {
       feedback.textContent = "Анкета доставлена в закрытый кабинет.";
       delivery.hidden = true;
+      fileKept = true;
       invitationFromLink = code.value = "";
     } else {
       throw Error("No receipt");
@@ -425,7 +462,10 @@ send.addEventListener("click", async () => {
 byId("download").addEventListener("click", downloadReport);
 next.addEventListener("click", () => {
   if (busy) return;
-  if (stage === "done") dialog.close();
+  if (stage === "done") {
+    requestClose();
+    return;
+  }
   if (stage === "identity") void prepareReport();
   if (stage !== "question" || answers[position] === undefined) return;
   position += 1;
@@ -447,9 +487,18 @@ for (const field of [first,last]) {
     }
   });
 }
-byId("close").addEventListener("click", () => dialog.close());
+function requestClose() {
+  if (busy) return;
+  if (!fileKept && (prepared || answers.some(value => value !== undefined))) {
+    const message = prepared ? "Закрыть анкету без скачивания файла?" : "Закрыть опросники? Ответы в этой анкете сбросятся.";
+    if (!window.confirm(message)) return;
+  }
+  dialog.close();
+}
+byId("close").addEventListener("click", requestClose);
 dialog.addEventListener("cancel", event => {
-  if (busy) event.preventDefault();
+  event.preventDefault();
+  requestClose();
 });
 dialog.addEventListener("close", () => {
   session += 1;
@@ -458,6 +507,8 @@ dialog.addEventListener("close", () => {
   answers = [];
   selected = [];
   prepared = undefined;
+  fileKept = false;
+  byId("file-name").textContent = "";
   first.value = last.value = code.value = "";
   byId("file-actions").hidden = true;
   delivery.hidden = true;
@@ -472,21 +523,30 @@ quizzes.forEach((quiz,index) => {
   box.value = index;
   box.checked = true;
   const row = element("label", "", "option");
-  row.append(box, document.createTextNode(quiz.title));
+  const label = element("span", "", "chooser-item");
+  label.append(element("span", quiz.title), element("small", countQuestions(quiz) + " вопросов"));
+  row.append(box, label);
+  box.addEventListener("change", updateSelection);
   selectList.append(row);
 });
+function checkedQuizzes() {
+  return Array.from(selectList.querySelectorAll(":checked"), box => quizzes[Number(box.value)]);
+}
+function updateSelection() {
+  const selection = checkedQuizzes();
+  const total = selection.reduce((count, quiz) => count + countQuestions(quiz), 0);
+  byId("choose-status").textContent = selection.length ? "Выбрано " + selection.length + " из 4 · Всего вопросов " + total : "Выбери хотя бы один опросник.";
+  byId("choose-start").disabled = selection.length === 0;
+}
 byId("start-all").addEventListener("click", () => startQuiz(quizzes));
 byId("choose").addEventListener("click", () => {
-  byId("choose-status").textContent = "";
+  updateSelection();
   chooser.showModal();
 });
 byId("choose-close").addEventListener("click", () => chooser.close());
 byId("choose-start").addEventListener("click", () => {
-  const selection = Array.from(selectList.querySelectorAll(":checked"), box => quizzes[Number(box.value)]);
-  if (!selection.length) {
-    byId("choose-status").textContent = "Выбери хотя бы один опросник.";
-    return;
-  }
+  const selection = checkedQuizzes();
+  if (!selection.length) return;
   chooser.close();
   startQuiz(selection);
 });
