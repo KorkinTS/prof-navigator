@@ -30,6 +30,7 @@ dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh 
 .about-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--blue);font-weight:650}.about-link:hover{text-decoration:underline}
 .privacy-note{background:var(--surface);padding:0 0 19px}.privacy-note p{margin-block:0;color:var(--muted);font-size:.875rem;line-height:1.55}
 .mode-note{margin:0 0 17px;padding:12px 15px;border-radius:12px;background:#edf3ff;color:#203b6a}.file-note{font-size:.875rem;color:var(--muted);overflow-wrap:anywhere}.chooser-item{display:flex;flex:1;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.chooser-item small{font-size:.875rem;color:var(--muted)}
+.demo-tests{padding-top:0}.source-cards .card h3{max-width:100%;font-size:clamp(1.53rem,2.7vw,2.28rem)}
 </style>
 </head>
 <body id="top">
@@ -38,15 +39,49 @@ dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh 
 <section class="hero" aria-labelledby="main-title">
   <div class="frame">
     <h1 id="main-title">Будущее начинается <span>с любопытства.</span></h1>
-    <p>Четыре опросника о твоих интересах и рабочих привычках. Анкеты предназначены для Ксении Геннадьевны.</p>
+    <p>Четыре профориентационные методики и демо «Проф-Навигатора». Узнай, какие занятия и профессии тебе ближе.</p>
     <a class="button" href="#tests">Выбрать опросник</a>
     <div class="scene" aria-hidden="true"><div class="track"></div><div class="track second"></div><div class="track third"></div><div class="sphere big"><div class="pointer"></div></div><div class="sphere small"></div><div class="sphere tiny"></div></div>
   </div>
 </section>
 <section class="frame tests" id="tests" aria-labelledby="tests-title">
-  <h2 class="section-title" id="tests-title">Узнай, что тебе ближе</h2>
-  <p class="section-lead">Пройди один опросник или собери свою подборку. В конце получишь одну зашифрованную анкету.</p>
-  <p id="demo-mode" class="mode-note" hidden><strong>Пробный режим.</strong> Пройди опросники и проверь скачивание файла. Для пробы сайт подставит вымышленные имя и фамилию.</p>
+  <h2 class="section-title" id="tests-title">Полные методики</h2>
+  <p class="section-lead">Ссылки открывают оригинальные опросники на PsyTests. Там участник может увидеть свой результат. Ответы с PsyTests не попадают в зашифрованную анкету «Проф-Навигатора».</p>
+  <div class="cards source-cards">
+    <article class="card">
+      <span class="meta">42 пары профессий</span>
+      <h3>Тест по модели Голланда (Сукамяги А.)</h3>
+      <p>Выбор одного занятия из каждой пары профессий.</p>
+      <a class="button" href="https://psytests.org/typo/riasecA-run.html">Открыть на PsyTests</a>
+      <div class="motif" aria-hidden="true"></div>
+    </article>
+    <article class="card">
+      <span class="meta">24 вопроса</span>
+      <h3>Опросник профессиональных склонностей (Резапкина Г. В.)</h3>
+      <p>Версия методики Йовайши для подростков.</p>
+      <a class="button" href="https://psytests.org/work/yovrez-run.html">Открыть на PsyTests</a>
+      <div class="motif" aria-hidden="true"></div>
+    </article>
+    <article class="card">
+      <span class="meta">78 пунктов · версия 1968 года</span>
+      <h3>Карта интересов Голомштока (Голомшток А. Е., Мешковская О. П.)</h3>
+      <p>Оценка интереса к занятиям из разных сфер.</p>
+      <a class="button" href="https://psytests.org/work/mapQ-run.html">Открыть на PsyTests</a>
+      <div class="motif" aria-hidden="true"></div>
+    </article>
+    <article class="card">
+      <span class="meta">42 вопроса</span>
+      <h3>Семь качеств личности (Грецов А. Г.)</h3>
+      <p>Самооценка привычек и поведения в разных ситуациях.</p>
+      <a class="button" href="https://psytests.org/multi/g7kl-run.html">Открыть на PsyTests</a>
+      <div class="motif" aria-hidden="true"></div>
+    </article>
+  </div>
+</section>
+<section class="frame tests demo-tests" id="demo-tests" aria-labelledby="demo-tests-title">
+  <h2 class="section-title" id="demo-tests-title">Демо опросников</h2>
+  <p class="section-lead">Здесь 48 авторских вопросов для проверки интерфейса и скачивания зашифрованного файла.</p>
+  <p id="demo-mode" class="mode-note" hidden>Для пробы сайт подставит вымышленные имя и фамилию.</p>
   <p id="availability" class="takeaway" role="status">Подключаем защищённое прохождение…</p><div class="program-actions"><button type="button" class="button start-control" id="start-all" disabled>Пройти все четыре</button><button type="button" class="button secondary start-control" id="choose" disabled>Выбрать несколько</button></div><div class="cards" id="cards"></div>
   <noscript><p>Чтобы проходить опросники и создавать файл, включи JavaScript в браузере.</p></noscript>
 </section>
@@ -55,7 +90,7 @@ dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh 
     <h2 id="about-title">От интересов к выбору профессии</h2>
     <div>
       <p>Любишь придумывать новое, разбираться в сложном или собирать людей вокруг идеи? Профориентация помогает понять, какие задачи тебя увлекают и в каких профессиях они встречаются.</p>
-      <p>Попробуй четыре опросника об интересах, склонностях и рабочих привычках. Твои ответы помогут начать разговор с Ксенией Геннадьевной и выбрать, что попробовать дальше — кружок, мини-проект или пробное занятие.</p>
+      <p>В полных методиках можно исследовать разные стороны выбора профессии. Сохрани интересные выводы для разговора с Ксенией Геннадьевной о том, что попробовать дальше.</p>
       <a class="about-link" href="#tests">Выбрать опросник</a>
     </div>
   </div>
