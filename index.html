@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Четыре опросника по профориентации с зашифрованными анкетами для Ксении Геннадьевны.">
+<meta name="description" content="Четыре профориентационные методики: интересы, профессиональные склонности и личные качества.">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
@@ -14,23 +14,22 @@
 header{position:sticky;z-index:5;top:0;background:#ffffffec;backdrop-filter:blur(18px);border-bottom:1px solid #ececf0}.nav{height:61px;display:flex;align-items:center;justify-content:space-between;gap:14px}.wordmark{display:flex;align-items:center;gap:10px;font-weight:720;letter-spacing:-.03em}.brandmark{display:grid;place-items:center;width:25px;height:25px;border:1.5px solid #1d1d1f;border-radius:50%}.brandmark:before{content:"";width:10px;height:16px;background:#1d1d1f;clip-path:polygon(50% 0,100% 100%,50% 72%,0 100%);transform:rotate(38deg)}nav{display:flex;gap:26px;font-size:.94rem}nav a:hover,footer a:hover{color:var(--blue)}
 .hero{padding-top:78px;background:radial-gradient(ellipse at 50% 85%,#dce7fe 0%,#edf1fc 37%,#fff 70%);text-align:center;overflow:hidden}.hero h1{font-size:clamp(3.55rem,8vw,7.3rem);line-height:.96;font-weight:750;letter-spacing:-.085em;margin:0 auto 20px;max-width:970px}.hero h1 span{display:block;color:#164cb3}.hero p{margin:0 auto 26px;max-width:560px;font-size:clamp(1.05rem,2.1vw,1.35rem);line-height:1.45;color:#464c60}.button{display:inline-flex;min-height:47px;align-items:center;justify-content:center;gap:7px;border-radius:999px;border:1px solid transparent;padding:8px 22px;background:var(--blue);color:#fff;font-weight:650;cursor:pointer}.button:hover{background:#074eaa}.button.secondary{color:#1d1d1f;background:#fff;border-color:#cdd0d9}.button.secondary:hover{background:#f0f3fa}.button:disabled{opacity:.42;cursor:default}
 .scene{height:clamp(230px,36vw,410px);width:min(740px,100%);position:relative;margin:18px auto 0;isolation:isolate}.scene:before{content:"";position:absolute;inset:13% 0 0;background:radial-gradient(ellipse at 50% 48%,#759bf581,transparent 58%);filter:blur(20px);z-index:-1}.track{position:absolute;left:50%;top:51%;width:81%;height:43%;transform:translate(-50%,-50%) rotate(-18deg);border:1px solid #7497e6;border-radius:50%;box-shadow:0 10px 24px #87a7e44d,inset 0 0 16px #fff8}.track.second{width:91%;height:51%;transform:translate(-50%,-50%) rotate(18deg);border-color:#a6a2d4}.track.third{width:64%;height:32%;transform:translate(-50%,-50%) rotate(-18deg);border-color:#a9bdeb}.sphere{position:absolute;border-radius:50%;z-index:1}.sphere.big{width:46%;aspect-ratio:1;left:27%;top:48%;transform:translateY(-50%);background:radial-gradient(ellipse at 31% 21%,#fff 0%,#eff4ff 17%,#abc0ff 35%,#5982d8 57%,#274caa 72%,#142b66 91%);box-shadow:inset -12px -14px 35px #0f246f5c,0 25px 65px #3558b345}.sphere.big:after{content:"";position:absolute;inset:15%;border-radius:50%;border:1px solid #d5e0ff88;background:radial-gradient(circle,#fff 0 3%,transparent 4%),linear-gradient(90deg,transparent 49.7%,#d5e0ff65 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.7%,#d5e0ff65 50%,transparent 50.3%);box-shadow:inset 0 0 30px #f7fbff44}.pointer{position:absolute;inset:26% 40%;background:linear-gradient(90deg,#fff 0 49.8%,#bbd0ff 50%);clip-path:polygon(50% 0,100% 100%,50% 74%,0 100%);transform:rotate(38deg);z-index:2;filter:drop-shadow(0 7px 8px #173a8e55)}.sphere.small{width:9%;aspect-ratio:1;left:79%;top:36%;background:radial-gradient(circle at 30% 28%,#fff,#d5c9ff 28%,#8173c4 76%);box-shadow:0 12px 25px #8871c84d}.sphere.tiny{width:4%;aspect-ratio:1;left:15%;top:62%;background:radial-gradient(circle at 27% 28%,#fff,#bcd4ff 33%,#6284cd 78%)}
-.tests{padding:71px 0}.section-title{font-size:clamp(2.4rem,5.6vw,4.7rem);line-height:1.01;font-weight:740;letter-spacing:-.075em;margin:0 0 12px}.section-lead{color:var(--muted);max-width:670px;margin:0 0 28px;font-size:1.1rem}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{--tint:#edf3ff;--tone:#245bb5;background:var(--tint);position:relative;display:flex;align-items:flex-start;flex-direction:column;isolation:isolate;overflow:hidden;border-radius:27px;padding:31px;min-height:278px}.card:nth-child(2){--tint:#f5effd;--tone:#6f4a91}.card:nth-child(3){--tint:#eaf6f0;--tone:#296653}.card:nth-child(4){--tint:#fdf1e8;--tone:#8e5235}.card h3{margin:6px 0 7px;font-size:clamp(1.6rem,3vw,2.65rem);letter-spacing:-.065em;line-height:1.08;max-width:87%}.card p{margin:0 0 22px;color:#42454e;max-width:28ch}.card .meta{font-size:.875rem;font-weight:700;color:var(--tone)}.card .button{margin-top:auto;color:#1d1d1f;background:#fffffff0;border-color:#9c9cac4a}.card .button:hover{background:#fff;border-color:var(--tone)}.motif{position:absolute;z-index:-1;right:-43px;bottom:-75px;width:240px;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 10px,currentColor 11px 12px,transparent 13px 20px);color:var(--tone);opacity:.28;mask-image:linear-gradient(130deg,transparent 18%,#000 73%)}.card:nth-child(2) .motif{border-radius:32%;transform:rotate(-25deg);background:repeating-linear-gradient(45deg,transparent 0 12px,currentColor 13px 14px,transparent 15px 20px)}.card:nth-child(3) .motif{background:repeating-conic-gradient(currentColor 0deg 1deg,transparent 1deg 13deg)}.card:nth-child(4) .motif{background:radial-gradient(currentColor 1.5px,transparent 2.5px) 0 0/16px 16px}
+.tests{padding:71px 0}.section-title{font-size:clamp(2.4rem,5.6vw,4.7rem);line-height:1.01;font-weight:740;letter-spacing:-.075em;margin:0 0 12px}.section-lead{color:var(--muted);max-width:670px;margin:0 0 28px;font-size:1.1rem}
 .about{background:var(--surface);padding:58px 0}.about .frame{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:start}.about h2{font-size:clamp(1.8rem,3.8vw,3rem);line-height:1.1;letter-spacing:-.06em;margin:0}.about p{margin:0;color:var(--muted);font-size:1.05rem}.about p+p{margin-top:11px}footer{background:var(--surface);color:var(--muted);font-size:.91rem}footer .frame{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:21px 0 27px}
-dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid #d9deeb;border-radius:26px;padding:32px;background:#fff;color:#1d1d1f;box-shadow:0 24px 80px #15233d3b}dialog::backdrop{background:#14244061;backdrop-filter:blur(5px)}.close{position:absolute;top:16px;right:16px;border:0;border-radius:50%;background:#eef1f7;color:#24324d;font:700 1.45rem/1 system-ui;width:42px;height:42px;cursor:pointer}.close:hover{background:#e2e8f4}.quiz-name{margin:0 48px 3px 0;color:var(--blue);font-size:.93rem;font-weight:700}#quiz-title{line-height:1.1;letter-spacing:-.05em;font-size:clamp(1.65rem,5vw,2.6rem);margin:7px 32px 13px 0}#quiz-note{margin:0 0 15px;color:var(--muted)}progress{display:block;width:100%;height:8px;border:0;border-radius:999px;overflow:hidden;accent-color:var(--blue);background:#dce7fa}progress::-webkit-progress-bar{background:#dce7fa}progress::-webkit-progress-value{background:var(--blue);border-radius:999px}.options{display:grid;gap:7px;margin-top:17px}.option{display:flex;align-items:center;gap:11px;cursor:pointer;border:1px solid var(--line);background:#fafbfe;border-radius:12px;padding:9px 13px}.option:has(:checked){background:#eaf2ff;border-color:#3e78d0}.option:focus-within{outline:2px solid #3e78d0;outline-offset:2px}.option input{margin:0;width:17px;height:17px;accent-color:var(--blue)}.quiz-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:9px;margin-top:20px}.takeaway{margin:14px 0 0;padding:10px 13px;border-radius:12px;background:#eef4ff;color:#203a69}
-@media(min-width:1450px){.hero{padding-top:91px}}@media(max-width:680px){.frame{width:calc(100% - 32px)}.hero{padding-top:52px}.hero h1{font-size:clamp(2.9rem,11vw,5rem);letter-spacing:-.075em}.hero p{max-width:25rem}.scene{height:clamp(165px,48vw,248px);margin-top:25px}.tests{padding:49px 0}.cards,.about .frame{grid-template-columns:1fr}.card{min-height:218px;padding:24px}.card h3{max-width:100%}.about{padding:37px 0}.about .frame{gap:12px}nav{gap:13px;font-size:.87rem}.nav{height:56px}.wordmark{font-size:.94rem}.brandmark{width:22px;height:22px}.brandmark:before{width:9px;height:14px}dialog{padding:24px 19px}.close{top:12px;right:12px}}
+@media(min-width:1450px){.hero{padding-top:91px}}@media(max-width:680px){.frame{width:calc(100% - 32px)}.hero{padding-top:52px}.hero h1{font-size:clamp(2.9rem,11vw,5rem);letter-spacing:-.075em}.hero p{max-width:25rem}.scene{height:clamp(165px,48vw,248px);margin-top:25px}.tests{padding:49px 0}.about .frame{grid-template-columns:1fr}.card{min-height:218px;padding:24px}.card h3{max-width:100%}.about{padding:37px 0}.about .frame{gap:12px}nav{gap:13px;font-size:.87rem}.nav{height:56px}.wordmark{font-size:.94rem}.brandmark{width:22px;height:22px}.brandmark:before{width:9px;height:14px}dialog{padding:24px 19px}.close{top:12px;right:12px}}
 @media(max-width:345px){nav a:last-child{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-#availability{margin:0 0 16px}
 #identity{border:0;padding:0;margin:20px 0 0;display:grid;gap:6px}
 #identity legend{font-weight:680;padding:0 0 7px}
-#identity input{font:inherit;border:1px solid #aeb8c9;border-radius:10px;padding:8px 11px;margin:0 0 6px;max-width:100%;width:100%;background:#fafbfe;color:#1d1d1f}
 .program-actions{display:flex;flex-wrap:wrap;gap:8px 11px;margin:12px 0 18px}.program-actions button{margin:0}
-#identity input,#invite-code{font:inherit;border:1px solid #aeb8c9;border-radius:10px;padding:8px 11px;max-width:100%;background:#fafbfe;color:#1d1d1f}
-#delivery label{display:block;font-weight:650}#invite-code{margin:5px 6px 6px 0;width:min(100%,285px)}
-#delivery-status,#choose-status{color:var(--muted);min-height:1em}
 .about-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--blue);font-weight:650}.about-link:hover{text-decoration:underline}
-.privacy-note{background:var(--surface);padding:0 0 19px}.privacy-note p{margin-block:0;color:var(--muted);font-size:.875rem;line-height:1.55}
-.mode-note{margin:0 0 17px;padding:12px 15px;border-radius:12px;background:#edf3ff;color:#203b6a}.file-note{font-size:.875rem;color:var(--muted);overflow-wrap:anywhere}.chooser-item{display:flex;flex:1;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.chooser-item small{font-size:.875rem;color:var(--muted)}
-.demo-tests{padding-top:0}.source-cards .card h3{max-width:100%;font-size:clamp(1.53rem,2.7vw,2.28rem)}
+ .method-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:24px 0 16px}
+.method-tab{background:#f5f5f7;border:1px solid #dfe0e7;border-radius:13px;font-weight:650;min-height:48px;color:#303541;cursor:pointer;padding:8px 12px;line-height:1.2}
+.method-tab:hover{background:#e8effc}.method-tab[aria-selected="true"]{background:#065dcc;border-color:#065dcc;color:white}
+.method-panel{--panel:#edf3ff;--tone:#245bb5;background:var(--panel);border-radius:24px;padding:clamp(22px,5vw,46px);min-height:240px}
+.method-panel:focus-visible{outline:3px solid #0758d1;outline-offset:4px}.method-skills{--panel:#f5effd;--tone:#6f4a91}.method-interests{--panel:#eaf6f0;--tone:#296653}.method-qualities{--panel:#fdf1e8;--tone:#8e5235}
+.method-panel h3{margin:5px 0 10px;font-size:clamp(1.55rem,4vw,2.65rem);letter-spacing:-.05em;line-height:1.1;max-width:28ch}
+.method-panel p{margin:0;color:#464c60}.method-panel .method-count{font-weight:700;color:var(--tone)}.method-panel .method-status{margin:19px 0 0;font-weight:600}
+@media(max-width:620px){.method-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body id="top">
@@ -39,553 +38,81 @@ dialog{position:fixed;width:min(670px,calc(100% - 24px));max-height:calc(100dvh 
 <section class="hero" aria-labelledby="main-title">
   <div class="frame">
     <h1 id="main-title">Будущее начинается <span>с любопытства.</span></h1>
-    <p>Четыре профориентационные методики и демо «Проф-Навигатора». Узнай, какие занятия и профессии тебе ближе.</p>
+    <p>Четыре профориентационные методики помогут узнать, какие занятия и профессии тебе ближе.</p>
     <a class="button" href="#tests">Выбрать опросник</a>
     <div class="scene" aria-hidden="true"><div class="track"></div><div class="track second"></div><div class="track third"></div><div class="sphere big"><div class="pointer"></div></div><div class="sphere small"></div><div class="sphere tiny"></div></div>
   </div>
 </section>
 <section class="frame tests" id="tests" aria-labelledby="tests-title">
-  <h2 class="section-title" id="tests-title">Полные методики</h2>
-  <p class="section-lead">Ссылки открывают оригинальные опросники на PsyTests. Там участник может увидеть свой результат. Ответы с PsyTests не попадают в зашифрованную анкету «Проф-Навигатора».</p>
-  <div class="cards source-cards">
-    <article class="card">
-      <span class="meta">42 вопроса</span>
-      <h3>Тест по модели Голланда (Сукамяги А.)</h3>
-      <p>Выбор одного занятия из каждой пары профессий.</p>
-      <a class="button" href="https://psytests.org/typo/riasecA-run.html">Открыть на PsyTests</a>
-      <div class="motif" aria-hidden="true"></div>
-    </article>
-    <article class="card">
-      <span class="meta">24 вопроса</span>
-      <h3>Опросник профессиональных склонностей (Резапкина Г. В.)</h3>
-      <p>Версия методики Йовайши для подростков.</p>
-      <a class="button" href="https://psytests.org/work/yovrez-run.html">Открыть на PsyTests</a>
-      <div class="motif" aria-hidden="true"></div>
-    </article>
-    <article class="card">
-      <span class="meta">78 вопросов</span>
-      <h3>Карта интересов Голомштока (Голомшток А. Е., Мешковская О. П.)</h3>
-      <p>Оценка интереса к занятиям из разных сфер.</p>
-      <a class="button" href="https://psytests.org/work/mapQ-run.html">Открыть на PsyTests</a>
-      <div class="motif" aria-hidden="true"></div>
-    </article>
-    <article class="card">
-      <span class="meta">42 вопроса</span>
-      <h3>Семь качеств личности (Грецов А. Г.)</h3>
-      <p>Самооценка привычек и поведения в разных ситуациях.</p>
-      <a class="button" href="https://psytests.org/multi/g7kl-run.html">Открыть на PsyTests</a>
-      <div class="motif" aria-hidden="true"></div>
-    </article>
+  <h2 class="section-title" id="tests-title">Опросники</h2>
+  <div class="method-tabs" role="tablist" aria-label="Выбор методики">
+    <button id="tab-holland" class="method-tab" type="button" role="tab" aria-controls="panel-holland" aria-selected="true" tabindex="0">Голланд</button>
+    <button id="tab-skills" class="method-tab" type="button" role="tab" aria-controls="panel-skills" aria-selected="false" tabindex="-1">Склонности</button>
+    <button id="tab-interests" class="method-tab" type="button" role="tab" aria-controls="panel-interests" aria-selected="false" tabindex="-1">Карта интересов</button>
+    <button id="tab-qualities" class="method-tab" type="button" role="tab" aria-controls="panel-qualities" aria-selected="false" tabindex="-1">Качества личности</button>
   </div>
-</section>
-<section class="frame tests demo-tests" id="demo-tests" aria-labelledby="demo-tests-title">
-  <h2 class="section-title" id="demo-tests-title">Демо опросников</h2>
-  <p class="section-lead">Здесь 48 авторских вопросов для проверки интерфейса и скачивания зашифрованного файла.</p>
-  <p id="demo-mode" class="mode-note" hidden>Для пробы сайт подставит вымышленные имя и фамилию.</p>
-  <p id="availability" class="takeaway" role="status">Подключаем защищённое прохождение…</p><div class="program-actions"><button type="button" class="button start-control" id="start-all" disabled>Пройти все четыре</button><button type="button" class="button secondary start-control" id="choose" disabled>Выбрать несколько</button></div><div class="cards" id="cards"></div>
-  <noscript><p>Чтобы проходить опросники и создавать файл, включи JavaScript в браузере.</p></noscript>
+  <section class="method-panel method-holland" id="panel-holland" role="tabpanel" aria-labelledby="tab-holland" tabindex="0">
+    <p class="method-count">42 вопроса</p>
+    <h3>Тест по модели Голланда (Сукамяги А.)</h3>
+    <p>Выбор профессии, которая больше нравится, в каждой паре.</p>
+    <p class="method-status">Вопросы ещё не добавлены.</p>
+  </section>
+  <section class="method-panel method-skills" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" hidden>
+    <p class="method-count">24 вопроса</p>
+    <h3>Опросник профессиональных склонностей (Резапкина Г. В.)</h3>
+    <p>Какие виды деятельности тебя привлекают.</p>
+    <p class="method-status">Вопросы ещё не добавлены.</p>
+  </section>
+  <section class="method-panel method-interests" id="panel-interests" role="tabpanel" aria-labelledby="tab-interests" tabindex="0" hidden>
+    <p class="method-count">78 вопросов</p>
+    <h3>Карта интересов Голомштока (Голомшток А. Е., Мешковская О. П.)</h3>
+    <p>Какие занятия из разных областей вызывают у тебя интерес.</p>
+    <p class="method-status">Вопросы ещё не добавлены.</p>
+  </section>
+  <section class="method-panel method-qualities" id="panel-qualities" role="tabpanel" aria-labelledby="tab-qualities" tabindex="0" hidden>
+    <p class="method-count">42 вопроса</p>
+    <h3>Семь качеств личности (Грецов А. Г.)</h3>
+    <p>Как ты описываешь свои привычки и поведение в разных ситуациях.</p>
+    <p class="method-status">Вопросы ещё не добавлены.</p>
+  </section>
 </section>
 <section class="about" id="about" aria-labelledby="about-title">
   <div class="frame">
     <h2 id="about-title">От интересов к выбору профессии</h2>
     <div>
       <p>Любишь придумывать новое, разбираться в сложном или собирать людей вокруг идеи? Профориентация помогает понять, какие задачи тебя увлекают и в каких профессиях они встречаются.</p>
-      <p>В полных методиках можно исследовать разные стороны выбора профессии. Сохрани интересные выводы для разговора с Ксенией Геннадьевной о том, что попробовать дальше.</p>
+      <p>Здесь собраны методики про интересы, профессиональные склонности и личные качества. Они помогают понять, с какими сферами хочется познакомиться подробнее.</p>
       <a class="about-link" href="#tests">Выбрать опросник</a>
     </div>
   </div>
 </section>
 </main>
-<aside class="privacy-note" aria-label="Обработка данных">
-  <p id="privacy-copy" class="frame">Имя и фамилия добавляются в анкету перед шифрованием. Сайт не отправляет файл и не хранит имена и ответы после закрытия опросника.</p>
-</aside>
 <footer><div class="frame"><span>Проф-Навигатор</span><a href="#top">К началу страницы</a></div></footer>
-<dialog id="quiz" aria-labelledby="quiz-title" aria-describedby="quiz-note">
-  <button type="button" class="close" id="close" aria-label="Закрыть опросник">×</button>
-  <p class="quiz-name" id="quiz-name"></p>
-  <h2 id="quiz-title" tabindex="-1"></h2>
-  <p id="quiz-note"></p>
-  <progress id="quiz-progress" aria-label="Ход прохождения"></progress>
-  <div class="options" id="choices" role="group" aria-labelledby="quiz-title"></div>
-  <fieldset id="identity" hidden>
-    <legend>Данные для анкеты</legend>
-    <label for="first-name">Имя</label>
-    <input id="first-name" autocomplete="off" maxlength="80" required>
-    <label for="last-name">Фамилия</label>
-    <input id="last-name" autocomplete="off" maxlength="80" required>
-  </fieldset>
-  <div id="file-actions" hidden>
-    <div id="delivery" hidden>
-      <label for="invite-code">Код приглашения</label>
-      <input id="invite-code" autocomplete="off" spellcheck="false" maxlength="24">
-      <button type="button" class="button" id="send">Отправить Ксении Геннадьевне</button>
-    </div>
-    <div class="program-actions">
-      <button type="button" class="button secondary" id="download">Скачать файл</button>
-      <button type="button" class="button secondary" id="share" hidden>Поделиться файлом</button>
-    </div>
-    <p class="file-note" id="file-name"></p>
-    <p id="delivery-status" role="status"></p>
-  </div>
-  <div class="quiz-actions">
-    <button type="button" class="button secondary" id="back">Назад</button>
-    <button type="button" class="button" id="next">Дальше</button>
-  </div>
-</dialog>
-<dialog id="chooser" aria-labelledby="chooser-title">
-  <button type="button" class="close" id="choose-close" aria-label="Закрыть выбор">×</button>
-  <h2 id="chooser-title">Выбери опросники</h2>
-  <div class="options" id="select-list"></div>
-  <p id="choose-status" role="status"></p>
-  <button type="button" class="button" id="choose-start">Начать выбранные</button>
-</dialog>
 <script>
-const interestScale = ["Совсем не хочется", "Скорее не хочется", "Пока не знаю", "Скорее хочется", "Очень хочется"];
-const frequencyScale = ["Почти никогда", "Редко", "Иногда", "Часто", "Почти всегда"];
-const quizzes = [
-  {
-    title: "Твой профиль интересов",
-    category: "Шесть направлений модели Голланда",
-    description: "Узнай, какая рабочая среда тебя привлекает.",
-    prompt: "Насколько тебе хочется попробовать это занятие?",
-    scale: interestScale,
-    dimensions: [
-      ["Практика", "собери простое устройство или сделай вещь своими руками", "Настроить датчик, который включает свет при движении.", "Сделать устойчивую подставку из реек или картона."],
-      ["Исследование", "поставь простой эксперимент и сравни результаты", "Проверить, при каком освещении ростки тянутся быстрее.", "Разобраться, почему один способ поиска находит нужную информацию быстрее другого."],
-      ["Творчество", "придумай оформление для небольшого проекта", "Оформить афишу для вымышленного музыкального фестиваля.", "Собрать из звуков короткую заставку для подкаста."],
-      ["Помощь людям", "проведи небольшое занятие по теме, которую знаешь", "Объяснить новичку правила игры и помочь сделать первые ходы.", "Подготовить подсказки для ребят, которые впервые пришли в кружок."],
-      ["Инициатива", "предложи команде идею и собери отклики", "Представить одноклассникам идею нового клуба и пригласить их участвовать.", "Договориться с двумя командами о совместном школьном событии."],
-      ["Порядок", "составь понятный план и проверь, что ничего не упущено", "Наладить хранение файлов большого проекта, чтобы команда находила нужную версию.", "Составить таблицу инвентаря для кружка и сверить записи с вещами."]
-    ]
-  },
-  {
-    title: "Чем хочется заниматься",
-    category: "Профессиональные склонности",
-    description: "Сравни рабочие задачи, которые могут тебе подойти.",
-    prompt: "Насколько тебе хочется взять на себя такую задачу?",
-    scale: interestScale,
-    dimensions: [
-      ["Создавать", "выбери маленький проект, который закончится готовой вещью", "Превратить идею в макет, который можно показать или испытать.", "Сделать первую версию игры или экспоната для выставки."],
-      ["Разбираться", "выбери вопрос и проверь несколько возможных объяснений", "Выяснить, почему у двух похожих проектов получились разные результаты.", "Найти, на каком этапе возникает ошибка в длинной цепочке действий."],
-      ["Объяснять", "попробуй научить кого-то одному конкретному навыку", "Придумать, как объяснить сложную тему через знакомый пример.", "Провести короткое занятие и помочь каждому попробовать новое."],
-      ["Координировать", "возьми на себя расписание небольшого группового проекта", "Распределить работу на неделю так, чтобы никто не ждал чужой части.", "Подготовить план события и собрать команду на репетицию."],
-      ["Улучшать", "попроси человека попробовать твою идею и доработай один неудобный шаг", "Посмотреть, где люди спотыкаются в инструкции, и упростить эти места.", "Доработать уже работающую вещь после нескольких проб."]
-    ]
-  },
-  {
-    title: "Карта твоих увлечений",
-    category: "Сферы интересов",
-    description: "Найди темы для первого кружка, проекта или пробы.",
-    prompt: "Насколько тебе интересно заняться этим в свободное время?",
-    scale: interestScale,
-    dimensions: [
-      ["Технологии", "сделай простую веб-страницу или попробуй собрать электронный проект", "Сделать мини-сайт о любимом занятии.", "Понять, как телефон определяет наклон и поворот."],
-      ["Наука и природа", "понаблюдай за чем-то в природе и запиши закономерности", "Составить карту птиц, которых можно увидеть рядом с домом.", "Сравнить способы очистки воды на безопасной модели."],
-      ["Дизайн и медиа", "сделай небольшой визуальный или аудиопроект", "Снять минутное видео, в котором история понятна без слов.", "Собрать серию иллюстраций в едином стиле."],
-      ["Люди и общество", "возьми короткое интервью или найди школьный волонтёрский проект", "Расспросить людей, чего им не хватает в вашем районе.", "Придумать удобную памятку для новых учеников."],
-      ["Бизнес и организация", "посчитай ресурсы для небольшой ярмарки или встречи", "Распланировать бюджет и задачи команды для школьной ярмарки.", "Придумать небольшое мероприятие и понять, кому оно пригодится."],
-      ["Движение и здоровье", "придумай и проведи понятную разминку для себя или команды", "Подобрать несколько упражнений для разминки перед командной игрой.", "Собрать маршрут для прогулки с разным уровнем нагрузки."]
-    ]
-  },
-  {
-    title: "Твои рабочие привычки",
-    category: "Семь качеств в повседневных ситуациях",
-    description: "Посмотри, какие привычки помогают тебе в учёбе и проектах.",
-    prompt: "Как часто это похоже на тебя?",
-    scale: frequencyScale,
-    dimensions: [
-      ["Любопытство", "выбери вопрос и проверь ответ на практике", "Если замечаю что-то неожиданное, ищу этому объяснение.", "Сравниваю несколько способов решения, чтобы понять, чем они отличаются."],
-      ["Самостоятельность", "выбери посильную задачу и сам реши, с чего начать", "Приступаю к понятной задаче без напоминания.", "Пробую первый способ самостоятельно и обращаюсь за помощью, если застреваю."],
-      ["Настойчивость", "вернись к сложной задаче и попробуй один новый подход", "После неудачной попытки выделяю время попробовать иначе.", "Возвращаюсь к делу после перерыва, если с первого раза не получилось."],
-      ["Гибкость", "сделай запасной план для проекта, в котором могут поменяться условия", "Когда условия меняются, перестраиваю план.", "Могу отказаться от своей идеи, если появляется способ получше."],
-      ["Сотрудничество", "попробуй взять совместную задачу с понятным распределением ролей", "Спрашиваю участников команды, какая роль им удобна.", "При разногласии стараюсь понять, что важно каждому."],
-      ["Организованность", "разбей ближайшее дело на три понятных шага", "Перед большим заданием продумываю, какие шаги нужны.", "Перед сдачей проверяю, что все части работы на месте."],
-      ["Инициативность", "предложи одно изменение, которое сделает общее дело удобнее", "Предлагаю идею, когда вижу возможность улучшить общее дело.", "Если обсуждение зашло в тупик, предлагаю конкретный следующий шаг."]
-    ]
-  }
-];
-const byId = id => document.getElementById(id);
-const dialog = byId("quiz");
-const quizName = byId("quiz-name");
-const title = byId("quiz-title");
-const note = byId("quiz-note");
-const progress = byId("quiz-progress");
-const choices = byId("choices");
-
-
-const back = byId("back");
-const next = byId("next");
-let questions = [];
-let answers = [];
-let position = 0;
-let session = 0;
-
-function element(tag, value, className) {
-  const node = document.createElement(tag);
-  node.textContent = value;
-  if (className) node.className = className;
-  return node;
-}
-
-function countQuestions(quiz) {
-  return quiz.dimensions.reduce((total, dimension) => total + dimension.length - 2, 0);
-}
-
-for (const quiz of quizzes) {
-  const card = element("article", "", "card");
-  const count = countQuestions(quiz);
-  const start = element("button", "Начать", "button start-control");
-  start.type = "button";
-  start.disabled = true;
-  start.setAttribute("aria-label", "Начать опросник «" + quiz.title + "»");
-  start.addEventListener("click", () => startQuiz([quiz]));
-  const motif = element("div", "", "motif");
-  motif.setAttribute("aria-hidden", "true");
-  card.append(
-    element("span", quiz.category + " · " + count + " вопросов", "meta"),
-    element("h3", quiz.title),
-    element("p", quiz.description),
-    start,
-    motif
-  );
-  byId("cards").append(card);
-}
-
-function startQuiz(selection) {
-  if (!recipientKey) return;
-  session += 1;
-  selected = selection;
-  questions = [];
-  selection.forEach((quiz,group) => {
-    const rounds = Math.max(...quiz.dimensions.map(dimension => dimension.length - 2));
-    for (let round = 0; round < rounds; round++) {
-      quiz.dimensions.forEach((dimension,index) => {
-        const text = dimension[round + 2];
-        if (text) questions.push({text,index,group});
-      });
-    }
+const tabs = Array.from(document.querySelectorAll(".method-tab"));
+function activate(index, moveFocus) {
+  tabs.forEach((tab, i) => {
+    const active = i === index;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
   });
-  answers = [];
-  position = 0;
-  dialog.showModal();
-  showQuestion();
+  if (moveFocus) tabs[index].focus();
 }
-
-function showQuestion() {
-  const {text,group} = questions[position];
-  const active = selected[group];
-  quizName.textContent = selected.length === 1 ? active.title : (group + 1) + " из " + selected.length + " · " + active.title;
-  title.textContent = text;
-  note.textContent = (position + 1) + " из " + questions.length + " · " + active.prompt;
-  progress.max = questions.length;
-  progress.value = answers.filter(value => value !== undefined).length;
-  progress.hidden = false;
-  choices.hidden = false;
-  fieldset.hidden = true;
-  stage = "question";
-  byId("file-actions").hidden = true;
-  choices.replaceChildren();
-  active.scale.forEach((label, value) => {
-    const row = element("label", "", "option");
-    const radio = document.createElement("input");
-    radio.type = "radio";
-    radio.name = "quiz-choice";
-    radio.checked = answers[position] === value;
-    radio.addEventListener("change", () => {
-      answers[position] = value;
-      progress.value = answers.filter(answer => answer !== undefined).length;
-      next.disabled = false;
-    });
-    row.append(radio, document.createTextNode(label));
-    choices.append(row);
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => activate(index, false));
+  tab.addEventListener("keydown", event => {
+    const targets = {
+      ArrowLeft:(index - 1 + tabs.length) % tabs.length,
+      ArrowRight:(index + 1) % tabs.length,
+      Home:0,
+      End:tabs.length - 1
+    };
+    if (!Object.hasOwn(targets,event.key)) return;
+    event.preventDefault();
+    activate(targets[event.key], true);
   });
-  back.hidden = position === 0;
-  next.textContent = position === questions.length - 1 ? "Завершить ответы" : "Дальше";
-  next.disabled = answers[position] === undefined;
-  title.focus();
-}
-
-const publicJwk = {"kty":"RSA","n":"tzvCFcOUKJ3QLRpS6Efp9P1YaQqzB7hip7ykS-dPycHfpPsfMD6s4Hb-L39vwXlSIkeXoKYHungxcxZiaYRpVPamWUIdNp5Qg1OybuLvIkTxwytG-9FEop2SomJWyVnGOw1ccy5Xof2meAavafYRfY3DSu9TRcMxXiO_0YLJGij1igmNHKpK8JqeMZVK5H6Dg-koBoTQVNkZA3gK-Tuiguz-pI5OQBF1nx_mfOcazsKa7qxWoHgGzqjFraAV3iBjkIaIPJe60mc2yf_1Crpd3283EbTZu-nBBLthJ7khpzjfK1Ud-KSjM9L64wqMyhxXsFRedB8PNUHmUglRY7vV-9CIEp3Sf0Wr7J4N8pIL3b8Zs9JQ_Ye_9EZU6M1f0CypoVz7-AgYfvJ4Y-g0eRRmKDslw1QoYVGPcxvHQX5azMhPl3oqScELiCLRlys6drCbUWzoeZXIOpvILqKva6wLaoOfRugsq9xWjuOHEC07oInZauy2CsAZ4xQml_m3BBuz","e":"AQAB","alg":"RSA-OAEP-256","ext":true,"key_ops":["encrypt"]}; // Only the verified public key from the recipient belongs here.
-const trialMode = true; // Set false only after the recipient verifies her own public key.
-const deliveryUrl = ""; // HTTPS origin plus /api/reports, configured when the inbox is deployed.
-const reportKind = "prof-navigator-report-v2";
-const subtle = globalThis.crypto?.subtle;
-const encoder = new TextEncoder();
-const toBase64 = source => btoa(Array.from(new Uint8Array(source), byte => String.fromCharCode(byte)).join(""));
-const fieldset = byId("identity");
-const first = byId("first-name");
-const last = byId("last-name");
-const notice = byId("availability");
-const delivery = byId("delivery");
-const code = byId("invite-code");
-let invitationFromLink = /^#invite=([A-Za-z0-9_-]{22})$/.exec(location.hash)?.[1] || "";
-if (invitationFromLink) history.replaceState(null, "", location.pathname + location.search + "#tests");
-const send = byId("send");
-const share = byId("share");
-const feedback = byId("delivery-status");
-let recipientKey;
-let stage = "question";
-let selected = [];
-let prepared;
-let busy = false;
-let fileKept = false;
-const deliveryAvailable = !trialMode && Boolean(deliveryUrl);
-
-async function enableCollection() {
-  if (!publicJwk || !subtle) {
-    notice.textContent = "Защищённое прохождение сейчас недоступно. Открой сайт в актуальном браузере.";
-    return;
-  }
-  try {
-    recipientKey = await subtle.importKey("jwk", publicJwk, {name:"RSA-OAEP",hash:"SHA-256"}, false, ["encrypt"]);
-    if (recipientKey.algorithm.modulusLength < 3072) throw Error("Key is too short");
-    notice.hidden = true;
-    byId("demo-mode").hidden = !trialMode;
-    if (trialMode) byId("privacy-copy").textContent = "Пробный файл зашифрован и скачивается на устройство. Сайт подставляет вымышленные имя и фамилию и очищает ответы после закрытия опросника.";
-    document.querySelectorAll(".start-control").forEach(control => { control.disabled = false; });
-  } catch {
-    recipientKey = undefined;
-    notice.textContent = "Защищённое прохождение сейчас недоступно.";
-  }
-}
-
-function showIdentity() {
-  stage = "identity";
-  title.textContent = trialMode ? "Подготовь пробную анкету" : "Подготовь анкету для Ксении Геннадьевны";
-  note.textContent = trialMode
-    ? "Ответы по выбранным опросникам попадут в один зашифрованный файл. Для пробы сайт подставит вымышленные имя и фамилию."
-    : "Введи имя и фамилию один раз. Ответы по всем выбранным опросникам попадут в один зашифрованный файл.";
-  progress.hidden = true;
-  choices.replaceChildren();
-  choices.hidden = true;
-  fieldset.hidden = trialMode;
-  next.textContent = "Подготовить анкету";
-  next.disabled = false;
-  if (trialMode) title.focus();
-  else first.focus();
-}
-
-async function prepareReport() {
-  if (!trialMode) {
-    first.setCustomValidity(first.value.trim() ? "" : "Введи имя.");
-    last.setCustomValidity(last.value.trim() ? "" : "Введи фамилию.");
-    if (!first.reportValidity() || !last.reportValidity()) return;
-  }
-  const request = session;
-  const sections = selected.map(quiz => ({
-    quiz:quiz.title,
-    themes:quiz.dimensions.map(([label,hint]) => ({label,hint})),
-    responses:[]
-  }));
-  questions.forEach(({text,index,group}, i) => {
-    sections[group].responses.push({question:text, theme:index, answer:selected[group].scale[answers[i]], value:answers[i]});
-  });
-  const report = {
-    firstName:trialMode ? "Пробная" : first.value.trim(),
-    lastName:trialMode ? "Анкета" : last.value.trim(),
-    sections
-  };
-  setBusy(true);
-  try {
-    const key = await subtle.generateKey({name:"AES-GCM",length:256}, true, ["encrypt"]);
-    const iv = crypto.getRandomValues(new Uint8Array(12));
-    const rawKey = new Uint8Array(await subtle.exportKey("raw", key));
-    let wrapped;
-    try {
-      wrapped = await subtle.encrypt({name:"RSA-OAEP"}, recipientKey, rawKey);
-    } finally { rawKey.fill(0); }
-    const encrypted = await subtle.encrypt({name:"AES-GCM",iv,additionalData:encoder.encode(reportKind)}, key, encoder.encode(JSON.stringify(report)));
-    if (request !== session || !dialog.open) return;
-    const envelope = {kind:reportKind, iv:toBase64(iv), key:toBase64(wrapped), data:toBase64(encrypted)};
-    const filename = (trialMode ? "prof-demo-" : "prof-navigator-") + crypto.randomUUID() + ".pnreport";
-    const file = new File([JSON.stringify(envelope)], filename, {type:"application/octet-stream"});
-    prepared = {envelope, file};
-    first.value = last.value = "";
-    answers = [];
-    stage = "done";
-    title.textContent = trialMode ? "Пробный файл готов" : "Зашифрованная анкета готова";
-    note.textContent = trialMode
-      ? "Скачай файл, чтобы проверить загрузку и открытие в программе. В пробной анкете указано вымышленное имя."
-      : deliveryAvailable
-        ? "Если Ксения Геннадьевна выдала код, можно отправить файл прямо с сайта."
-        : "Скачай файл и прикрепи его в личном чате с Ксенией Геннадьевной.";
-    fieldset.hidden = true;
-    back.hidden = true;
-    next.textContent = "К опросникам";
-    byId("file-actions").hidden = false;
-    delivery.hidden = !deliveryAvailable;
-    byId("file-name").textContent = "Имя файла · " + filename;
-    code.value ||= invitationFromLink;
-    share.hidden = trialMode || !canShareFile(file);
-    title.focus();
-  } catch {
-    if (request === session && dialog.open) note.textContent = "Не удалось зашифровать анкету. Попробуй ещё раз.";
-  } finally {
-    if (request === session && dialog.open) setBusy(false);
-  }
-}
-
-function setBusy(value) {
-  busy = value;
-  for (const control of [next,back,byId("close"),send]) control.disabled = value;
-}
-
-function canShareFile(file) {
-  try { return Boolean(navigator.canShare?.({files:[file]}) && navigator.share); }
-  catch { return false; }
-}
-
-function downloadReport() {
-  if (!prepared) return;
-  const url = URL.createObjectURL(prepared.file);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = prepared.file.name;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
-  fileKept = true;
-  feedback.textContent = trialMode
-    ? "Проверь папку загрузок браузера."
-    : "Найди скачанный файл в загрузках и прикрепи его в личном чате.";
-}
-
-share.addEventListener("click", async () => {
-  if (!prepared) return;
-  try {
-    await navigator.share({files:[prepared.file]});
-    if (dialog.open) {
-      fileKept = true;
-      feedback.textContent = "Проверь отправку в выбранном приложении.";
-    }
-  } catch (error) {
-    if (error.name !== "AbortError" && dialog.open) feedback.textContent = "Не удалось открыть меню отправки. Скачай файл.";
-  }
 });
-
-send.addEventListener("click", async () => {
-  if (!deliveryAvailable || busy || !prepared) return;
-  const invite = code.value.trim();
-  if (!/^[A-Za-z0-9_-]{22}$/.test(invite)) {
-    feedback.textContent = "Вставь код приглашения, который выдала Ксения Геннадьевна.";
-    code.focus();
-    return;
-  }
-  setBusy(true);
-  feedback.textContent = "Отправляю зашифрованную анкету…";
-  try {
-    const response = await fetch(deliveryUrl, {
-      method:"POST", headers:{"Content-Type":"application/json"}, credentials:"omit",
-      referrerPolicy:"no-referrer", redirect:"error", signal:AbortSignal.timeout(15000),
-      body:JSON.stringify({invite, report:prepared.envelope})
-    });
-    if (response.status === 403 || response.status === 409) {
-      feedback.textContent = "Код просрочен, уже использован для другой анкеты или введён с ошибкой. Можно скачать файл.";
-    } else if (response.ok && (await response.json()).received === true) {
-      feedback.textContent = "Анкета доставлена в закрытый кабинет.";
-      delivery.hidden = true;
-      fileKept = true;
-      invitationFromLink = code.value = "";
-    } else {
-      throw Error("No receipt");
-    }
-  } catch {
-    feedback.textContent = "Подтверждение не получено. Повтори отправку тем же кодом или скачай файл.";
-  } finally { setBusy(false); }
-});
-byId("download").addEventListener("click", downloadReport);
-next.addEventListener("click", () => {
-  if (busy) return;
-  if (stage === "done") {
-    requestClose();
-    return;
-  }
-  if (stage === "identity") void prepareReport();
-  if (stage !== "question" || answers[position] === undefined) return;
-  position += 1;
-  if (position === questions.length) showIdentity();
-  else showQuestion();
-});
-back.addEventListener("click", () => {
-  if (busy || stage === "done" || position === 0) return;
-  position -= 1;
-  showQuestion();
-});
-for (const field of [first,last]) {
-  field.addEventListener("input", () => field.setCustomValidity(""));
-  field.addEventListener("keydown", event => {
-    if (event.key === "Enter" && stage === "identity" && !busy) {
-      event.preventDefault();
-      if (field === first) last.focus();
-      else void prepareReport();
-    }
-  });
-}
-function requestClose() {
-  if (busy) return;
-  if (!fileKept && (prepared || answers.some(value => value !== undefined))) {
-    const message = prepared ? "Закрыть анкету без скачивания файла?" : "Закрыть опросники? Ответы в этой анкете сбросятся.";
-    if (!window.confirm(message)) return;
-  }
-  dialog.close();
-}
-byId("close").addEventListener("click", requestClose);
-dialog.addEventListener("cancel", event => {
-  event.preventDefault();
-  requestClose();
-});
-dialog.addEventListener("close", () => {
-  session += 1;
-  position = 0;
-  questions = [];
-  answers = [];
-  selected = [];
-  prepared = undefined;
-  fileKept = false;
-  byId("file-name").textContent = "";
-  first.value = last.value = code.value = "";
-  byId("file-actions").hidden = true;
-  delivery.hidden = true;
-  feedback.textContent = note.textContent = "";
-  choices.replaceChildren();
-});
-const chooser = byId("chooser");
-const selectList = byId("select-list");
-quizzes.forEach((quiz,index) => {
-  const box = document.createElement("input");
-  box.type = "checkbox";
-  box.value = index;
-  box.checked = true;
-  const row = element("label", "", "option");
-  const label = element("span", "", "chooser-item");
-  label.append(element("span", quiz.title), element("small", countQuestions(quiz) + " вопросов"));
-  row.append(box, label);
-  box.addEventListener("change", updateSelection);
-  selectList.append(row);
-});
-function checkedQuizzes() {
-  return Array.from(selectList.querySelectorAll(":checked"), box => quizzes[Number(box.value)]);
-}
-function updateSelection() {
-  const selection = checkedQuizzes();
-  const total = selection.reduce((count, quiz) => count + countQuestions(quiz), 0);
-  byId("choose-status").textContent = selection.length ? "Выбрано " + selection.length + " из 4 · Всего вопросов " + total : "Выбери хотя бы один опросник.";
-  byId("choose-start").disabled = selection.length === 0;
-}
-byId("start-all").addEventListener("click", () => startQuiz(quizzes));
-byId("choose").addEventListener("click", () => {
-  updateSelection();
-  chooser.showModal();
-});
-byId("choose-close").addEventListener("click", () => chooser.close());
-byId("choose-start").addEventListener("click", () => {
-  const selection = checkedQuizzes();
-  if (!selection.length) return;
-  chooser.close();
-  startQuiz(selection);
-});
-void enableCollection();
 </script>
 </body>
 </html>
