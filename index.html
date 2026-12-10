@@ -159,6 +159,9 @@ footer a { display: grid; min-height: 44px; place-items: center; }
   .nav { gap: 8px; }
   .method-panel[data-stage] { padding-inline: 16px; }
 }
+@media (max-width: 440px) {
+  .nav nav a[href="#about"] { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
