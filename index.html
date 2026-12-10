@@ -33,6 +33,7 @@ header{position:sticky;z-index:5;top:0;background:#ffffffec;backdrop-filter:blur
 .method-status .button{margin-top:12px}.method-runner{margin-top:22px;padding-top:20px;border-top:1px solid #bfcbe4}.method-runner h4{margin:5px 0 12px;font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.2}.method-runner .step-position{font-size:.92rem;font-weight:650}.method-runner progress{width:min(360px,100%);accent-color:#065dcc}
 .question-options{border:0;margin:13px 0 0;padding:0;min-width:0}.question-options legend{margin-bottom:7px}.question-option{display:flex;align-items:center;gap:10px;min-height:44px;background:white;border:1px solid #ccd3e0;border-radius:10px;padding:8px 11px;margin:6px 0;cursor:pointer}.question-option:focus-within{outline:2px solid #065dcc}.question-option:has(input:checked){border-color:#065dcc;background:#f5f9ff}.question-option input{flex-shrink:0;accent-color:#065dcc}
 .question-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.review-list{padding-left:24px}.review-list li{padding:8px 0 12px;border-bottom:1px solid #cbd6e8}.review-list .button{margin-top:6px}
+.report-form{display:grid;gap:12px;margin-top:16px;max-width:380px}.report-form label{display:grid;gap:4px;font-weight:650}.report-form input{font:inherit;min-height:44px;width:100%;padding:8px 12px;border:1px solid #8993a5;border-radius:10px;background:#fff}.report-form input[readonly]{background:#f5f5f7}
 </style>
 </head>
 <body id="top">
@@ -48,7 +49,7 @@ header{position:sticky;z-index:5;top:0;background:#ffffffec;backdrop-filter:blur
 </section>
 <section class="frame tests" id="tests" aria-labelledby="tests-title">
   <h2 class="section-title" id="tests-title">Опросники</h2>
-  <p class="section-lead">Выбери методику. Ответы видны во время прохождения. Сохранение и отправка анкет пока недоступны.</p>
+  <p class="section-lead">Выбери методику. После прохождения можно скачать зашифрованную анкету и передать её Ксении Геннадьевне.</p>
   <div class="method-tabs" role="tablist" aria-label="Выбор методики">
     <button id="tab-holland" class="method-tab" type="button" role="tab" aria-controls="panel-holland" aria-selected="true" tabindex="0">Голланд</button>
     <button id="tab-skills" class="method-tab" type="button" role="tab" aria-controls="panel-skills" aria-selected="false" tabindex="-1">Склонности</button>
@@ -96,6 +97,7 @@ header{position:sticky;z-index:5;top:0;background:#ffffffec;backdrop-filter:blur
 </section>
 </main>
 <footer><div class="frame"><span>Проф-Навигатор</span><a href="#top">К началу страницы</a></div></footer>
+<script id="report-recipient" type="application/json">{"alg":"RSA-OAEP-256","e":"AQAB","ext":true,"key_ops":["encrypt"],"kty":"RSA","n":"tzvCFcOUKJ3QLRpS6Efp9P1YaQqzB7hip7ykS-dPycHfpPsfMD6s4Hb-L39vwXlSIkeXoKYHungxcxZiaYRpVPamWUIdNp5Qg1OybuLvIkTxwytG-9FEop2SomJWyVnGOw1ccy5Xof2meAavafYRfY3DSu9TRcMxXiO_0YLJGij1igmNHKpK8JqeMZVK5H6Dg-koBoTQVNkZA3gK-Tuiguz-pI5OQBF1nx_mfOcazsKa7qxWoHgGzqjFraAV3iBjkIaIPJe60mc2yf_1Crpd3283EbTZu-nBBLthJ7khpzjfK1Ud-KSjM9L64wqMyhxXsFRedB8PNUHmUglRY7vV-9CIEp3Sf0Wr7J4N8pIL3b8Zs9JQ_Ye_9EZU6M1f0CypoVz7-AgYfvJ4Y-g0eRRmKDslw1QoYVGPcxvHQX5azMhPl3oqScELiCLRlys6drCbUWzoeZXIOpvILqKva6wLaoOfRugsq9xWjuOHEC07oInZauy2CsAZ4xQml_m3BBuz"}</script>
 <script id="question-banks" type="application/json">
 {
   "holland": {
@@ -1235,6 +1237,46 @@ function action(label, callback, secondary = false) {
   return node;
 }
 
+const reportKind = "prof-navigator-report-v3";
+const encoder = new TextEncoder();
+const publicJwk = JSON.parse(document.getElementById("report-recipient").textContent);
+
+function toBase64(bytes) {
+  let binary = "";
+  for (const byte of new Uint8Array(bytes)) binary += String.fromCharCode(byte);
+  return btoa(binary);
+}
+
+async function encryptReport(report) {
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle) throw Error("Web Crypto unavailable");
+  const recipient = await subtle.importKey("jwk", publicJwk, {name:"RSA-OAEP",hash:"SHA-256"}, false, ["encrypt"]);
+  if (recipient.algorithm.modulusLength < 3072) throw Error("Recipient key is too short");
+  const sessionKey = await subtle.generateKey({name:"AES-GCM",length:256}, true, ["encrypt"]);
+  const rawKey = new Uint8Array(await subtle.exportKey("raw", sessionKey));
+  let wrappedKey;
+  try {
+    wrappedKey = await subtle.encrypt({name:"RSA-OAEP"}, recipient, rawKey);
+  } finally { rawKey.fill(0); }
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const plain = encoder.encode(JSON.stringify(report));
+  try {
+    const data = await subtle.encrypt({name:"AES-GCM",iv,additionalData:encoder.encode(reportKind)}, sessionKey, plain);
+    return JSON.stringify({kind:reportKind,iv:toBase64(iv),key:toBase64(wrappedKey),data:toBase64(data)});
+  } finally { plain.fill(0); }
+}
+
+function downloadReport(envelope, filename) {
+  const url = URL.createObjectURL(new Blob([envelope], {type:"application/octet-stream"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
 function mountQuestionnaire(panel, bank) {
   const runner = panel.querySelector(".method-runner");
   const intro = panel.querySelector(".method-status");
@@ -1323,16 +1365,81 @@ function mountQuestionnaire(panel, bank) {
       list.append(row);
     });
     body.replaceChildren(list);
-    actions.replaceChildren(action("Завершить", finish));
+    actions.replaceChildren(action("Продолжить к скачиванию", showIdentity), action("Закрыть опросник", reset, true));
     title.focus();
   }
 
-  function finish() {
-    answers = [];
+  function showIdentity() {
     positionText.textContent = "";
-    title.textContent = "Опросник завершён";
-    body.replaceChildren(make("p", "Ответы очищены. Отправка анкет пока недоступна."));
-    actions.replaceChildren(action("К описанию опросника", reset));
+    title.textContent = "Анкета для Ксении Геннадьевны";
+    const note = make("p", "Имя, фамилия и ответы попадут в зашифрованный файл. Сайт обрабатывает их в твоём браузере. Скачай файл и передай его Ксении Геннадьевне.");
+    const form = make("form", "", "report-form");
+    const fields = ["Имя", "Фамилия"].map(label => {
+      const wrapper = make("label", label);
+      const input = document.createElement("input");
+      input.type = "text";
+      input.autocomplete = "off";
+      input.maxLength = 100;
+      input.required = true;
+      input.addEventListener("input", () => input.setCustomValidity(""));
+      wrapper.append(input);
+      form.append(wrapper);
+      return input;
+    });
+    const [first, last] = fields;
+    const status = make("p", "");
+    status.setAttribute("role", "status");
+    const prepare = make("button", "Подготовить зашифрованный файл", "button");
+    prepare.type = "submit";
+    const back = action("К проверке ответов", showReview, true);
+    const close = action("Закрыть опросник", reset, true);
+    form.append(prepare, status);
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (prepare.disabled) return;
+      for (const input of fields) {
+        input.setCustomValidity(input.value.trim() ? "" : "Заполни это поле.");
+        if (!input.reportValidity()) return;
+      }
+      const report = {
+        firstName:first.value.trim(),
+        lastName:last.value.trim(),
+        sections:[{
+          quiz:panel.querySelector("h3").textContent,
+          responses:bank.questions.map((question,index) => ({
+            question:question.text,
+            options:question.options ?? bank.options,
+            selected:answers[index]
+          }))
+        }]
+      };
+      prepare.disabled = back.disabled = close.disabled = true;
+      for (const input of fields) input.readOnly = true;
+      status.textContent = "Шифруем анкету…";
+      try {
+        const envelope = await encryptReport(report);
+        const filename = "prof-navigator-" + crypto.randomUUID() + ".pnreport";
+        first.value = last.value = "";
+        showDownload(envelope, filename);
+      } catch {
+        status.textContent = "Не удалось подготовить файл. Попробуй ещё раз в актуальном браузере через HTTPS.";
+        prepare.disabled = back.disabled = close.disabled = false;
+        for (const input of fields) input.readOnly = false;
+      }
+    });
+    body.replaceChildren(note, form);
+    actions.replaceChildren(back, close);
+    first.focus();
+  }
+
+  function showDownload(envelope, filename) {
+    answers = [];
+    title.textContent = "Зашифрованная анкета готова";
+    body.replaceChildren(make("p", "Скачай файл .pnreport и передай его Ксении Геннадьевне. Она откроет его своим закрытым ключом."));
+    actions.replaceChildren(
+      action("Скачать анкету", () => downloadReport(envelope, filename)),
+      action("К описанию опросника", reset, true)
+    );
     title.focus();
   }
 
