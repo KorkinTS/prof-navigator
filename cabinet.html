@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://korkints.github.io/prof-navigator/updates/; base-uri 'none'; form-action 'none'">
+<title>Кабинет специалиста — Talantiora</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0 auto;padding:32px 18px 56px;max-width:780px;background:#f5f7fb;color:#1d2738;font:16px/1.55 system-ui,sans-serif}h1,h2{line-height:1.12;letter-spacing:-.03em}h1{font-size:clamp(2rem,7vw,3.8rem);margin:.35em 0}main>p{color:#495469}section{margin-top:19px;padding:20px;border:1px solid #dfe5ee;border-radius:20px;background:#fff}section h2{margin:0}label{display:block;font-weight:650;margin-top:12px}input{width:100%;margin:5px 0 0;padding:8px;font:inherit;border:1px solid #aeb8c9;border-radius:9px}button{margin:12px 5px 0 0;min-height:44px;padding:6px 15px;border-radius:999px;border:1px solid transparent;background:#065dcc;color:white;font:650 1rem system-ui;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #065dcc;outline-offset:3px}.message{margin:0;color:#46536b}.accent{padding:9px 13px;border-radius:10px;background:#eaf2ff;font-weight:650}li+li{margin-top:8px}#summary>li+li{margin-top:2px}
+select{width:100%;margin-top:5px;padding:8px;font:inherit;border:1px solid #aeb8c9;border-radius:9px}summary{cursor:pointer;font-weight:650}summary:focus-visible,select:focus-visible{outline:2px solid #065dcc;outline-offset:3px}
+#key-options{margin:12px 0}#remember-option{display:flex;align-items:center;gap:8px;font-weight:500}#remember-key{width:auto;margin:0;padding:0;accent-color:#065dcc}#forget-key{background:white;color:#24324d;border-color:#aeb8c9;margin:6px 0}
+body{font-family:"Comic Sans MS","Comic Sans",cursive,system-ui}button{font-family:inherit}.update-card{background:#eaf2ff;border-color:#c6d9f5}.update-card h2{font-size:1.25rem}.update-card .message{margin-top:8px}
+
+@font-face{font-family:Comfortaa;src:url(assets/comfortaa-cyrillic-wght-normal.woff2)}
+@font-face{font-family:Comfortaa;src:url(assets/comfortaa-latin-wght-normal.woff2);unicode-range:U+0000-00FF}
+body{max-width:none;padding:0;background:#191121;color:#faf4ff;font:16px/1.6 Comfortaa,system-ui,sans-serif}
+header{background:#17101e;padding:0 24px}header div{max-width:980px;min-height:65px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #ffffff24}header a{color:#faf4ff;text-decoration:none}header a:hover{text-decoration:underline}header img{width:150px;display:block;filter:brightness(0) invert(1)}
+main{max-width:820px;margin:auto;padding:55px 24px 80px}h1{font-size:clamp(2.4rem,6vw,4rem);color:#e8dbff}h2{font-size:1.35rem;color:#e8dbff}main>p,.message{color:#d3c4df}section{margin-top:20px;padding:clamp(20px,4vw,36px);border:1px solid #6f527f;border-radius:23px;background:#30203e}label{color:#eee4f7}input,select{background:#24182f;color:#faf4ff;border:1px solid #806793}input[type=checkbox]{width:auto;margin:0;accent-color:#ffad63}button{background:#ffad63;color:#271326;font-family:inherit}button:hover:not(:disabled){background:#ffc287}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffad63;outline-offset:3px}.accent{background:#392750;color:#faf4ff}.update-card{display:none}#forget-key{background:transparent;color:#faf4ff;border-color:#806793}#remember-option{align-items:flex-start}a{color:#ffbd80}details summary{color:#e8dbff}#login-status{margin-top:10px}.login-note{font-size:.86rem;color:#d3c4df}
+</style>
+</head>
+<body>
+<header><div><a href="index.html" aria-label="Talantiora, на главную"><img src="assets/talantiora-wordmark.webp" alt="Talantiora"></a><a href="index.html#tests">Опросники</a></div></header>
+<main>
+<h1>Кабинет специалиста</h1>
+<p>Войдите с закрытым ключом, чтобы открыть зашифрованные анкеты.</p>
+<p id="unavailable" class="accent" hidden>Шифрование недоступно в этом браузере. Открой файл в актуальной версии Edge, Chrome или Firefox.</p>
+<section class="update-card" aria-labelledby="update-heading">
+<h2 id="update-heading">Обновление программы</h2>
+<p class="message" id="update-status" role="status">Установленная версия 2. Для проверки нужен интернет.</p>
+<button id="check-update" type="button">Проверить обновления</button>
+<button id="download-update" type="button" hidden>Скачать обновление</button>
+</section>
+<details id="create-keys"><summary>Создать новую пару ключей</summary><section>
+<h2>Создать ключи</h2>
+<p>Сделай это один раз. Сохрани закрытый ключ и пароль у себя. Новый открытый ключ нужно подключить к сайту, прежде чем им можно будет шифровать новые анкеты. Потеря закрытого ключа или пароля лишит доступа к уже полученным анкетам.</p>
+<label for="new-password">Пароль для закрытого ключа</label>
+<input id="new-password" type="password" minlength="14" maxlength="256" autocomplete="off" placeholder="Не короче 14 символов">
+<button id="generate" type="button">Создать пару ключей</button>
+<div id="key-downloads" hidden>
+<button id="save-secret" type="button">Скачать закрытый ключ</button>
+<button id="save-public" type="button" disabled>Скачать открытый ключ</button>
+</div>
+<p class="message" id="key-status" role="status"></p>
+</section></details>
+<section id="login-section">
+<h2>Вход в кабинет</h2>
+<p id="saved-key-status" class="message" role="status" hidden></p>
+<button id="forget-key" type="button" hidden>Забыть сохранённый ключ</button>
+<details id="key-options" open><summary>Файл закрытого ключа</summary>
+<label for="secret-file">Выбрать .pnkey или ZIP с закрытым ключом</label>
+<input id="secret-file" type="file" accept=".pnkey,.zip" aria-describedby="zip-key-note">
+<p class="message" id="zip-key-note">Из ZIP программа сама возьмёт один файл .pnkey. Подойдёт архив без пароля на сам ZIP.</p>
+</details>
+<label for="key-password">Пароль закрытого ключа</label>
+<input id="key-password" type="password" maxlength="256" autocomplete="current-password">
+<label id="remember-option"><input id="remember-key" type="checkbox">Запомнить ключ и пароль в этом браузере</label>
+<p class="login-note">Пароль и зашифрованный ключ сохранятся в данных браузера. Любой, у кого есть доступ к этому профилю браузера, сможет открыть анкеты.</p>
+<button id="login" type="button">Войти</button>
+<p class="message" id="login-status" role="status"></p>
+</section>
+<section id="report-upload" hidden>
+<h2>Открыть анкету</h2>
+<button id="logout" type="button">Выйти из кабинета</button>
+<p>Выберите полученный файл анкеты.</p>
+<label for="report-file">Зашифрованные анкеты</label>
+<input id="report-file" type="file" accept=".pnreport,.pnbatch" multiple>
+<button id="open-report" type="button">Расшифровать</button>
+<button id="clear" type="button">Очистить экран</button>
+<p class="message" id="report-status" role="status"></p>
+</section>
+<section id="report-picker" hidden><label for="report-options">Открытые анкеты</label><select id="report-options"></select></section>
+<section id="report" hidden>
+<h2 id="report-name"></h2>
+<div id="report-sections"></div>
+</section>
+</main>
+<script>
+const subtle = globalThis.crypto?.subtle;
+const encoder = new TextEncoder();
+const decoder = new TextDecoder("utf-8", {fatal:true});
+const toBase64 = source => btoa(Array.from(new Uint8Array(source), byte => String.fromCharCode(byte)).join(""));
+const fromBase64 = value => Uint8Array.from(atob(value), char => char.charCodeAt(0));
+const randomBytes = size => crypto.getRandomValues(new Uint8Array(size));
+
+function saveFile(content, filename) {
+  downloadBlob(new Blob([JSON.stringify(content)], {type:"application/octet-stream"}), filename);
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+const privateKind = "prof-navigator-key-v1";
+const iterations = 600000;
+const byId = id => document.getElementById(id);
+const passwordInput = byId("new-password");
+const password = byId("key-password");
+const keyStatus = byId("key-status");
+const reportStatus = byId("report-status");
+const generate = byId("generate");
+const openReport = byId("open-report");
+const downloadPublic = byId("save-public");
+const downloadPrivate = byId("save-secret");
+let bundle;
+let publicKey;
+let opening = 0;
+let opened = [];
+const keyFile = byId("secret-file");
+const keyOptions = byId("key-options");
+const rememberKey = byId("remember-key");
+const savedKeyStatus = byId("saved-key-status");
+const forgetKey = byId("forget-key");
+const storageKey = "prof-navigator-encrypted-recipient-key-v1";
+let savedKey;
+let activePrivateKey;
+const savedPasswordKey = "prof-navigator-recipient-password-v1";
+const installedVersion = 2;
+const updateBase = "https://korkints.github.io/prof-navigator/updates/";
+const checkUpdateButton = byId("check-update");
+const downloadUpdateButton = byId("download-update");
+const updateStatus = byId("update-status");
+let availableUpdate;
+
+async function updateFile(path) {
+  const response = await fetch(updateBase + path, {
+    cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",
+    signal:AbortSignal.timeout(12000)
+  });
+  if (!response.ok) throw Error("Update server unavailable");
+  return response;
+}
+
+checkUpdateButton.addEventListener("click", async () => {
+  availableUpdate = undefined;
+  checkUpdateButton.disabled = true;
+  downloadUpdateButton.hidden = true;
+  updateStatus.textContent = "Проверяю обновления…";
+  try {
+    const manifest = await (await updateFile("manifest.json")).json();
+    if (!Number.isSafeInteger(manifest.version) || manifest.version < 1 ||
+      !/^[0-9a-f]{64}$/.test(manifest.sha256)) throw Error("Invalid manifest");
+    if (manifest.version > installedVersion) {
+      availableUpdate = manifest;
+      downloadUpdateButton.hidden = false;
+      updateStatus.textContent = "Доступна версия " + manifest.version + ".";
+    } else {
+      updateStatus.textContent = "Установлена актуальная версия " + installedVersion + ".";
+    }
+  } catch {
+    updateStatus.textContent = "Не удалось проверить обновления. Попробуй позже. Анкеты можно открывать как обычно.";
+  } finally { checkUpdateButton.disabled = false; }
+});
+
+downloadUpdateButton.addEventListener("click", async () => {
+  if (!availableUpdate) return;
+  checkUpdateButton.disabled = downloadUpdateButton.disabled = true;
+  updateStatus.textContent = "Скачиваю и проверяю обновление…";
+  try {
+    const response = await updateFile("ksenia-private-tool.txt");
+    const bytes = await response.arrayBuffer();
+    const digest = new Uint8Array(await subtle.digest("SHA-256",bytes));
+    const hash = Array.from(digest,byte => byte.toString(16).padStart(2,"0")).join("");
+    if (hash !== availableUpdate.sha256) throw Error("Update file mismatch");
+    downloadBlob(new Blob([bytes], {type:"application/octet-stream"}), "ksenia-private-tool.html");
+    updateStatus.textContent = "Файл скачан. Замени им прежний ksenia-private-tool.html и открой его заново.";
+  } catch {
+    updateStatus.textContent = "Не удалось скачать или проверить обновление. Попробуй ещё раз.";
+  } finally { checkUpdateButton.disabled = downloadUpdateButton.disabled = false; }
+});
+
+function encryptedKeyFields(key) {
+  if (key?.kind !== privateKind || ![key.salt,key.iv,key.data].every(value =>
+    typeof value === "string" && value.length > 0 && value.length <= 32768 && /^[A-Za-z0-9+/]+={0,2}$/.test(value)
+  )) throw Error("Unexpected saved key format");
+  const {kind,salt,iv,data} = key;
+  return {kind,salt,iv,data};
+}
+
+function updateSavedKey(message = savedKey ? "Зашифрованный ключ сохранён в этом браузере." : "") {
+  forgetKey.hidden = !savedKey;
+  savedKeyStatus.hidden = !message;
+  savedKeyStatus.textContent = message;
+}
+
+function storeKey(key) {
+  const clean = encryptedKeyFields(key);
+  try {
+    localStorage.setItem(storageKey,JSON.stringify(clean));
+    savedKey = clean;
+    keyFile.value = "";
+    rememberKey.checked = false;
+    keyOptions.open = false;
+    updateSavedKey();
+  } catch {
+    updateSavedKey("Браузер не смог сохранить ключ. Можно по-прежнему выбрать файл вручную.");
+  }
+}
+
+try {
+  const stored = localStorage.getItem(storageKey);
+  if (stored) {
+    savedKey = encryptedKeyFields(JSON.parse(stored));
+    keyOptions.open = false;
+  }
+} catch {
+  savedKey = undefined;
+}
+updateSavedKey();
+try {
+  const storedPassword = localStorage.getItem(savedPasswordKey);
+  if (savedKey && storedPassword) { password.value = storedPassword; rememberKey.checked = true; }
+} catch {}
+
+async function derivePasswordKey(text, salt) {
+  const material = await subtle.importKey("raw", encoder.encode(text), "PBKDF2", false, ["deriveKey"]);
+  return subtle.deriveKey({name:"PBKDF2", hash:"SHA-256", salt, iterations}, material, {name:"AES-GCM",length:256}, false, ["encrypt","decrypt"]);
+}
+
+async function makeKeys(passphrase) {
+  const {publicKey:encryptionKey, privateKey:decryptionKey} = await subtle.generateKey({
+    name:"RSA-OAEP", modulusLength:3072, publicExponent:Uint8Array.of(1,0,1), hash:"SHA-256"
+  }, true, ["encrypt","decrypt"]);
+  const salt = randomBytes(16);
+  const iv = randomBytes(12);
+  const passwordKey = await derivePasswordKey(passphrase, salt);
+  const exported = new Uint8Array(await subtle.exportKey("pkcs8", decryptionKey));
+  try {
+    const data = await subtle.encrypt({name:"AES-GCM",iv,additionalData:encoder.encode(privateKind)}, passwordKey, exported);
+    return {
+      publicKey:await subtle.exportKey("jwk", encryptionKey),
+      bundle:{kind:privateKind,salt:toBase64(salt),iv:toBase64(iv),data:toBase64(data)}
+    };
+  } finally {
+    exported.fill(0);
+  }
+}
+
+async function unlockKey(secret, passphrase) {
+  if (secret?.kind !== privateKind) throw Error("Unexpected key format");
+  const salt = fromBase64(secret.salt);
+  const iv = fromBase64(secret.iv);
+  if (salt.length !== 16 || iv.length !== 12) throw Error("Unexpected key length");
+  const passwordKey = await derivePasswordKey(passphrase, salt);
+  const pkcs8 = new Uint8Array(await subtle.decrypt({name:"AES-GCM",iv,additionalData:encoder.encode(privateKind)}, passwordKey, fromBase64(secret.data)));
+  try {
+    return await subtle.importKey("pkcs8", pkcs8, {name:"RSA-OAEP",hash:"SHA-256"}, false, ["decrypt"]);
+  } finally { pkcs8.fill(0); }
+}
+
+async function decryptReport(privateKey, encrypted) {
+  const versions = ["prof-navigator-report-v1", "prof-navigator-report-v2", "prof-navigator-report-v3"];
+  if (!versions.includes(encrypted?.kind)) throw Error("Unexpected report format");
+  const iv = fromBase64(encrypted.iv);
+  if (iv.length !== 12) throw Error("Unexpected report length");
+  const raw = new Uint8Array(await subtle.decrypt({name:"RSA-OAEP"}, privateKey, fromBase64(encrypted.key)));
+  try {
+    const sessionKey = await subtle.importKey("raw", raw, {name:"AES-GCM"}, false, ["decrypt"]);
+    const plain = new Uint8Array(await subtle.decrypt({name:"AES-GCM",iv,additionalData:encoder.encode(encrypted.kind)}, sessionKey, fromBase64(encrypted.data)));
+    try {
+      const payload = JSON.parse(decoder.decode(plain));
+      if (encrypted.kind === versions[2]) return normalize(payload, describeResponses);
+      return normalize(encrypted.kind === versions[0]
+        ? {firstName:payload.firstName,lastName:payload.lastName,sections:[payload]}
+        : payload);
+    } finally { plain.fill(0); }
+  } finally { raw.fill(0); }
+}
+
+async function readFile(file, maxBytes) {
+  if (!file || file.size > maxBytes) throw Error("Unexpected file size");
+  return JSON.parse(await file.text());
+}
+
+class KeyArchiveError extends Error {}
+
+function findZipKey(buffer) {
+  const zip = new DataView(buffer);
+  const u16 = at => zip.getUint16(at,true);
+  const u32 = at => zip.getUint32(at,true);
+  let end = zip.byteLength - 22;
+  const minimum = Math.max(0,end - 65535);
+  while (end >= minimum && (u32(end) !== 0x06054b50 || end + 22 + u16(end + 20) !== zip.byteLength)) end--;
+  if (end < minimum || u16(end + 4) || u16(end + 6) || u16(end + 8) !== u16(end + 10)) throw Error("Unsupported ZIP");
+  const entries = u16(end + 10);
+  const central = u32(end + 16);
+  const centralEnd = central + u32(end + 12);
+  if (entries > 4096 || centralEnd !== end) throw Error("Invalid ZIP directory");
+
+  const names = new TextDecoder();
+  let key;
+  let cursor = central;
+  for (let index = 0; index < entries; index++) {
+    if (cursor + 46 > centralEnd || u32(cursor) !== 0x02014b50) throw Error("Invalid ZIP entry");
+    const nameLength = u16(cursor + 28);
+    const next = cursor + 46 + nameLength + u16(cursor + 30) + u16(cursor + 32);
+    if (next > centralEnd) throw Error("Invalid ZIP entry length");
+    const filename = names.decode(new Uint8Array(buffer,cursor + 46,nameLength));
+    if (/\.pnkey$/i.test(filename)) {
+      if (key) throw new KeyArchiveError("В ZIP несколько ключей. Выбери нужный файл .pnkey отдельно.");
+      key = {offset:u32(cursor + 42),flags:u16(cursor + 8),method:u16(cursor + 10),compressed:u32(cursor + 20),size:u32(cursor + 24)};
+    }
+    cursor = next;
+  }
+  if (cursor !== centralEnd) throw Error("Invalid ZIP directory length");
+  if (!key) throw new KeyArchiveError("В ZIP не найден закрытый ключ .pnkey.");
+  if (key.flags & 1) throw new KeyArchiveError("На ZIP установлен пароль. Сначала распакуй архив и выбери файл .pnkey.");
+  if (key.size < 1 || key.size > 32768 || key.compressed < 1 || key.offset + 30 > central ||
+    u32(key.offset) !== 0x04034b50 || u16(key.offset + 6) !== key.flags ||
+    u16(key.offset + 8) !== key.method) throw Error("Invalid ZIP key entry");
+  const start = key.offset + 30 + u16(key.offset + 26) + u16(key.offset + 28);
+  if (start + key.compressed > central) throw Error("Invalid ZIP key bounds");
+  return {method:key.method,size:key.size,bytes:new Uint8Array(buffer,start,key.compressed)};
+}
+
+async function decompressZipKey(entry) {
+  if (entry.method === 0 && entry.bytes.length === entry.size) return entry.bytes;
+  if (entry.method !== 8 || !globalThis.DecompressionStream) {
+    throw new KeyArchiveError("Этот ZIP не поддерживается. Распакуй архив и выбери файл .pnkey.");
+  }
+  let unzip;
+  try { unzip = new DecompressionStream("deflate-raw"); }
+  catch { throw new KeyArchiveError("Браузер не умеет открывать этот ZIP. Распакуй архив и выбери файл .pnkey."); }
+  const stream = new Blob([entry.bytes]).stream().pipeThrough(unzip);
+  const reader = stream.getReader();
+  const bytes = new Uint8Array(entry.size);
+  let offset = 0;
+  try {
+    while (true) {
+      const {value,done} = await reader.read();
+      if (done) break;
+      if (offset + value.length > bytes.length) throw Error("ZIP key exceeds its declared size");
+      bytes.set(value,offset);
+      offset += value.length;
+    }
+    if (offset !== bytes.length) throw Error("ZIP key has an incorrect length");
+    return bytes;
+  } finally { await reader.cancel().catch(() => {}); }
+}
+
+async function readKeyFile(file) {
+  if (!/\.zip$/i.test(file.name)) return encryptedKeyFields(await readFile(file,32768));
+  if (file.size > 25 * 1024 * 1024) throw new KeyArchiveError("ZIP слишком большой. Выбери архив до 25 МБ или файл .pnkey отдельно.");
+  try {
+    const entry = findZipKey(await file.arrayBuffer());
+    return encryptedKeyFields(JSON.parse(decoder.decode(await decompressZipKey(entry))));
+  } catch (error) {
+    if (error instanceof KeyArchiveError) throw error;
+    throw new KeyArchiveError("Не удалось прочитать ZIP. Проверь архив или выбери файл .pnkey отдельно.");
+  }
+}
+
+function appendText(parent, tag, text) {
+  const child = document.createElement(tag);
+  child.textContent = text;
+  parent.append(child);
+  return child;
+}
+
+function isText(value) {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function describe(section) {
+  if (!isText(section?.quiz) || !Array.isArray(section.themes) || !Array.isArray(section.responses) ||
+    !section.themes.length || section.themes.length > 12 || !section.responses.length || section.responses.length > 200) throw Error("Unexpected section");
+  const scores = section.themes.map(theme => {
+    if (!isText(theme?.label) || !isText(theme.hint)) throw Error("Unexpected theme");
+    return {label:theme.label,hint:theme.hint,total:0,max:0};
+  });
+  const details = [];
+  for (const {theme, question, answer, value} of section.responses) {
+    if (!Number.isInteger(theme) || !scores[theme] || !Number.isInteger(value) || value < 0 || value > 4 || !isText(question) || !isText(answer)) throw Error("Unexpected response");
+    scores[theme].total += value;
+    scores[theme].max += 4;
+    details.push(question + " — " + answer);
+  }
+  if (scores.some(item => item.max === 0)) throw Error("Missing theme");
+  scores.sort((a,b) => b.total / b.max - a.total / a.max);
+  const lead = scores[0];
+  const leaders = scores.filter(item => item.total * lead.max === lead.total * item.max);
+  const highlighted = new Intl.ListFormat("ru").format(leaders.map(item => "«" + item.label.toLowerCase() + "»"));
+  const takeaway = lead.total * 2 <= lead.max
+    ? "По ответам ярко выраженного направления нет."
+    : "Самые высокие оценки — " + highlighted + "." + (leaders.length === 1 ? " Можно предложить участнику следующее — " + lead.hint + "." : "");
+  return {quiz:section.quiz,takeaway,scores,details};
+}
+
+function describeResponses(section) {
+  if (!isText(section?.quiz) || !Array.isArray(section.responses) ||
+    !section.responses.length || section.responses.length > 200) throw Error("Unexpected section");
+  const details = section.responses.map(({question,options,selected}) => {
+    if (!isText(question) || !Array.isArray(options) || !options.every(isText) ||
+      !Number.isInteger(selected) || !isText(options[selected])) throw Error("Unexpected response");
+    const prompt = question === "Какая профессия тебе больше нравится?"
+      ? question + " " + options.join(" / ")
+      : question;
+    return prompt + " — " + options[selected];
+  });
+  return {quiz:section.quiz,details};
+}
+
+function normalize(report, describeSection = describe) {
+  if (!isText(report?.firstName) || !isText(report.lastName) || !Array.isArray(report.sections) || !report.sections.length || report.sections.length > 4) throw Error("Unexpected report");
+  return {name:report.firstName + " " + report.lastName,sections:report.sections.map(describeSection)};
+}
+
+function showReport(report) {
+  byId("report-name").textContent = report.name;
+  const target = byId("report-sections");
+  target.replaceChildren();
+  for (const section of report.sections) {
+    appendText(target,"h3",section.quiz).className = "accent";
+    if (section.scores) {
+      appendText(target,"p",section.takeaway);
+      const scores = appendText(target,"ul","");
+      for (const score of section.scores) appendText(scores,"li",score.label + " — " + score.total + " из " + score.max);
+    }
+    const disclosure = appendText(target,"details","");
+    appendText(disclosure,"summary","Ответы на вопросы");
+    const details = appendText(disclosure,"ol","");
+    for (const answer of section.details) appendText(details,"li",answer);
+  }
+  byId("report").hidden = false;
+}
+
+function clearReport() {
+  opened = [];
+  byId("report-picker").hidden = true;
+  byId("report-options").replaceChildren();
+  byId("report").hidden = true;
+  byId("report-name").replaceChildren();
+  byId("report-sections").replaceChildren();
+}
+generate.addEventListener("click", async () => {
+  const passphrase = passwordInput.value;
+  if (passphrase.length < 14) {
+    keyStatus.textContent = "Введи длинный пароль от 14 символов и сохрани его отдельно.";
+    return;
+  }
+  generate.disabled = true;
+  byId("key-downloads").hidden = true;
+  bundle = publicKey = undefined;
+  keyStatus.textContent = "Создаю ключи…";
+  passwordInput.value = "";
+  try {
+    ({bundle, publicKey} = await makeKeys(passphrase));
+    byId("key-downloads").hidden = false;
+    downloadPublic.disabled = true;
+    keyStatus.textContent = "Сначала скачай и сохрани закрытый ключ, затем скачай открытый.";
+  } catch {
+    keyStatus.textContent = "Не удалось создать ключи. Попробуй снова.";
+  } finally { generate.disabled = false; }
+});
+downloadPrivate.addEventListener("click", () => {
+  if (!bundle) return;
+  saveFile(bundle,"ksenia-private.pnkey");
+  downloadPublic.disabled = false;
+});
+downloadPublic.addEventListener("click", () => {
+  if (publicKey) saveFile(publicKey,"ksenia-public.json");
+});
+byId("login").addEventListener("click", async () => {
+  const button = byId("login");
+  const status = byId("login-status");
+  const selectedKey = keyFile.files[0];
+  const passphrase = password.value;
+  if (!passphrase || (!selectedKey && !savedKey)) {
+    status.textContent = "Выберите закрытый ключ и введите пароль.";
+    return;
+  }
+  button.disabled = true;
+  status.textContent = "Проверяю ключ…";
+  try {
+    const secret = selectedKey ? await readKeyFile(selectedKey) : savedKey;
+    const unlocked = await unlockKey(secret, passphrase);
+    if (rememberKey.checked) {
+      storeKey(secret);
+      try { localStorage.setItem(savedPasswordKey, passphrase); }
+      catch { status.textContent = "Не удалось сохранить пароль в браузере."; }
+    } else {
+      try { localStorage.removeItem(storageKey); localStorage.removeItem(savedPasswordKey); } catch {}
+      savedKey = undefined;
+      updateSavedKey();
+    }
+    activePrivateKey = unlocked;
+    password.value = "";
+    byId("login-section").hidden = true;
+    byId("create-keys").hidden = true;
+    byId("report-upload").hidden = false;
+    status.textContent = "";
+  } catch (error) {
+    status.textContent = error instanceof KeyArchiveError ? error.message : "Не удалось открыть ключ. Проверьте файл и пароль.";
+  } finally { button.disabled = false; }
+});
+openReport.addEventListener("click", async () => {
+  const request = ++opening;
+  clearReport();
+  const files = Array.from(byId("report-file").files);
+  if (!activePrivateKey || !files.length || files.length > 100) {
+    reportStatus.textContent = "Выберите от одной до 100 анкет.";
+    return;
+  }
+  openReport.disabled = true;
+  password.value = "";
+  reportStatus.textContent = "Открываю анкеты…";
+  const displayed = [];
+  let failed = 0;
+  let received = 0;
+  try {
+    const privateKey = activePrivateKey;
+    if (request !== opening) return;
+    const unique = new Set();
+    for (const file of files) {
+      if (request !== opening || received >= 100) break;
+      try {
+        const input = await readFile(file,file.name.endsWith(".pnbatch") ? 10000000 : 100000);
+        const envelopes = input?.kind === "prof-navigator-batch-v1" ? input.reports : [input];
+        if (!Array.isArray(envelopes) || !envelopes.length || envelopes.length > 100) throw Error("Unexpected batch");
+        for (const envelope of envelopes) {
+          if (request !== opening || received >= 100) break;
+          if (!envelope || unique.has(envelope.data)) continue;
+          unique.add(envelope.data);
+          received += 1;
+          try { displayed.push(await decryptReport(privateKey,envelope)); }
+          catch { failed += 1; }
+        }
+      } catch { failed += 1; }
+    }
+    if (request !== opening) return;
+    if (!displayed.length) throw Error("No readable reports");
+    opened = displayed;
+    const select = byId("report-options");
+    displayed.forEach(({name,sections},i) => {
+      const option = appendText(select,"option",(i + 1) + ". " + name + " · опросников " + sections.length);
+      option.value = i;
+    });
+    byId("report-picker").hidden = displayed.length < 2;
+    showReport(displayed[0]);
+    reportStatus.textContent = "Открыто анкет — " + displayed.length + (failed ? ". Не прочитано файлов или анкет — " + failed : "") + (received === 100 ? ". Достигнут предел партии 100." : "");
+  } catch (error) {
+    if (request !== opening) return;
+    clearReport();
+    reportStatus.textContent = error instanceof KeyArchiveError
+      ? error.message
+      : "Не удалось открыть анкеты. Проверь пароль, закрытый ключ и файлы.";
+  } finally {
+    if (request === opening) openReport.disabled = false;
+  }
+});
+byId("logout").addEventListener("click", () => {
+  activePrivateKey = undefined;
+  resetScreen();
+  byId("report-upload").hidden = true;
+  byId("login-section").hidden = false;
+  byId("create-keys").hidden = false;
+  try { if (savedKey) { password.value = localStorage.getItem(savedPasswordKey) || ""; rememberKey.checked = Boolean(password.value); } } catch {}
+});
+byId("report-options").addEventListener("change", event => {
+  const report = opened[Number(event.target.value)];
+  if (report) showReport(report);
+});
+function resetScreen() {
+  opening += 1;
+  clearReport();
+  reportStatus.textContent = "";
+  password.value = byId("report-file").value = keyFile.value = "";
+  rememberKey.checked = false;
+  openReport.disabled = !subtle;
+}
+byId("clear").addEventListener("click", resetScreen);
+forgetKey.addEventListener("click", () => {
+  try {
+    localStorage.removeItem(storageKey);
+    localStorage.removeItem(savedPasswordKey);
+  } catch {
+    updateSavedKey("Не удалось убрать копию ключа из хранилища браузера.");
+    return;
+  }
+  savedKey = undefined;
+  resetScreen();
+  keyOptions.open = true;
+  updateSavedKey("Копия ключа удалена из браузера. Исходный файл остался на компьютере.");
+});
+if (!subtle) {
+  byId("unavailable").hidden = false;
+  openReport.disabled = generate.disabled = true;
+}
+</script>
+</body>
+</html>
