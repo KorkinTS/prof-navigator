@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://korkints.github.io/talantiora/updates/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; script-src 'self' 'sha256-u6LB2vkTwXZxzJHdNFvuCF+aC7vH5JvkVrpfFj34T68='; style-src 'unsafe-inline'; connect-src https://korkints.github.io/talantiora/updates/; base-uri 'none'; form-action 'none'">
 <title>Кабинет специалиста — Talantiora</title>
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0 auto;padding:32px 18px 56px;max-width:780px;background:#f5f7fb;color:#1d2738;font:16px/1.55 system-ui,sans-serif}h1,h2{line-height:1.12;letter-spacing:-.03em}h1{font-size:clamp(2rem,7vw,3.8rem);margin:.35em 0}main>p{color:#495469}section{margin-top:19px;padding:20px;border:1px solid #dfe5ee;border-radius:20px;background:#fff}section h2{margin:0}label{display:block;font-weight:650;margin-top:12px}input{width:100%;margin:5px 0 0;padding:8px;font:inherit;border:1px solid #aeb8c9;border-radius:9px}button{margin:12px 5px 0 0;min-height:44px;padding:6px 15px;border-radius:999px;border:1px solid transparent;background:#065dcc;color:white;font:650 1rem system-ui;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #065dcc;outline-offset:3px}.message{margin:0;color:#46536b}.accent{padding:9px 13px;border-radius:10px;background:#eaf2ff;font-weight:650}li+li{margin-top:8px}#summary>li+li{margin-top:2px}
@@ -55,8 +55,8 @@ main{max-width:820px;margin:auto;padding:55px 24px 80px}h1{font-size:clamp(2.4re
 </details>
 <label for="key-password">Пароль закрытого ключа</label>
 <input id="key-password" type="password" maxlength="256" autocomplete="current-password">
-<label id="remember-option"><input id="remember-key" type="checkbox">Запомнить ключ и пароль в этом браузере</label>
-<p class="login-note">Пароль и зашифрованный ключ сохранятся в данных браузера. Любой, у кого есть доступ к этому профилю браузера, сможет открыть анкеты.</p>
+<label id="remember-option"><input id="remember-key" type="checkbox">Запомнить зашифрованный ключ в этом браузере</label>
+<p class="login-note">Пароль нужно вводить при каждом входе. Зашифрованный ключ сохранится в этом браузере.</p>
 <button id="login" type="button">Войти</button>
 <p class="message" id="login-status" role="status"></p>
 </section>
@@ -213,6 +213,10 @@ main{max-width:820px;margin:auto;padding:55px 24px 80px}h1{font-size:clamp(2.4re
   }
 }</script>
 <script>
+if (window.top !== window.self) {
+  document.documentElement.hidden = true;
+  throw new Error("This page cannot be opened inside a frame");
+}
 const subtle = globalThis.crypto?.subtle;
 const encoder = new TextEncoder();
 const decoder = new TextDecoder("utf-8", {fatal:true});
@@ -350,10 +354,9 @@ try {
   savedKey = undefined;
 }
 updateSavedKey();
-try {
-  const storedPassword = localStorage.getItem(savedPasswordKey);
-  if (savedKey && storedPassword) { password.value = storedPassword; rememberKey.checked = true; }
-} catch {}
+rememberKey.checked = Boolean(savedKey);
+// Remove passwords saved by earlier versions. The key stays encrypted in storage.
+try { localStorage.removeItem(savedPasswordKey); } catch {}
 
 async function derivePasswordKey(text, salt) {
   const material = await subtle.importKey("raw", encoder.encode(text), "PBKDF2", false, ["deriveKey"]);
@@ -684,8 +687,6 @@ byId("login").addEventListener("click", async () => {
     const unlocked = await unlockKey(secret, passphrase);
     if (rememberKey.checked) {
       storeKey(secret);
-      try { localStorage.setItem(savedPasswordKey, passphrase); }
-      catch { status.textContent = "Не удалось сохранить пароль в браузере."; }
     } else {
       try { localStorage.removeItem(storageKey); localStorage.removeItem(savedPasswordKey); } catch {}
       savedKey = undefined;
@@ -762,7 +763,8 @@ byId("logout").addEventListener("click", () => {
   byId("report-upload").hidden = true;
   byId("login-section").hidden = false;
   byId("create-keys").hidden = false;
-  try { if (savedKey) { password.value = localStorage.getItem(savedPasswordKey) || ""; rememberKey.checked = Boolean(password.value); } } catch {}
+  rememberKey.checked = Boolean(savedKey);
+
 });
 byId("report-options").addEventListener("change", event => {
   const report = opened[Number(event.target.value)];
