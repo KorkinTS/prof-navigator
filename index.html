@@ -79,14 +79,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, [role="tabpanel"]:fo
 .button.hero-button:hover { background: #fff8f2; }
 .hero-button span { font-family: system-ui, sans-serif; font-size: 1.25em; }
 .tests { position: relative; isolation: isolate; padding-block: clamp(64px, 9vw, 104px); }
-.tests::before {
-  position: absolute; z-index: -1; content: ""; pointer-events: none;
-  inset: -8px 0 auto; height: 390px;
-  background: url("assets/career-path.webp") right 42% / min(650px, 100%) auto no-repeat;
-  mask-image: radial-gradient(ellipse at 82% 32%, #000, transparent 70%);
-  opacity: .30;
-}
-.tests:has(.method-panel:not([hidden])[data-stage])::before { opacity: .12; }
 .tests-heading { display: grid; grid-template-columns: 1fr minmax(0, 330px); align-items: end; gap: 22px; padding-bottom: 25px; border-bottom: 1px solid var(--line); }
 .section-title { margin: 0; color: var(--lilac); font-size: clamp(2.55rem, 5vw, 5rem); line-height: 1; letter-spacing: -.07em; }
 .section-lead { margin: 0; color: var(--muted); font-size: .98rem; }
