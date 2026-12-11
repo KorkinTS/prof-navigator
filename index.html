@@ -132,10 +132,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, [role="tabpanel"]:fo
 .question-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 6px; }
 .question-actions .button { min-height: 46px; }
 .runner-body > p { color: var(--muted); max-width: 64ch; }
-.review-list { margin: 0; padding-left: 28px; max-height: min(50vh, 550px); overflow: auto; overscroll-behavior-y: contain; scroll-padding-block: 8px; }
-.review-list li { padding: 9px 7px 12px 0; border-bottom: 1px solid var(--line); }
-.review-list p { color: var(--muted); }
-.review-list .button { min-height: 44px; padding-inline: 14px; margin-top: 7px; font-size: .86rem; }
 .report-form { display: grid; gap: 10px; margin-top: 17px; max-width: 430px; }
 .report-form label { display: grid; gap: 4px; font-weight: 700; }
 .report-form input { min-height: 48px; min-width: 0; padding: 8px 12px; color: var(--ink); border: 1px solid #806793; border-radius: 11px; background: var(--field); }
@@ -1478,7 +1474,6 @@ function mountQuestionnaire(panel, bank) {
   const actions = make("div", "", "question-actions");
   let answers = [];
   let position = 0;
-  let returnToReview = false;
   intro.replaceChildren(...(nonblank(bank.instructions) ? [make("p", bank.instructions)] : []), start);
   runner.append(positionText, title, progress, body, actions);
 
@@ -1497,7 +1492,6 @@ function mountQuestionnaire(panel, bank) {
   function begin() {
     answers = Array(bank.questions.length).fill(null);
     position = 0;
-    returnToReview = false;
     runner.hidden = false;
     intro.hidden = true;
     showQuestion();
@@ -1512,7 +1506,7 @@ function mountQuestionnaire(panel, bank) {
     updateProgress();
     const fieldset = make("fieldset", "", "question-options");
     fieldset.append(make("legend", "Выбери один вариант"));
-    const next = action(returnToReview ? "К проверке" : position === bank.questions.length - 1 ? "Проверить ответы" : "Дальше", advance);
+    const next = action(position === bank.questions.length - 1 ? "Завершить опросник" : "Дальше", advance);
     next.disabled = answers[position] === null;
     options.forEach((text, index) => {
       const row = make("label", "", "question-option");
@@ -1528,45 +1522,20 @@ function mountQuestionnaire(panel, bank) {
       row.append(radio, make("span", text));
       fieldset.append(row);
     });
-    const back = action("Назад", () => { position -= 1; showQuestion(); }, true);
     const close = action("Закрыть опросник", reset, true);
-    back.hidden = position === 0 || returnToReview;
     body.replaceChildren(fieldset);
-    actions.replaceChildren(back, next, close);
+    actions.replaceChildren(next, close);
     focusStep();
   }
 
   function advance() {
     if (answers[position] === null) return;
-    if (returnToReview || position === bank.questions.length - 1) {
-      showReview();
+    if (position === bank.questions.length - 1) {
+      showIdentity();
       return;
     }
     position += 1;
     showQuestion();
-  }
-
-  function showReview() {
-    panel.dataset.stage = "review";
-    title.textContent = "Проверь ответы";
-    positionText.textContent = "Отвечено на все вопросы";
-    progress.hidden = true;
-    const list = make("ol", "", "review-list");
-    bank.questions.forEach((question, index) => {
-      const row = make("li", "");
-      const options = question.options ?? bank.options;
-      const change = action("Изменить ответ", () => {
-        position = index;
-        returnToReview = true;
-        showQuestion();
-      }, true);
-      change.setAttribute("aria-label", "Изменить ответ на вопрос " + (index + 1));
-      row.append(make("strong", question.text), make("p", options[answers[index]]), change);
-      list.append(row);
-    });
-    body.replaceChildren(list);
-    actions.replaceChildren(action("Продолжить к скачиванию", showIdentity), action("Закрыть опросник", reset, true));
-    focusStep();
   }
 
   function showIdentity() {
@@ -1592,7 +1561,6 @@ function mountQuestionnaire(panel, bank) {
     status.setAttribute("role", "status");
     const prepare = make("button", "Подготовить зашифрованный файл", "button");
     prepare.type = "submit";
-    const back = action("К проверке ответов", showReview, true);
     const close = action("Закрыть опросник", reset, true);
     form.append(prepare, status);
     form.addEventListener("submit", async event => {
@@ -1614,7 +1582,7 @@ function mountQuestionnaire(panel, bank) {
           }))
         }]
       };
-      prepare.disabled = back.disabled = close.disabled = true;
+      prepare.disabled = close.disabled = true;
       for (const input of fields) input.readOnly = true;
       status.textContent = "Шифруем анкету…";
       try {
@@ -1624,12 +1592,12 @@ function mountQuestionnaire(panel, bank) {
         showDownload(envelope, filename);
       } catch {
         status.textContent = "Не удалось подготовить файл. Попробуй ещё раз в актуальном браузере через HTTPS.";
-        prepare.disabled = back.disabled = close.disabled = false;
+        prepare.disabled = close.disabled = false;
         for (const input of fields) input.readOnly = false;
       }
     });
     body.replaceChildren(note, form);
-    actions.replaceChildren(back, close);
+    actions.replaceChildren(close);
     focusStep();
   }
 
