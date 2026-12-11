@@ -59,15 +59,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, [role="tabpanel"]:fo
 .nav nav a { display: grid; min-height: 44px; place-items: center; color: #efe7f8; white-space: nowrap; }
 .nav nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: .26em; }
 .hero { background: transparent; color: #fefbf9; overflow: clip; }
-.hero-grid { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(32px, 6vw, 104px); min-height: min(640px, 85vh); padding-block: clamp(65px, 9vw, 116px); }
+.hero-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(12px, 2vw, 30px); min-height: min(640px, 85vh); padding-block: clamp(65px, 9vw, 116px); }
 .hero-copy { position: relative; z-index: 1; }
 .eyebrow { margin: 0 0 17px; color: #cbbad9; font-size: .78rem; font-weight: 700; letter-spacing: .085em; }
 .hero h1 { margin: 0; font-size: clamp(3.35rem, 6.05vw, 6.4rem); line-height: .99; letter-spacing: -.077em; font-weight: 750; }
 .hero h1 span { display: block; color: #d7bcff; }
 .hero-description { max-width: 39ch; margin: 24px 0 27px; color: #e2d7e8; font-size: clamp(1rem, 1.6vw, 1.16rem); }
-.hero-art { position: relative; isolation: isolate; margin: 0 12px 0 0; }
-.hero-art::before { position: absolute; z-index: 1; pointer-events: none; content: ""; inset: 0; border: 1px solid #9a72c6; border-radius: 26px; }
-.art-window { aspect-ratio: 1.12; overflow: hidden; border-radius: 26px; background: #21132b; }
+.hero-art { position: relative; isolation: isolate; margin: 0 -35px; }
+.art-window { aspect-ratio: 1.12; overflow: hidden; mask-image: radial-gradient(ellipse closest-side at center, #000 55%, transparent 100%); }
 .art-window img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 58% center; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 50px; border: 1px solid transparent; border-radius: 999px; padding: 9px 22px; background: var(--violet); color: #fff; font-weight: 700; text-align: center; cursor: pointer; transition: background-color .22s ease, box-shadow .22s ease, transform .35s var(--ease); }
 .button:hover:not(:disabled) { background: #713cc6; transform: translateY(-2px); }
@@ -185,9 +184,8 @@ footer a { display: grid; min-height: 44px; place-items: center; }
   .hero-grid { min-height: auto; grid-template-columns: minmax(0, 1fr); gap: 30px; padding-block: 44px 48px; }
   .hero h1 { font-size: clamp(2.75rem, 10.3vw, 4.65rem); letter-spacing: -.065em; }
   .hero-description { margin-block: 15px 19px; }
-  .hero-art { width: min(100% - 8px, 510px); margin: 0 8px 0 0; }
-  .hero-art::before { inset: 0; border-radius: 17px; }
-  .art-window { border-radius: 17px; aspect-ratio: 1.65; }
+  .hero-art { width: 100%; margin: 0; }
+  .art-window { aspect-ratio: 1.4; }
   .tests { padding-block: 52px; }
   .tests-heading, .about .frame { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 12px; }
   .method-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1684,3 +1682,4 @@ for (const id of Object.keys(expectedCounts)) {
 <script type="module" src="assets/talantiora-logo.js"></script>
 </body>
 </html>
+
