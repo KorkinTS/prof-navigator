@@ -4,227 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Четыре профориентационные методики: интересы, профессиональные склонности и личные качества.">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'self' 'sha256-Og0s/a0tG0iIhfbHtlBil/C4AQKdAmfXsmULrJAolVk='; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-Og0s/a0tG0iIhfbHtlBil/C4AQKdAmfXsmULrJAolVk='; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Talantiora — профориентация онлайн</title>
-<style>
-@font-face {
-  font-family: 'Comfortaa Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 300 700;
-  src: url(assets/comfortaa-cyrillic-wght-normal.woff2) format('woff2-variations');
-  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
-}
-@font-face {
-  font-family: 'Comfortaa Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 300 700;
-  src: url(assets/comfortaa-latin-wght-normal.woff2) format('woff2-variations');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-
-:root {
-  color-scheme: dark;
-  --paper: #191121;
-  --ink: #faf4ff;
-  --muted: #d3c4df;
-  --dark: #17101e;
-  --violet: #5628a9;
-  --lilac: #e8dbff;
-  --line: #4a355d;
-  --field: #24182f;
-  --ease: cubic-bezier(.22, 1, .36, 1);
-  color: var(--ink);
-  background: var(--paper);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 85px; }
-body { margin: 0; font-size: 16px; line-height: 1.55; background: linear-gradient(#191121e8, #191121e8), url('assets/career-path.webp') center / cover fixed; }
-button, input { font: inherit; }
-a { color: inherit; text-decoration: none; }
-a:focus-visible, button:focus-visible, input:focus-visible, [role="tabpanel"]:focus-visible {
-  outline: 3px solid #8959e1; outline-offset: 4px;
-}
-[hidden] { display: none !important; }
-.frame { width: min(1192px, calc(100% - 96px)); margin-inline: auto; }
-.site-header { position: sticky; z-index: 4; top: 0; background: var(--dark); color: #fff; }
-.nav { min-height: 65px; display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid #ffffff24; }
-.wordmark { display: inline-flex; align-items: center; gap: 9px; font-size: 1.04rem; font-weight: 700; min-height: 44px; white-space: nowrap; }
-.brandmark { display: grid; width: 23px; height: 23px; place-items: center; border: 1.5px solid currentColor; border-radius: 50%; flex: none; }
-.brandmark::before { content: ""; width: 8px; height: 14px; background: currentColor; clip-path: polygon(50% 0,100% 100%,50% 72%,0 100%); transform: rotate(38deg); }
-.nav nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 36px); font-size: .88rem; }
-.nav nav a { display: grid; min-height: 44px; place-items: center; color: #efe7f8; white-space: nowrap; }
-.nav nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: .26em; }
-.hero { background: transparent; color: #fefbf9; overflow: clip; }
-.hero-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(12px, 2vw, 30px); min-height: min(640px, 85vh); padding-block: clamp(65px, 9vw, 116px); }
-.hero-copy { position: relative; z-index: 1; }
-.eyebrow { margin: 0 0 17px; color: #cbbad9; font-size: .78rem; font-weight: 700; letter-spacing: .085em; }
-.hero h1 { font-family: "Times New Roman", Times, serif; margin: 0; font-size: clamp(3.35rem, 6.05vw, 6.4rem); line-height: .99; letter-spacing: -.077em; font-weight: 750; }
-.hero h1 span { display: block; color: #d7bcff; }
-.hero-description { max-width: 39ch; margin: 24px 0 27px; color: #e2d7e8; font-size: clamp(1rem, 1.6vw, 1.16rem); }
-.hero-art { position: relative; isolation: isolate; margin: 0 -35px; }
-.art-window { position: relative; aspect-ratio: 1.12; }
-.art-window .logo-poster, .art-window .logo-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.art-window .logo-poster { object-fit: contain; filter: brightness(0) saturate(100%) invert(74%) sepia(43%) saturate(1160%) hue-rotate(320deg); }
-.button { display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 50px; border: 1px solid transparent; border-radius: 999px; padding: 9px 22px; background: var(--violet); color: #fff; font-weight: 700; text-align: center; cursor: pointer; transition: background-color .22s ease, box-shadow .22s ease, transform .35s var(--ease); }
-.button:hover:not(:disabled) { background: #713cc6; transform: translateY(-2px); }
-.button:active:not(:disabled) { transform: translateY(0); }
-.button:disabled { background: #39294a; color: #c1adc9; cursor: default; }
-.button.secondary { color: var(--ink); background: transparent; border-color: #765a91; }
-.button.secondary:hover:not(:disabled) { color: var(--ink); background: #392750; }
-.button.hero-button { color: var(--dark); background: #e6d4ff; }
-.button.hero-button:hover { background: #fff8f2; }
-.hero-button span { font-family: system-ui, sans-serif; font-size: 1.25em; }
-.tests { position: relative; isolation: isolate; padding-block: clamp(64px, 9vw, 104px); }
-.tests-heading { display: grid; grid-template-columns: 1fr minmax(0, 330px); align-items: end; gap: 22px; padding-bottom: 25px; border-bottom: 1px solid var(--line); }
-.section-title { margin: 0; color: var(--lilac); font-size: clamp(2.55rem, 5vw, 5rem); line-height: 1; letter-spacing: -.07em; }
-.section-lead { margin: 0; color: var(--muted); font-size: .98rem; }
-.method-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-block: 18px; }
-.method-tab { min-height: 52px; border: 1px solid #654d7c; border-radius: 11px; padding: 8px 11px; cursor: pointer; background: #261b34; font-weight: 700; color: var(--ink); line-height: 1.17; transition: background-color .24s ease, color .24s ease, border-color .24s ease; }
-.method-tab:hover { background: #3a284d; }
-.method-tab[aria-selected="true"] { border-color: #d9b8ff; color: #251334; background: #e1c8ff; }
-.method-panel {
-  --panel-tint: #30203e;
-  --panel-accent: #dcb4ff;
-  position: relative; isolation: isolate;
-  padding: clamp(25px, 5vw, 56px); background: var(--panel-tint);
-  border: 1px solid #6f527f; border-radius: 23px; min-height: 235px;
-  box-shadow: 0 16px 42px #0e091950;
-}
-.method-panel::after {
-  position: absolute; inset: 9px -8px -9px 8px; z-index: -1;
-  content: ""; pointer-events: none; border: 1px solid #ae83cf77;
-  border-radius: inherit; mask-image: linear-gradient(150deg, transparent 40%, #000 77%);
-}
-.method-skills { --panel-accent: #d3b8ff; }
-.method-interests { --panel-accent: #c6d6fa; }
-.method-qualities { --panel-accent: #eabcf2; }
-.method-panel h3 { margin: 3px 0 9px; max-width: 32ch; font-size: clamp(1.65rem, 3.5vw, 3rem); line-height: 1.1; letter-spacing: -.047em; }
-.method-panel p { margin: 0; }
-.method-count { color: var(--orange); font-weight: 700; font-size: .85rem; }
-.method-description, .method-status p { color: var(--muted); }
-.method-status { margin-top: 17px; }
-.method-status .button { margin-top: 11px; }
-.method-panel[data-stage] { --panel-tint: #281c35; max-width: 910px; margin-inline: auto; padding: clamp(22px, 5vw, 55px); }
-.method-panel[data-stage] > .method-count, .method-panel[data-stage] > .method-description { display: none; }
-.method-panel[data-stage] > h3 { font-size: .93rem; color: var(--muted); font-weight: 700; letter-spacing: 0; max-width: none; margin: 0 0 22px; }
-.tests:has(.method-panel:not([hidden])[data-stage]) .tests-heading { display: none; }
-.tests:has(.method-panel:not([hidden])[data-stage]) { width: min(910px, calc(100% - 96px)); padding-top: 22px; }
-.method-runner { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; container-type: inline-size; }
-.method-runner h4 { margin: 0; color: var(--ink); font-size: clamp(1.55rem, 5cqi, 3.05rem); line-height: 1.12; letter-spacing: -.042em; scroll-margin-top: 83px; }
-.method-runner h4:focus { outline: none; }
-.step-position { font-size: .87rem; font-weight: 700; color: var(--panel-accent); }
-.method-runner progress { order: -1; height: 8px; width: 100%; appearance: none; border: 0; border-radius: 99px; overflow: hidden; background: #4d3961; }
-.method-runner progress::-webkit-progress-bar { background: #4d3961; }
-.method-runner progress::-webkit-progress-value { background: #d2a7ff; border-radius: 99px; transition: width .32s var(--ease); }
-.method-runner progress::-moz-progress-bar { background: #d2a7ff; }
-.question-options { display: grid; gap: 8px; margin: 3px 0 0; padding: 0; min-width: 0; border: 0; }
-.question-options legend { margin-bottom: 8px; color: var(--muted); font-size: .88rem; }
-.question-option { display: flex; align-items: center; gap: 12px; min-height: 57px; padding: 10px 15px; border: 1px solid #634a7b; border-radius: 13px; background: var(--field); cursor: pointer; transition: border-color .22s ease, background-color .22s ease, box-shadow .22s ease; }
-.question-option:hover { border-color: #9c79cf; }
-.question-option:focus-within { outline: 2px solid #8959e1; outline-offset: 2px; }
-.question-option:has(input:checked) { border-color: #d6afff; background: #472e63; box-shadow: inset 0 0 0 1px #d6afff; color: #fff; }
-.question-option input { flex: 0 0 auto; margin: 0; width: 19px; height: 19px; accent-color: #c89afb; }
-.question-option span { overflow-wrap: anywhere; }
-.question-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 6px; }
-.question-actions .button { min-height: 46px; }
-.runner-body > p { color: var(--muted); max-width: 64ch; }
-.report-form { display: grid; gap: 10px; margin-top: 17px; max-width: 430px; }
-.report-form label { display: grid; gap: 4px; font-weight: 700; }
-.report-form input { min-height: 48px; min-width: 0; padding: 8px 12px; color: var(--ink); border: 1px solid #806793; border-radius: 11px; background: var(--field); }
-.report-form .button { justify-self: start; }
-.report-form p:empty, .step-position:empty { display: none; }
-.method-panel[data-stage="result"] { --panel-tint: #37224f; border-color: #b48bdf; }
-.result-summary {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px;
-  margin-bottom: 12px; padding: 13px 15px; border-left: 3px solid #d9b1ff;
-  background: #251933; color: var(--lilac);
-}
-.result-count { font-size: 1.07rem; font-weight: 700; }
-.result-file { font-size: .86rem; }
-.about { background: #231730bb; border-top: 1px solid var(--line); padding-block: clamp(40px, 6vw, 70px); }
-.about .frame { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 32px; align-items: start; }
-.about h2 { margin: 0; color: var(--lilac); font-size: clamp(1.6rem, 4vw, 2.45rem); line-height: 1.08; letter-spacing: -.05em; }
-.about p { margin: 0; color: var(--muted); max-width: 64ch; }
-footer { background: #231730bb; color: var(--muted); font-size: .88rem; }
-footer .frame { display: flex; justify-content: space-between; align-items: center; gap: 13px; min-height: 68px; border-top: 1px solid var(--line); }
-footer a { display: grid; min-height: 44px; place-items: center; }
-@keyframes rise { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes settle { from { opacity: 0; transform: translate(10px, 14px) scale(.98); } to { opacity: 1; transform: translate(0) scale(1); } }
-.hero-copy { animation: rise .75s var(--ease) both; }
-.hero-art { animation: settle .95s .08s var(--ease) both; }
-.method-runner .runner-body > *, .method-panel:not([data-stage]) { animation: rise .42s var(--ease) both; }
-.question-option { animation: rise .42s var(--ease) both; }
-.question-option:nth-of-type(2) { animation-delay: .035s; }
-.question-option:nth-of-type(3) { animation-delay: .07s; }
-.question-option:nth-of-type(4) { animation-delay: .105s; }
-@supports (animation-timeline: view()) {
-  .tests-heading, .about .frame {
-    animation: rise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 75%;
-  }
-}
-@media (max-width: 760px) {
-  .frame, .tests:has(.method-panel:not([hidden])[data-stage]) { width: calc(100% - 40px); }
-  .hero-grid { min-height: auto; grid-template-columns: minmax(0, 1fr); gap: 30px; padding-block: 44px 48px; }
-  .hero h1 { font-size: clamp(2.75rem, 10.3vw, 4.65rem); letter-spacing: -.065em; }
-  .hero-description { margin-block: 15px 19px; }
-  .hero-art { width: 100%; margin: 0; }
-  .art-window { aspect-ratio: 1.4; }
-  .tests { padding-block: 52px; }
-  .tests-heading, .about .frame { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 12px; }
-  .method-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .method-panel[data-stage] > h3 { margin-bottom: 17px; }
-  .method-runner { gap: 12px; }
-  .question-actions .button { padding-inline: 16px; }
-}
-@media (max-width: 760px) and (max-height: 700px) {
-  .method-runner { gap: 10px; }
-  .question-option { min-height: 51px; }
-}
-@media (max-width: 390px) {
-  .frame, .tests:has(.method-panel:not([hidden])[data-stage]) { width: calc(100% - 30px); }
-  .wordmark { font-size: .91rem; gap: 6px; }
-  .nav nav { gap: 11px; font-size: .78rem; }
-  .nav { gap: 8px; }
-  .method-panel[data-stage] { padding-inline: 16px; }
-}
-@media (max-width: 440px) {
-  .nav nav a[href="#about"] { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  html { scroll-behavior: auto; }
-}
-
-:root { --orange: #ffad63; --orange-hover: #ffc287; --orange-ink: #271326;
-  font-family: "Comfortaa Variable", system-ui, sans-serif; }
-.hero h1 { letter-spacing: -.075em; font-weight: 700; }
-.hero h1 span { color: #dec3ff; }
-.wordmark img { display: block; width: clamp(125px, 14vw, 173px); height: auto; filter: brightness(0) invert(1); }
-.button, .button.hero-button { background: var(--orange); color: var(--orange-ink); }
-.button:hover:not(:disabled), .button.hero-button:hover { background: var(--orange-hover); color: var(--orange-ink); }
-.button:disabled, .button:disabled:hover { background: #39294a; color: #c1adc9; }
-.button.secondary { color: var(--ink); background: transparent; }
-.button.secondary:hover:not(:disabled) { color: var(--ink); background: #392750; }
-.method-tab[aria-selected="true"] { border-color: #efab75; }
-.method-runner progress::-webkit-progress-value { background: var(--orange); }
-.method-runner progress::-moz-progress-bar { background: var(--orange); }
-.result-summary { border-left-color: var(--orange); }
-
-#logo-stage { display:block; position:relative; width:clamp(125px,14vw,173px); height:44px; }
-.logo-poster,.logo-canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
-</style>
+<link rel="stylesheet" href="assets/orbit.css">
 </head>
 <body id="top">
 <header class="site-header">
   <div class="frame nav">
     <a class="wordmark" href="#top" aria-label="Talantiora, на главную"><span id="logo-stage"><img class="logo-poster" src="assets/talantiora-wordmark.webp" alt="" width="900" height="151"><canvas class="logo-canvas" hidden></canvas></span></a>
-    <nav aria-label="Основное меню"><a href="#tests">Опросники</a><a href="cabinet.html">Кабинет</a></nav>
+    <nav aria-label="Основное меню"><a href="#tests">Опросники</a><a href="cabinet.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>Кабинет</a></nav>
   </div>
 </header>
 <main>
@@ -233,23 +23,43 @@ footer a { display: grid; min-height: 44px; place-items: center; }
     <div class="hero-copy">
       <h1 id="main-title">Какие профессии <span>тебе подходят?</span></h1>
       <p class="hero-description">Опросники об интересах, склонностях и личных качествах.</p>
-      <a class="button hero-button" href="#tests">Выбрать опросник <span aria-hidden="true">↓</span></a>
+      <a class="button hero-button" href="#tests">Выбрать опросник <span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></span></a>
     </div>
-    <div class="hero-art" aria-hidden="true"><div class="art-window" id="hero-logo-stage"><img class="logo-poster" src="assets/talantiora-wordmark.webp" alt="" width="900" height="151"><canvas class="logo-canvas" hidden></canvas></div></div>
+    <div class="hero-art" aria-hidden="true"><div class="orbits"></div>
+      <div class="art-window" id="hero-logo-stage"><img class="logo-poster" src="assets/talantiora-wordmark.webp" alt="" width="900" height="151"><canvas class="logo-canvas" hidden></canvas></div></div>
   </div>
 </section>
+<div class="paper">
 <section class="frame tests" id="tests" aria-labelledby="tests-title">
   <div class="tests-heading">
     <h2 class="section-title" id="tests-title">Опросники</h2>
     <p class="section-lead">Выбери тему, с которой хочешь начать.</p>
   </div>
   <div class="method-tabs" role="tablist" aria-label="Выбор методики">
-    <button id="tab-holland" class="method-tab" type="button" role="tab" aria-controls="panel-holland" aria-selected="true" tabindex="0">Голланд</button>
-    <button id="tab-skills" class="method-tab" type="button" role="tab" aria-controls="panel-skills" aria-selected="false" tabindex="-1">Склонности</button>
-    <button id="tab-interests" class="method-tab" type="button" role="tab" aria-controls="panel-interests" aria-selected="false" tabindex="-1">Карта интересов</button>
-    <button id="tab-qualities" class="method-tab" type="button" role="tab" aria-controls="panel-qualities" aria-selected="false" tabindex="-1">Качества личности</button>
+    <button id="tab-holland" class="method-tab" type="button" role="tab" aria-controls="panel-holland" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-45 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(45 12 12)"/></svg>Голланд</button>
+    <button id="tab-skills" class="method-tab" type="button" role="tab" aria-controls="panel-skills" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15 12 20 21 15M3 11 12 16 21 11M3 7 12 2 21 7 12 12Z"/></svg>Склонности</button>
+    <button id="tab-interests" class="method-tab" type="button" role="tab" aria-controls="panel-interests" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-2.8 6.2-6.2 2.8 2.8-6.2Z"/></svg>Карта интересов</button>
+    <button id="tab-qualities" class="method-tab" type="button" role="tab" aria-controls="panel-qualities" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9C7-1 0 7 6 11c-8 3 0 13 6 4 6 9 14-1 6-4 6-4-1-12-6-2Z"/><circle cx="12" cy="12" r="1"/></svg>Качества личности</button>
   </div>
   <section class="method-panel method-holland" id="panel-holland" role="tabpanel" aria-labelledby="tab-holland" tabindex="0">
+    <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="100" cy="100" rx="86" ry="37" transform="rotate(0.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="86" ry="37" transform="rotate(10.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="86" ry="37" transform="rotate(20.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="86" ry="37" transform="rotate(30.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="86" ry="37" transform="rotate(40.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="86" ry="37" transform="rotate(50.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="86" ry="37" transform="rotate(60.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="86" ry="37" transform="rotate(70.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="86" ry="37" transform="rotate(80.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="86" ry="37" transform="rotate(90.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="86" ry="37" transform="rotate(100.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="86" ry="37" transform="rotate(110.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="86" ry="37" transform="rotate(120.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="86" ry="37" transform="rotate(130.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="86" ry="37" transform="rotate(140.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="86" ry="37" transform="rotate(150.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="86" ry="37" transform="rotate(160.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="86" ry="37" transform="rotate(170.0 100 100)"/></svg>
     <p class="method-count">42 вопроса</p>
     <h3>Тест по модели Голланда (Сукамяги А.)</h3>
     <p class="method-description">Выбор профессии, которая больше нравится, в каждой паре.</p>
@@ -257,6 +67,22 @@ footer a { display: grid; min-height: 44px; place-items: center; }
     <div class="method-runner" hidden></div>
   </section>
   <section class="method-panel method-skills" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" hidden>
+    <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="100" cy="55" rx="75" ry="29" transform="rotate(-12.0 100 55)"/>
+        <ellipse cx="100" cy="61" rx="75" ry="29" transform="rotate(-10.4 100 61)"/>
+        <ellipse cx="100" cy="67" rx="75" ry="29" transform="rotate(-8.8 100 67)"/>
+        <ellipse cx="100" cy="73" rx="75" ry="29" transform="rotate(-7.2 100 73)"/>
+        <ellipse cx="100" cy="79" rx="75" ry="29" transform="rotate(-5.6 100 79)"/>
+        <ellipse cx="100" cy="85" rx="75" ry="29" transform="rotate(-4.0 100 85)"/>
+        <ellipse cx="100" cy="91" rx="75" ry="29" transform="rotate(-2.4 100 91)"/>
+        <ellipse cx="100" cy="97" rx="75" ry="29" transform="rotate(-0.8 100 97)"/>
+        <ellipse cx="100" cy="103" rx="75" ry="29" transform="rotate(0.8 100 103)"/>
+        <ellipse cx="100" cy="109" rx="75" ry="29" transform="rotate(2.4 100 109)"/>
+        <ellipse cx="100" cy="115" rx="75" ry="29" transform="rotate(4.0 100 115)"/>
+        <ellipse cx="100" cy="121" rx="75" ry="29" transform="rotate(5.6 100 121)"/>
+        <ellipse cx="100" cy="127" rx="75" ry="29" transform="rotate(7.2 100 127)"/>
+        <ellipse cx="100" cy="133" rx="75" ry="29" transform="rotate(8.8 100 133)"/>
+        <ellipse cx="100" cy="139" rx="75" ry="29" transform="rotate(10.4 100 139)"/>
+        <ellipse cx="100" cy="145" rx="75" ry="29" transform="rotate(12.0 100 145)"/></svg>
     <p class="method-count">24 вопроса</p>
     <h3>Опросник профессиональных склонностей (Резапкина Г. В.)</h3>
     <p class="method-description">Какие виды деятельности тебя привлекают.</p>
@@ -264,6 +90,23 @@ footer a { display: grid; min-height: 44px; place-items: center; }
     <div class="method-runner" hidden></div>
   </section>
   <section class="method-panel method-interests" id="panel-interests" role="tabpanel" aria-labelledby="tab-interests" tabindex="0" hidden>
+    <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="100" cy="100" rx="88" ry="7" transform="rotate(35.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="88" ry="12" transform="rotate(35.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="88" ry="17" transform="rotate(35.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="88" ry="22" transform="rotate(35.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="88" ry="27" transform="rotate(35.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="88" ry="32" transform="rotate(35.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="88" ry="37" transform="rotate(35.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="88" ry="42" transform="rotate(35.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="88" ry="47" transform="rotate(35.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="88" ry="52" transform="rotate(35.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="88" ry="57" transform="rotate(35.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="88" ry="62" transform="rotate(35.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="88" ry="67" transform="rotate(35.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="88" ry="72" transform="rotate(35.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="88" ry="77" transform="rotate(35.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="88" ry="82" transform="rotate(35.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="88" ry="87" transform="rotate(35.0 100 100)"/></svg>
     <p class="method-count">78 вопросов</p>
     <h3>Карта интересов Голомштока (Голомшток А. Е., Мешковская О. П.)</h3>
     <p class="method-description">Какие занятия из разных областей вызывают у тебя интерес.</p>
@@ -271,6 +114,18 @@ footer a { display: grid; min-height: 44px; place-items: center; }
     <div class="method-runner" hidden></div>
   </section>
   <section class="method-panel method-qualities" id="panel-qualities" role="tabpanel" aria-labelledby="tab-qualities" tabindex="0" hidden>
+    <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="100" cy="100" rx="85" ry="40" transform="rotate(45.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="85" ry="40" transform="rotate(51.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="85" ry="40" transform="rotate(57.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="85" ry="40" transform="rotate(63.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="85" ry="40" transform="rotate(69.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="85" ry="40" transform="rotate(75.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="85" ry="40" transform="rotate(135.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="85" ry="40" transform="rotate(141.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="85" ry="40" transform="rotate(147.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="85" ry="40" transform="rotate(153.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="85" ry="40" transform="rotate(159.0 100 100)"/>
+        <ellipse cx="100" cy="100" rx="85" ry="40" transform="rotate(165.0 100 100)"/></svg>
     <p class="method-count">42 вопроса</p>
     <h3>Семь качеств личности (Грецов А. Г.)</h3>
     <p class="method-description">Как ты описываешь свои привычки и поведение в разных ситуациях.</p>
@@ -278,8 +133,9 @@ footer a { display: grid; min-height: 44px; place-items: center; }
     <div class="method-runner" hidden></div>
   </section>
 </section>
+</div>
 </main>
-<footer><div class="frame"><span>Talantiora</span><a href="#top">К началу страницы</a></div></footer>
+<footer><div class="frame"><span>Talantiora</span><a href="#top">К началу страницы <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div></footer>
 <script id="report-recipient" type="application/json">{"alg":"RSA-OAEP-256","e":"AQAB","ext":true,"key_ops":["encrypt"],"kty":"RSA","n":"tzvCFcOUKJ3QLRpS6Efp9P1YaQqzB7hip7ykS-dPycHfpPsfMD6s4Hb-L39vwXlSIkeXoKYHungxcxZiaYRpVPamWUIdNp5Qg1OybuLvIkTxwytG-9FEop2SomJWyVnGOw1ccy5Xof2meAavafYRfY3DSu9TRcMxXiO_0YLJGij1igmNHKpK8JqeMZVK5H6Dg-koBoTQVNkZA3gK-Tuiguz-pI5OQBF1nx_mfOcazsKa7qxWoHgGzqjFraAV3iBjkIaIPJe60mc2yf_1Crpd3283EbTZu-nBBLthJ7khpzjfK1Ud-KSjM9L64wqMyhxXsFRedB8PNUHmUglRY7vV-9CIEp3Sf0Wr7J4N8pIL3b8Zs9JQ_Ye_9EZU6M1f0CypoVz7-AgYfvJ4Y-g0eRRmKDslw1QoYVGPcxvHQX5azMhPl3oqScELiCLRlys6drCbUWzoeZXIOpvILqKva6wLaoOfRugsq9xWjuOHEC07oInZauy2CsAZ4xQml_m3BBuz"}</script>
 <script id="question-banks" type="application/json">
 {
