@@ -1,0 +1,1658 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Четыре профориентационные методики: интересы, профессиональные склонности и личные качества.">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Проф-Навигатор — профориентация онлайн</title>
+<style>
+:root {
+  color-scheme: dark;
+  --paper: #191121;
+  --ink: #faf4ff;
+  --muted: #d3c4df;
+  --dark: #17101e;
+  --violet: #5628a9;
+  --lilac: #e8dbff;
+  --line: #4a355d;
+  --field: #24182f;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  font-family: "Comic Sans MS", "Comic Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+body { margin: 0; font-size: 16px; line-height: 1.55; }
+button, input { font: inherit; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible, [role="tabpanel"]:focus-visible {
+  outline: 3px solid #8959e1; outline-offset: 4px;
+}
+[hidden] { display: none !important; }
+.frame { width: min(1192px, calc(100% - 96px)); margin-inline: auto; }
+.site-header { position: sticky; z-index: 4; top: 0; background: var(--dark); color: #fff; }
+.nav { min-height: 65px; display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid #ffffff24; }
+.wordmark { display: inline-flex; align-items: center; gap: 9px; font-size: 1.04rem; font-weight: 700; min-height: 44px; white-space: nowrap; }
+.brandmark { display: grid; width: 23px; height: 23px; place-items: center; border: 1.5px solid currentColor; border-radius: 50%; flex: none; }
+.brandmark::before { content: ""; width: 8px; height: 14px; background: currentColor; clip-path: polygon(50% 0,100% 100%,50% 72%,0 100%); transform: rotate(38deg); }
+.nav nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 36px); font-size: .88rem; }
+.nav nav a { display: grid; min-height: 44px; place-items: center; color: #efe7f8; white-space: nowrap; }
+.nav nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: .26em; }
+.hero { background: var(--dark); color: #fefbf9; overflow: clip; }
+.hero-grid { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(32px, 6vw, 104px); min-height: min(640px, 85vh); padding-block: clamp(65px, 9vw, 116px); }
+.hero-copy { position: relative; z-index: 1; }
+.eyebrow { margin: 0 0 17px; color: #cbbad9; font-size: .78rem; font-weight: 700; letter-spacing: .085em; }
+.hero h1 { margin: 0; font-size: clamp(3.35rem, 6.05vw, 6.4rem); line-height: .99; letter-spacing: -.077em; font-weight: 750; }
+.hero h1 span { display: block; color: #d7bcff; }
+.hero-description { max-width: 39ch; margin: 24px 0 27px; color: #e2d7e8; font-size: clamp(1rem, 1.6vw, 1.16rem); }
+.hero-art { position: relative; isolation: isolate; margin: 0 12px 0 0; }
+.hero-art::before { position: absolute; z-index: -1; content: ""; inset: 14px -14px -14px 14px; border: 1px solid #9a72c6; border-radius: 26px; }
+.art-window { aspect-ratio: 1.12; overflow: hidden; border-radius: 26px; background: #21132b; }
+.art-window img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 58% center; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 50px; border: 1px solid transparent; border-radius: 999px; padding: 9px 22px; background: var(--violet); color: #fff; font-weight: 700; text-align: center; cursor: pointer; transition: background-color .22s ease, box-shadow .22s ease, transform .35s var(--ease); }
+.button:hover:not(:disabled) { background: #713cc6; transform: translateY(-2px); }
+.button:active:not(:disabled) { transform: translateY(0); }
+.button:disabled { background: #39294a; color: #c1adc9; cursor: default; }
+.button.secondary { color: var(--ink); background: transparent; border-color: #765a91; }
+.button.secondary:hover:not(:disabled) { color: var(--ink); background: #392750; }
+.button.hero-button { color: var(--dark); background: #e6d4ff; }
+.button.hero-button:hover { background: #fff8f2; }
+.hero-button span { font-family: system-ui, sans-serif; font-size: 1.25em; }
+.tests { position: relative; isolation: isolate; padding-block: clamp(64px, 9vw, 104px); }
+.tests::before {
+  position: absolute; z-index: -1; content: ""; pointer-events: none;
+  inset: -8px 0 auto; height: 390px;
+  background: url("../assets/career-path.webp") right 42% / min(650px, 100%) auto no-repeat;
+  mask-image: radial-gradient(ellipse at 82% 32%, #000, transparent 70%);
+  opacity: .30;
+}
+.tests:has(.method-panel:not([hidden])[data-stage])::before { opacity: .12; }
+.tests-heading { display: grid; grid-template-columns: 1fr minmax(0, 330px); align-items: end; gap: 22px; padding-bottom: 25px; border-bottom: 1px solid var(--line); }
+.section-title { margin: 0; color: var(--lilac); font-size: clamp(2.55rem, 5vw, 5rem); line-height: 1; letter-spacing: -.07em; }
+.section-lead { margin: 0; color: var(--muted); font-size: .98rem; }
+.method-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-block: 18px; }
+.method-tab { min-height: 52px; border: 1px solid #654d7c; border-radius: 11px; padding: 8px 11px; cursor: pointer; background: #261b34; font-weight: 700; color: var(--ink); line-height: 1.17; transition: background-color .24s ease, color .24s ease, border-color .24s ease; }
+.method-tab:hover { background: #3a284d; }
+.method-tab[aria-selected="true"] { border-color: #d9b8ff; color: #251334; background: #e1c8ff; }
+.method-panel {
+  --panel-tint: #30203e;
+  --panel-accent: #dcb4ff;
+  position: relative; isolation: isolate;
+  padding: clamp(25px, 5vw, 56px); background: var(--panel-tint);
+  border: 1px solid #6f527f; border-radius: 23px; min-height: 235px;
+  box-shadow: 0 16px 42px #0e091950;
+}
+.method-panel::after {
+  position: absolute; inset: 9px -8px -9px 8px; z-index: -1;
+  content: ""; pointer-events: none; border: 1px solid #ae83cf77;
+  border-radius: inherit; mask-image: linear-gradient(150deg, transparent 40%, #000 77%);
+}
+.method-skills { --panel-accent: #d3b8ff; }
+.method-interests { --panel-accent: #c6d6fa; }
+.method-qualities { --panel-accent: #eabcf2; }
+.method-panel h3 { margin: 3px 0 9px; max-width: 32ch; font-size: clamp(1.65rem, 3.5vw, 3rem); line-height: 1.1; letter-spacing: -.047em; }
+.method-panel p { margin: 0; }
+.method-count { color: var(--panel-accent); font-weight: 700; font-size: .85rem; }
+.method-description, .method-status p { color: var(--muted); }
+.method-status { margin-top: 17px; }
+.method-status .button { margin-top: 11px; }
+.method-panel[data-stage] { --panel-tint: #281c35; max-width: 910px; margin-inline: auto; padding: clamp(22px, 5vw, 55px); }
+.method-panel[data-stage] > .method-count, .method-panel[data-stage] > .method-description { display: none; }
+.method-panel[data-stage] > h3 { font-size: .93rem; color: var(--muted); font-weight: 700; letter-spacing: 0; max-width: none; margin: 0 0 22px; }
+.tests:has(.method-panel:not([hidden])[data-stage]) .tests-heading { display: none; }
+.tests:has(.method-panel:not([hidden])[data-stage]) { width: min(910px, calc(100% - 96px)); padding-top: 22px; }
+.method-runner { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; container-type: inline-size; }
+.method-runner h4 { margin: 0; color: var(--ink); font-size: clamp(1.55rem, 5cqi, 3.05rem); line-height: 1.12; letter-spacing: -.042em; scroll-margin-top: 83px; }
+.method-runner h4:focus { outline: none; }
+.step-position { font-size: .87rem; font-weight: 700; color: var(--panel-accent); }
+.method-runner progress { order: -1; height: 8px; width: 100%; appearance: none; border: 0; border-radius: 99px; overflow: hidden; background: #4d3961; }
+.method-runner progress::-webkit-progress-bar { background: #4d3961; }
+.method-runner progress::-webkit-progress-value { background: #d2a7ff; border-radius: 99px; transition: width .32s var(--ease); }
+.method-runner progress::-moz-progress-bar { background: #d2a7ff; }
+.question-options { display: grid; gap: 8px; margin: 3px 0 0; padding: 0; min-width: 0; border: 0; }
+.question-options legend { margin-bottom: 8px; color: var(--muted); font-size: .88rem; }
+.question-option { display: flex; align-items: center; gap: 12px; min-height: 57px; padding: 10px 15px; border: 1px solid #634a7b; border-radius: 13px; background: var(--field); cursor: pointer; transition: border-color .22s ease, background-color .22s ease, box-shadow .22s ease; }
+.question-option:hover { border-color: #9c79cf; }
+.question-option:focus-within { outline: 2px solid #8959e1; outline-offset: 2px; }
+.question-option:has(input:checked) { border-color: #d6afff; background: #472e63; box-shadow: inset 0 0 0 1px #d6afff; color: #fff; }
+.question-option input { flex: 0 0 auto; margin: 0; width: 19px; height: 19px; accent-color: #c89afb; }
+.question-option span { overflow-wrap: anywhere; }
+.question-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 6px; }
+.question-actions .button { min-height: 46px; }
+.runner-body > p { color: var(--muted); max-width: 64ch; }
+.review-list { margin: 0; padding-left: 28px; max-height: min(50vh, 550px); overflow: auto; overscroll-behavior-y: contain; scroll-padding-block: 8px; }
+.review-list li { padding: 9px 7px 12px 0; border-bottom: 1px solid var(--line); }
+.review-list p { color: var(--muted); }
+.review-list .button { min-height: 44px; padding-inline: 14px; margin-top: 7px; font-size: .86rem; }
+.report-form { display: grid; gap: 10px; margin-top: 17px; max-width: 430px; }
+.report-form label { display: grid; gap: 4px; font-weight: 700; }
+.report-form input { min-height: 48px; min-width: 0; padding: 8px 12px; color: var(--ink); border: 1px solid #806793; border-radius: 11px; background: var(--field); }
+.report-form .button { justify-self: start; }
+.report-form p:empty, .step-position:empty { display: none; }
+.method-panel[data-stage="result"] { --panel-tint: #37224f; border-color: #b48bdf; }
+.result-summary {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px;
+  margin-bottom: 12px; padding: 13px 15px; border-left: 3px solid #d9b1ff;
+  background: #251933; color: var(--lilac);
+}
+.result-count { font-size: 1.07rem; font-weight: 700; }
+.result-file { font-size: .86rem; }
+.about { background: #231730; border-top: 1px solid var(--line); padding-block: clamp(40px, 6vw, 70px); }
+.about .frame { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 32px; align-items: start; }
+.about h2 { margin: 0; color: var(--lilac); font-size: clamp(1.6rem, 4vw, 2.45rem); line-height: 1.08; letter-spacing: -.05em; }
+.about p { margin: 0; color: var(--muted); max-width: 64ch; }
+footer { background: #231730; color: var(--muted); font-size: .88rem; }
+footer .frame { display: flex; justify-content: space-between; align-items: center; gap: 13px; min-height: 68px; border-top: 1px solid var(--line); }
+footer a { display: grid; min-height: 44px; place-items: center; }
+@keyframes rise { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes settle { from { opacity: 0; transform: translate(10px, 14px) scale(.98); } to { opacity: 1; transform: translate(0) scale(1); } }
+.hero-copy { animation: rise .75s var(--ease) both; }
+.hero-art { animation: settle .95s .08s var(--ease) both; }
+.method-runner .runner-body > *, .method-panel:not([data-stage]) { animation: rise .42s var(--ease) both; }
+.question-option { animation: rise .42s var(--ease) both; }
+.question-option:nth-of-type(2) { animation-delay: .035s; }
+.question-option:nth-of-type(3) { animation-delay: .07s; }
+.question-option:nth-of-type(4) { animation-delay: .105s; }
+@supports (animation-timeline: view()) {
+  .tests-heading, .about .frame {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 75%;
+  }
+}
+@media (max-width: 760px) {
+  .frame, .tests:has(.method-panel:not([hidden])[data-stage]) { width: calc(100% - 40px); }
+  .hero-grid { min-height: auto; grid-template-columns: minmax(0, 1fr); gap: 30px; padding-block: 44px 48px; }
+  .hero h1 { font-size: clamp(2.75rem, 10.3vw, 4.65rem); letter-spacing: -.065em; }
+  .hero-description { margin-block: 15px 19px; }
+  .hero-art { width: min(100% - 8px, 510px); margin: 0 8px 0 0; }
+  .hero-art::before { inset: 8px -8px -8px 8px; border-radius: 17px; }
+  .art-window { border-radius: 17px; aspect-ratio: 1.65; }
+  .tests { padding-block: 52px; }
+  .tests-heading, .about .frame { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 12px; }
+  .method-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .method-panel[data-stage] > h3 { margin-bottom: 17px; }
+  .method-runner { gap: 12px; }
+  .question-actions .button { padding-inline: 16px; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .method-runner { gap: 10px; }
+  .question-option { min-height: 51px; }
+}
+@media (max-width: 390px) {
+  .frame, .tests:has(.method-panel:not([hidden])[data-stage]) { width: calc(100% - 30px); }
+  .wordmark { font-size: .91rem; gap: 6px; }
+  .nav nav { gap: 11px; font-size: .78rem; }
+  .nav { gap: 8px; }
+  .method-panel[data-stage] { padding-inline: 16px; }
+}
+@media (max-width: 440px) {
+  .nav nav a[href="#about"] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body id="top">
+<header class="site-header">
+  <div class="frame nav">
+    <a class="wordmark" href="#top"><span class="brandmark" aria-hidden="true"></span>Проф-Навигатор</a>
+    <nav aria-label="Основное меню"><a href="#tests">Опросники</a><a href="#about">Что дальше</a></nav>
+  </div>
+</header>
+<main>
+<section class="hero" aria-labelledby="main-title">
+  <div class="frame hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">ПРОФОРИЕНТАЦИЯ ДЛЯ 14–17 ЛЕТ</p>
+      <h1 id="main-title">Какие профессии <span>тебе подходят?</span></h1>
+      <p class="hero-description">Пройди опросник об интересах, склонностях или личных качествах. Ксения Геннадьевна разберёт ответы и поможет выбрать направления для знакомства.</p>
+      <a class="button hero-button" href="#tests">Выбрать опросник <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="art-window"><img src="../assets/career-path.webp" alt="" width="1200" height="800" fetchpriority="high"></div></div>
+  </div>
+</section>
+<section class="frame tests" id="tests" aria-labelledby="tests-title">
+  <div class="tests-heading">
+    <h2 class="section-title" id="tests-title">Опросники</h2>
+    <p class="section-lead">Выбери тему, с которой хочешь начать.</p>
+  </div>
+  <div class="method-tabs" role="tablist" aria-label="Выбор методики">
+    <button id="tab-holland" class="method-tab" type="button" role="tab" aria-controls="panel-holland" aria-selected="true" tabindex="0">Голланд</button>
+    <button id="tab-skills" class="method-tab" type="button" role="tab" aria-controls="panel-skills" aria-selected="false" tabindex="-1">Склонности</button>
+    <button id="tab-interests" class="method-tab" type="button" role="tab" aria-controls="panel-interests" aria-selected="false" tabindex="-1">Карта интересов</button>
+    <button id="tab-qualities" class="method-tab" type="button" role="tab" aria-controls="panel-qualities" aria-selected="false" tabindex="-1">Качества личности</button>
+  </div>
+  <section class="method-panel method-holland" id="panel-holland" role="tabpanel" aria-labelledby="tab-holland" tabindex="0">
+    <p class="method-count">42 вопроса</p>
+    <h3>Тест по модели Голланда (Сукамяги А.)</h3>
+    <p class="method-description">Выбор профессии, которая больше нравится, в каждой паре.</p>
+    <div class="method-status">Для запуска опросника включи JavaScript в браузере.</div>
+    <div class="method-runner" hidden></div>
+  </section>
+  <section class="method-panel method-skills" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" hidden>
+    <p class="method-count">24 вопроса</p>
+    <h3>Опросник профессиональных склонностей (Резапкина Г. В.)</h3>
+    <p class="method-description">Какие виды деятельности тебя привлекают.</p>
+    <div class="method-status">Для запуска опросника включи JavaScript в браузере.</div>
+    <div class="method-runner" hidden></div>
+  </section>
+  <section class="method-panel method-interests" id="panel-interests" role="tabpanel" aria-labelledby="tab-interests" tabindex="0" hidden>
+    <p class="method-count">78 вопросов</p>
+    <h3>Карта интересов Голомштока (Голомшток А. Е., Мешковская О. П.)</h3>
+    <p class="method-description">Какие занятия из разных областей вызывают у тебя интерес.</p>
+    <div class="method-status">Для запуска опросника включи JavaScript в браузере.</div>
+    <div class="method-runner" hidden></div>
+  </section>
+  <section class="method-panel method-qualities" id="panel-qualities" role="tabpanel" aria-labelledby="tab-qualities" tabindex="0" hidden>
+    <p class="method-count">42 вопроса</p>
+    <h3>Семь качеств личности (Грецов А. Г.)</h3>
+    <p class="method-description">Как ты описываешь свои привычки и поведение в разных ситуациях.</p>
+    <div class="method-status">Для запуска опросника включи JavaScript в браузере.</div>
+    <div class="method-runner" hidden></div>
+  </section>
+</section>
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="frame">
+    <h2 id="about-title">Что будет после опросника</h2>
+    <p>Проверь ответы, скачай зашифрованную анкету и передай её Ксении Геннадьевне. Она посмотрит, какие темы чаще встречаются в твоих ответах, и обсудит с тобой подходящие направления.</p>
+  </div>
+</section>
+</main>
+<footer><div class="frame"><span>Проф-Навигатор</span><a href="#top">К началу страницы</a></div></footer>
+<script id="report-recipient" type="application/json">{"alg":"RSA-OAEP-256","e":"AQAB","ext":true,"key_ops":["encrypt"],"kty":"RSA","n":"tzvCFcOUKJ3QLRpS6Efp9P1YaQqzB7hip7ykS-dPycHfpPsfMD6s4Hb-L39vwXlSIkeXoKYHungxcxZiaYRpVPamWUIdNp5Qg1OybuLvIkTxwytG-9FEop2SomJWyVnGOw1ccy5Xof2meAavafYRfY3DSu9TRcMxXiO_0YLJGij1igmNHKpK8JqeMZVK5H6Dg-koBoTQVNkZA3gK-Tuiguz-pI5OQBF1nx_mfOcazsKa7qxWoHgGzqjFraAV3iBjkIaIPJe60mc2yf_1Crpd3283EbTZu-nBBLthJ7khpzjfK1Ud-KSjM9L64wqMyhxXsFRedB8PNUHmUglRY7vV-9CIEp3Sf0Wr7J4N8pIL3b8Zs9JQ_Ye_9EZU6M1f0CypoVz7-AgYfvJ4Y-g0eRRmKDslw1QoYVGPcxvHQX5azMhPl3oqScELiCLRlys6drCbUWzoeZXIOpvILqKva6wLaoOfRugsq9xWjuOHEC07oInZauy2CsAZ4xQml_m3BBuz"}</script>
+<script id="question-banks" type="application/json">
+{
+  "holland": {
+    "instructions": "В каждой паре выбери профессию, которая тебе больше нравится.",
+    "questions": [
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Инженер-технолог",
+          "Инженер-конструктор"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Вязальщик",
+          "Санитарный врач"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Повар",
+          "Наборщик текстов"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Фотограф",
+          "Управляющий магазином"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Чертежник",
+          "Дизайнер"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Философ",
+          "Психиатр"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Ученый-химик",
+          "Бухгалтер"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Редактор научного журнала",
+          "Адвокат"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Лингвист",
+          "Переводчик художественной литературы"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Врач-психиатр",
+          "Статистик"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Завуч",
+          "Председатель профсоюзного комитета"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Спортивный врач",
+          "Фельетонист"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Нотариус",
+          "Снабженец"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Оператор ПК",
+          "Карикатурист"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Политический деятель",
+          "Писатель"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Садовник",
+          "Метеоролог"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Водитель троллейбуса",
+          "Медсестра"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Инженер-электронщик",
+          "Секретарь"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Маляр",
+          "Художник по металлу"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Биолог",
+          "Глазной врач"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Телеоператор",
+          "Режиссер"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Гидролог",
+          "Ревизор"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Зоолог",
+          "Главный зоотехник"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Математик",
+          "Архитектор"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Работник инспекции по делам несовершеннолетних",
+          "Счетовод"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Учитель",
+          "Командир военной части"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Воспитатель",
+          "Художник по керамике"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Экономист",
+          "Заведующий отделом"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Корректор",
+          "Критик"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Завхоз",
+          "Дирижер"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Радиооператор",
+          "Специалист по ядерной физике"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Наладчик",
+          "Монтажник"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Агроном-семеновод",
+          "Директор агрокомплекса"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Закройщик-модельер",
+          "Декоратор"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Археолог",
+          "Эксперт"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Работник музея",
+          "Консультант"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Ученый",
+          "Судья"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Логопед",
+          "Стенографист"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Врач",
+          "Дипломат"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Главный бухгалтер",
+          "Директор"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Поэт",
+          "Психолог"
+        ]
+      },
+      {
+        "text": "Какая профессия тебе больше нравится?",
+        "options": [
+          "Архивариус",
+          "Скульптор"
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "instructions": "В каждом вопросе выбери один вариант ответа.",
+    "questions": [
+      {
+        "text": "Мне хотелось бы в своей профессиональной деятельности",
+        "options": [
+          "общаться с самыми разными людьми;",
+          "снимать фильмы, писать книги, рисовать, выступать на сцене и т. д.",
+          "заниматься расчетами; вести документацию."
+        ]
+      },
+      {
+        "text": "В книге или кинофильме меня больше всего привлекает",
+        "options": [
+          "возможность следить за ходом мыслей автора;",
+          "художественная форма, мастерство писателя или режиссера;",
+          "сюжет, действия героев."
+        ]
+      },
+      {
+        "text": "Меня больше обрадует Нобелевская премия",
+        "options": [
+          "за общественную деятельность;",
+          "в области науки;",
+          "в области искусства."
+        ]
+      },
+      {
+        "text": "Я скорее соглашусь стать",
+        "options": [
+          "главным механиком;",
+          "начальником экспедиции;",
+          "главным бухгалтером."
+        ]
+      },
+      {
+        "text": "Будущее людей определяют",
+        "options": [
+          "взаимопонимание между людьми;",
+          "научные открытия;",
+          "развитие производства."
+        ]
+      },
+      {
+        "text": "Если я стану руководителем, то в первую очередь займусь",
+        "options": [
+          "созданием дружного, сплоченного коллектива;",
+          "разработкой новых технологий обучения;",
+          "работой с документами."
+        ]
+      },
+      {
+        "text": "На технической выставке меня больше привлечет",
+        "options": [
+          "внутреннее устройство экспонатов;",
+          "их практическое применение;",
+          "внешний вид экспонатов (цвет, форма)."
+        ]
+      },
+      {
+        "text": "В людях я ценю, прежде всего",
+        "options": [
+          "дружелюбие и отзывчивость;",
+          "смелость и выносливость;",
+          "обязательность и аккуратность."
+        ]
+      },
+      {
+        "text": "В свободное время мне хотелось бы",
+        "options": [
+          "ставить различные опыты, эксперименты;",
+          "писать стихи, сочинять музыку или рисовать;",
+          "тренироваться."
+        ]
+      },
+      {
+        "text": "В заграничных поездках меня скорее заинтересует",
+        "options": [
+          "возможность знакомства с историей и культурой другой страны;",
+          "экстремальный туризм (альпинизм, виндсерфинг, горные лыжи);",
+          "деловое общение."
+        ]
+      },
+      {
+        "text": "Мне интереснее беседовать о",
+        "options": [
+          "человеческих взаимоотношениях;",
+          "новой научной гипотезе;",
+          "технических характеристиках новой модели машины, компьютера."
+        ]
+      },
+      {
+        "text": "Если бы в моей школе было всего три кружка, я бы выбрал",
+        "options": [
+          "технический;",
+          "музыкальный;",
+          "спортивный."
+        ]
+      },
+      {
+        "text": "В школе следует обратить особое внимание на",
+        "options": [
+          "улучшение взаимопонимания между учителями и учениками;",
+          "поддержание здоровья учащихся, занятия спортом;",
+          "укрепление дисциплины."
+        ]
+      },
+      {
+        "text": "Я с большим удовольствием смотрю",
+        "options": [
+          "научно-популярные фильмы;",
+          "программы о культуре и искусстве;",
+          "спортивные программы."
+        ]
+      },
+      {
+        "text": "Мне хотелось бы работать",
+        "options": [
+          "с детьми или сверстниками;",
+          "с машинами, механизмами;",
+          "с объектами природы."
+        ]
+      },
+      {
+        "text": "Школа в первую очередь должна",
+        "options": [
+          "учить общению с другими людьми;",
+          "давать знания;",
+          "обучать навыкам работы."
+        ]
+      },
+      {
+        "text": "Главное в жизни",
+        "options": [
+          "иметь возможность заниматься творчеством;",
+          "вести здоровый образ жизни;",
+          "тщательно планировать свои дела."
+        ]
+      },
+      {
+        "text": "Государство должно в первую очередь заботиться о",
+        "options": [
+          "защите интересов и прав граждан;",
+          "достижениях в области науки и техники;",
+          "материальном благополучии граждан."
+        ]
+      },
+      {
+        "text": "Мне больше всего нравятся уроки",
+        "options": [
+          "труда;",
+          "физкультуры;",
+          "математики."
+        ]
+      },
+      {
+        "text": "Мне интереснее было бы",
+        "options": [
+          "заниматься сбытом товаров;",
+          "изготавливать изделия;",
+          "планировать производство товаров."
+        ]
+      },
+      {
+        "text": "Я предпочитаю читать статьи о",
+        "options": [
+          "выдающихся ученых и их открытиях;",
+          "интересных изобретениях;",
+          "жизни и творчестве писателей, художников, музыкантов."
+        ]
+      },
+      {
+        "text": "В свободное время я люблю",
+        "options": [
+          "читать, думать, рассуждать;",
+          "что-нибудь мастерить, шить, ухаживать за животными, растениями;",
+          "ходить на выставки, концерты, в музеи."
+        ]
+      },
+      {
+        "text": "Больший интерес у меня вызовет сообщение о",
+        "options": [
+          "научном открытии;",
+          "художественной выставке;",
+          "экономической ситуации."
+        ]
+      },
+      {
+        "text": "Я предпочту работать",
+        "options": [
+          "в помещении, где много людей;",
+          "в необычных условиях;",
+          "в обычном кабинете."
+        ]
+      }
+    ]
+  },
+  "interests": {
+    "instructions": "Оцените, насколько вам нравится каждое из перечисленных занятий.",
+    "options": [
+      "(++) Очень нравится",
+      "(+) Нравится",
+      "(0) Не знаю",
+      "(−) Не люблю"
+    ],
+    "questions": [
+      {
+        "text": "Уроки по физике или математике."
+      },
+      {
+        "text": "Уроки по химии."
+      },
+      {
+        "text": "Знакомиться с устройством бытовых электро-, радиоприборов."
+      },
+      {
+        "text": "Читать о различных странах, их экономике, государственном устройстве."
+      },
+      {
+        "text": "Читать о достижениях техники (например, «Техника – молодежи», «Юный техник» и т. п.)."
+      },
+      {
+        "text": "Читать классиков мировой литературы."
+      },
+      {
+        "text": "Читать книги о растениях и животных."
+      },
+      {
+        "text": "Читать книги о работе учителя, воспитателя, пионервожатого."
+      },
+      {
+        "text": "Уроки истории и обществоведения."
+      },
+      {
+        "text": "Знакомиться с новыми достижениями в области медицины."
+      },
+      {
+        "text": "Заботиться об эстетическом виде помещения, в котором вы учитесь, живете, работаете."
+      },
+      {
+        "text": "Посещать театры, музеи, художественные выставки."
+      },
+      {
+        "text": "Читать книги по военной тематике."
+      },
+      {
+        "text": "Читать научно-популярную литературу о физических или математических открытиях."
+      },
+      {
+        "text": "Узнавать о новых достижениях в области химии (из журналов, радио- и телепередач)."
+      },
+      {
+        "text": "Читать статьи в научно-популярных журналах о достижениях в области радиотехники."
+      },
+      {
+        "text": "Узнавать об исследовании новых месторождений полезных ископаемых."
+      },
+      {
+        "text": "Знакомиться с новыми достижениями современной техники (слушать и смотреть специальные радио- и телепередачи, посещать технические выставки и т. п.)."
+      },
+      {
+        "text": "Читать литературно-критические статьи."
+      },
+      {
+        "text": "Изучать биологию и ботанику."
+      },
+      {
+        "text": "Давать объяснения товарищам, как решать трудную задачу, правильно написать предложение и др."
+      },
+      {
+        "text": "Обсуждать текущие события."
+      },
+      {
+        "text": "Изучать анатомию."
+      },
+      {
+        "text": "Составлять и вести картотеки."
+      },
+      {
+        "text": "Слушать оперную и симфоническую музыку."
+      },
+      {
+        "text": "Знакомиться с военной техникой."
+      },
+      {
+        "text": "Делать опыты по физике."
+      },
+      {
+        "text": "Делать опыты по химии, следить за ходом химических реакций."
+      },
+      {
+        "text": "Ремонтировать бытовые электро-, радиоприборы."
+      },
+      {
+        "text": "Собирать коллекции минералов."
+      },
+      {
+        "text": "Собирать и ремонтировать различные механизмы: велосипед, швейную машину, часы и т. п."
+      },
+      {
+        "text": "Пробовать писать рассказы, стихи."
+      },
+      {
+        "text": "Ухаживать за растениями (животными), наблюдать за их ростом и развитием."
+      },
+      {
+        "text": "Проводить время с маленькими детьми (читать им книги или что-либо рассказывать, помогать им в чем-либо)."
+      },
+      {
+        "text": "Организовывать общественные мероприятия в школе."
+      },
+      {
+        "text": "Делать перевязки, оказывать первую помощь при ушибах и т. д."
+      },
+      {
+        "text": "Организовывать питание во время походов."
+      },
+      {
+        "text": "Декламировать, петь в хоре, выступать на сцене."
+      },
+      {
+        "text": "Участвовать в военных играх и походах."
+      },
+      {
+        "text": "Заниматься в математическом или физическом кружке."
+      },
+      {
+        "text": "Готовить растворы, взвешивать реактивы."
+      },
+      {
+        "text": "Конструировать радиоприемники и электроприборы."
+      },
+      {
+        "text": "Участвовать в географических и геологических экспедициях."
+      },
+      {
+        "text": "Делать модели самолетов, планеров, кораблей."
+      },
+      {
+        "text": "Изучать иностранный язык."
+      },
+      {
+        "text": "Наблюдать за живой природой и вести систематические записи своих наблюдений."
+      },
+      {
+        "text": "Выполнять работу пионервожатого."
+      },
+      {
+        "text": "Выступать в классе с сообщениями о международном положении."
+      },
+      {
+        "text": "Наблюдать за больными, оказывать им помощь."
+      },
+      {
+        "text": "Помочь покупателю приобрести в магазине одежду, которая лучше всего ему подходит."
+      },
+      {
+        "text": "Играть на музыкальных инструментах, или чертить, или рисовать, или резать по дереву."
+      },
+      {
+        "text": "Заниматься в спортивной секции стрельбы."
+      },
+      {
+        "text": "Участвовать в физических или математических олимпиадах."
+      },
+      {
+        "text": "Решать сложные задачи по химии."
+      },
+      {
+        "text": "Пользоваться точными измерительными приборами и производить расчеты по измерениям."
+      },
+      {
+        "text": "Составлять геологические и географические карты."
+      },
+      {
+        "text": "Разбираться в технических чертежах и схемах."
+      },
+      {
+        "text": "Проводить опытническую работу с целью выращивания новых сельскохозяйственных культур."
+      },
+      {
+        "text": "Готовить доклады и лекции и выступать с ними."
+      },
+      {
+        "text": "Изучать происхождение слов и выражений."
+      },
+      {
+        "text": "Изучать политический строй и социальные изменения в различных странах."
+      },
+      {
+        "text": "Изучать функции человеческого организма и причины возникновения болезней."
+      },
+      {
+        "text": "Оказывать людям различные бытовые услуги."
+      },
+      {
+        "text": "Интересоваться теорией и историей развития искусства."
+      },
+      {
+        "text": "Интересоваться историей крупных сражений и судьбой выдающихся полководцев."
+      },
+      {
+        "text": "Выполнять работы, требующие математических правил и формул."
+      },
+      {
+        "text": "Выполнять задания с применением знаний химии."
+      },
+      {
+        "text": "Разбираться в сложных радиосхемах."
+      },
+      {
+        "text": "Совершать длительные и трудные походы, во время которых приходится напряженно работать по заданной программе."
+      },
+      {
+        "text": "Выполнять сложные чертежи, проектировать."
+      },
+      {
+        "text": "Работать со словарями, литературными источниками, библиографическими справочниками."
+      },
+      {
+        "text": "Выполнять задания, требующие ухода за растениями, животными, сельскохозяйственными машинами и орудиями."
+      },
+      {
+        "text": "Обучать и воспитывать детей."
+      },
+      {
+        "text": "Организовывать проведение массовых мероприятий в школе."
+      },
+      {
+        "text": "Проявлять заботу о здоровье близких."
+      },
+      {
+        "text": "Постоянно общаться с многими людьми."
+      },
+      {
+        "text": "Переживать эстетическое наслаждение, вызываемое музыкой, живописью, театром."
+      },
+      {
+        "text": "Жить по установленному режиму, строго выполняя распорядок дня."
+      }
+    ]
+  },
+  "qualities": {
+    "instructions": "Выбери один вариант ответа для каждого вопроса.",
+    "questions": [
+      {
+        "text": "Я вполне мог бы жить в одиночестве, далеко от людей",
+        "options": [
+          "Да",
+          "Иногда",
+          "Нет"
+        ]
+      },
+      {
+        "text": "Если я лег спать, то...",
+        "options": [
+          "Засыпаю быстро",
+          "Когда как",
+          "Засыпаю с трудом"
+        ]
+      },
+      {
+        "text": "Если бы я вел машину по дороге, где много других автомобилей, то я предпочел бы...",
+        "options": [
+          "Чтобы меня обгонял тот, кто хочет",
+          "Не знаю",
+          "Обгонять все идущие впереди машины"
+        ]
+      },
+      {
+        "text": "Находясь в компании, я предоставляю другим возможность шутить и рассказывать всякие истории",
+        "options": [
+          "Да",
+          "Иногда",
+          "Нет, лучше сам расскажу"
+        ]
+      },
+      {
+        "text": "Большинство людей, с которыми я общаюсь, несомненно, рады меня видеть",
+        "options": [
+          "Да",
+          "Иногда",
+          "Нет"
+        ]
+      },
+      {
+        "text": "Я часто замечаю, что люди поступают совсем не так, как они потом рассказывают об этом",
+        "options": [
+          "Да",
+          "Иногда",
+          "Нет"
+        ]
+      },
+      {
+        "text": "Если мне нагрубит близкий человек, я могу быстро простить это",
+        "options": [
+          "Верно",
+          "Когда как",
+          "Неверно"
+        ]
+      },
+      {
+        "text": "Я скорее раскрыл бы свои сокровенные мысли...",
+        "options": [
+          "Своим хорошим друзьям",
+          "Не знаю кому",
+          "В личном дневнике"
+        ]
+      },
+      {
+        "text": "Когда это необходимо, у меня всегда хватает энергии",
+        "options": [
+          "Да",
+          "Трудно сказать",
+          "Нет"
+        ]
+      },
+      {
+        "text": "Меня больше раздражают люди...",
+        "options": [
+          "Грубые шутки которых заставляют других покраснеть",
+          "Затрудняюсь ответить",
+          "Которые опаздывают на условленную встречу со мной"
+        ]
+      },
+      {
+        "text": "Мне очень нравится приглашать друзей и развлекать их",
+        "options": [
+          "Верно",
+          "Не знаю",
+          "Неверно"
+        ]
+      },
+      {
+        "text": "Мне очень часто приходится преодолевать смущение",
+        "options": [
+          "Да",
+          "Возможно",
+          "Нет"
+        ]
+      },
+      {
+        "text": "Если знакомый обманывает меня в мелочах, то я скорее предпочту сделать вид, что не заметил этого, а не «разоблачать» его",
+        "options": [
+          "Да",
+          "Иногда",
+          "Нет"
+        ]
+      },
+      {
+        "text": "Мои прошлые поступки и ошибки волнуют меня...",
+        "options": [
+          "Часто",
+          "Время от времени",
+          "Не волнуют"
+        ]
+      },
+      {
+        "text": "Думаю, что мне была бы интереснее работа, связанная с...",
+        "options": [
+          "Техническими устройствами",
+          "Трудно сказать",
+          "Людьми"
+        ]
+      },
+      {
+        "text": "Если что-то отвлекает мое внимание от того, чем я занимаюсь, эта ситуация...",
+        "options": [
+          "Раздражает меня",
+          "Когда как",
+          "Не беспокоит меня"
+        ]
+      },
+      {
+        "text": "Если я стану очень богатым, то позабочусь о том, чтобы...",
+        "options": [
+          "Не вызывать к себе зависти",
+          "Не знаю",
+          "Жить, ни в чем себя не стесняя"
+        ]
+      },
+      {
+        "text": "Худшее наказание для меня – ...",
+        "options": [
+          "Тяжелая работа",
+          "Не знаю",
+          "Быть в одиночестве"
+        ]
+      },
+      {
+        "text": "Мне говорили, что ребенком я был...",
+        "options": [
+          "Спокойным, любил оставаться один",
+          "Не знаю",
+          "Живым и подвижным, общительным"
+        ]
+      },
+      {
+        "text": "Я думаю, что большинство свидетелей говорят правду, даже если это нелегко для них",
+        "options": [
+          "Да",
+          "Трудно сказать",
+          "Нет"
+        ]
+      },
+      {
+        "text": "Я никогда не чувствую себя настолько несчастным, чтобы хотелось плакать",
+        "options": [
+          "Верно",
+          "Не знаю",
+          "Неверно"
+        ]
+      },
+      {
+        "text": "Я скорее предпочел бы работать...",
+        "options": [
+          "Там, где мне пришлось бы всё время быть среди людей",
+          "Затрудняюсь ответить",
+          "Там, где буду трудиться один в тихой комнате"
+        ]
+      },
+      {
+        "text": "То, что я делаю, у меня не получается...",
+        "options": [
+          "Редко",
+          "Иногда",
+          "Часто"
+        ]
+      },
+      {
+        "text": "В большинстве дел я...",
+        "options": [
+          "Предпочитаю рискнуть",
+          "Не знаю",
+          "Предпочитаю действовать наверняка"
+        ]
+      },
+      {
+        "text": "Вероятно, некоторые люди считают, что я слишком много говорю",
+        "options": [
+          "Скорее, это так",
+          "Не знаю",
+          "Думаю, что нет"
+        ]
+      },
+      {
+        "text": "Я принимаю решения...",
+        "options": [
+          "Быстрее, чем большинство людей",
+          "Когда как",
+          "Медленнее, чем большинство людей"
+        ]
+      },
+      {
+        "text": "Я считаю, что я человек, склонный к сотрудничеству",
+        "options": [
+          "Да",
+          "Нечто среднее",
+          "Нет"
+        ]
+      },
+      {
+        "text": "Если человек не отвечает мне сразу после того, как я что-нибудь сказал ему, я чувствую, что, должно быть, сказал какую-нибудь глупость",
+        "options": [
+          "Верно",
+          "Не знаю",
+          "Неверно"
+        ]
+      },
+      {
+        "text": "Я соглашусь назначить встречу на время, удобное для другого человека, даже если это немного неудобно для меня",
+        "options": [
+          "Да",
+          "Смотря какой это человек",
+          "Нет"
+        ]
+      },
+      {
+        "text": "Непродолжительные приступы тошноты или головокружения без определенной причины у меня...",
+        "options": [
+          "Бывают иногда",
+          "Возможно, и были",
+          "Не были"
+        ]
+      },
+      {
+        "text": "Я предпочту скорее отказаться от своей просьбы, чем доставить лишнее неудобство тому, к кому хочу с ней обратиться",
+        "options": [
+          "Это так",
+          "Вряд ли",
+          "Нет"
+        ]
+      },
+      {
+        "text": "Я живу сегодняшним днем в большей степени, чем большинство других людей",
+        "options": [
+          "Верно",
+          "Трудно сказать",
+          "Неверно"
+        ]
+      },
+      {
+        "text": "Я высказываю свое мнение независимо от того, сколько людей могут его услышать",
+        "options": [
+          "Да",
+          "Иногда",
+          "Нет"
+        ]
+      },
+      {
+        "text": "Иногда мне очень хочется влезть в чужие дела, которые меня не очень-то и касаются",
+        "options": [
+          "Да",
+          "Редко",
+          "Нет"
+        ]
+      },
+      {
+        "text": "Если я вижу, что мой старый друг не хочет со мной общаться, я обычно думаю:",
+        "options": [
+          "«У него плохое настроение»",
+          "«Ну, всякое бывает»",
+          "«Интересно, чем я его обидел?»"
+        ]
+      },
+      {
+        "text": "Бывает, что всё утро я не желаю ни с кем разговаривать",
+        "options": [
+          "Часто",
+          "Иногда",
+          "Никогда"
+        ]
+      },
+      {
+        "text": "Мне бывает скучно",
+        "options": [
+          "Часто",
+          "Время от времени",
+          "Редко"
+        ]
+      },
+      {
+        "text": "Про меня говорят, что мне нравится делать всё своим, оригинальным способом",
+        "options": [
+          "Верно",
+          "Когда как",
+          "Неверно"
+        ]
+      },
+      {
+        "text": "Я считаю, что если хочешь сохранить здоровье, то нужно избегать лишних волнений",
+        "options": [
+          "Да",
+          "Иногда",
+          "Нет"
+        ]
+      },
+      {
+        "text": "Я с осторожностью отношусь к завязыванию дружбы с новыми людьми",
+        "options": [
+          "Да",
+          "Иногда",
+          "Нет"
+        ]
+      },
+      {
+        "text": "Я подозреваю, что люди, которых я считаю своими друзьями, на самом деле могут оказаться отнюдь не друзьями",
+        "options": [
+          "Да, в большинстве случаев",
+          "Иногда",
+          "Редко"
+        ]
+      },
+      {
+        "text": "У меня бывают необоснованные страхи (боязнь неопасных животных, каких-либо мест и т. п.)",
+        "options": [
+          "Да",
+          "Изредка",
+          "Нет"
+        ]
+      }
+    ]
+  }
+}
+</script>
+<script>
+const tabs = Array.from(document.querySelectorAll(".method-tab"));
+function activate(index, moveFocus) {
+  tabs.forEach((tab, i) => {
+    const active = i === index;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
+  });
+  if (moveFocus) tabs[index].focus();
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => activate(index, false));
+  tab.addEventListener("keydown", event => {
+    const targets = {
+      ArrowLeft:(index - 1 + tabs.length) % tabs.length,
+      ArrowRight:(index + 1) % tabs.length,
+      Home:0,
+      End:tabs.length - 1
+    };
+    if (!Object.hasOwn(targets,event.key)) return;
+    event.preventDefault();
+    activate(targets[event.key], true);
+  });
+});
+
+const questionBanks = JSON.parse(document.getElementById("question-banks").textContent);
+const expectedCounts = {holland:42, skills:24, interests:78, qualities:42};
+const nonblank = value => typeof value === "string" && value.trim().length > 0;
+const validOptions = choices => Array.isArray(choices) && choices.length >= 2 &&
+  choices.every(nonblank) && new Set(choices.map(choice => choice.trim())).size === choices.length;
+
+function getBank(id) {
+  const bank = questionBanks[id];
+  if (!Array.isArray(bank?.questions) || bank.questions.length !== expectedCounts[id]) return null;
+  if (!bank.questions.every(question => nonblank(question?.text) && validOptions(question.options ?? bank.options))) return null;
+  return bank;
+}
+
+function make(tag, label, className) {
+  const node = document.createElement(tag);
+  node.textContent = label;
+  if (className) node.className = className;
+  return node;
+}
+
+function action(label, callback, secondary = false) {
+  const node = make("button", label, secondary ? "button secondary" : "button");
+  node.type = "button";
+  node.addEventListener("click", callback);
+  return node;
+}
+
+const reportKind = "prof-navigator-report-v3";
+const encoder = new TextEncoder();
+const publicJwk = JSON.parse(document.getElementById("report-recipient").textContent);
+
+function toBase64(bytes) {
+  let binary = "";
+  for (const byte of new Uint8Array(bytes)) binary += String.fromCharCode(byte);
+  return btoa(binary);
+}
+
+async function encryptReport(report) {
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle) throw Error("Web Crypto unavailable");
+  const recipient = await subtle.importKey("jwk", publicJwk, {name:"RSA-OAEP",hash:"SHA-256"}, false, ["encrypt"]);
+  if (recipient.algorithm.modulusLength < 3072) throw Error("Recipient key is too short");
+  const sessionKey = await subtle.generateKey({name:"AES-GCM",length:256}, true, ["encrypt"]);
+  const rawKey = new Uint8Array(await subtle.exportKey("raw", sessionKey));
+  let wrappedKey;
+  try {
+    wrappedKey = await subtle.encrypt({name:"RSA-OAEP"}, recipient, rawKey);
+  } finally { rawKey.fill(0); }
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const plain = encoder.encode(JSON.stringify(report));
+  try {
+    const data = await subtle.encrypt({name:"AES-GCM",iv,additionalData:encoder.encode(reportKind)}, sessionKey, plain);
+    return JSON.stringify({kind:reportKind,iv:toBase64(iv),key:toBase64(wrappedKey),data:toBase64(data)});
+  } finally { plain.fill(0); }
+}
+
+function downloadReport(envelope, filename) {
+  const url = URL.createObjectURL(new Blob([envelope], {type:"application/octet-stream"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+function mountQuestionnaire(panel, bank) {
+  const runner = panel.querySelector(".method-runner");
+  const intro = panel.querySelector(".method-status");
+  const start = action("Начать опросник", begin);
+  const title = make("h4", "");
+  title.tabIndex = -1;
+  const progress = make("progress", "");
+  progress.max = bank.questions.length;
+  progress.setAttribute("aria-label", "Ответов в опроснике");
+  const positionText = make("p", "", "step-position");
+  const body = make("div", "", "runner-body");
+  const actions = make("div", "", "question-actions");
+  let answers = [];
+  let position = 0;
+  let returnToReview = false;
+  intro.replaceChildren(...(nonblank(bank.instructions) ? [make("p", bank.instructions)] : []), start);
+  runner.append(positionText, title, progress, body, actions);
+
+  function focusStep(element = title, anchor = panel) {
+    element.focus({preventScroll:true});
+    anchor.scrollIntoView?.({block:"start",behavior:"instant"});
+  }
+
+  function updateProgress() {
+    const remaining = answers.filter(value => value === null).length;
+    positionText.textContent = "Вопрос " + (position + 1) + " из " + bank.questions.length + " · Осталось: " + remaining;
+    progress.value = bank.questions.length - remaining;
+    progress.setAttribute("aria-valuetext", "Осталось вопросов: " + remaining);
+  }
+
+  function begin() {
+    answers = Array(bank.questions.length).fill(null);
+    position = 0;
+    returnToReview = false;
+    runner.hidden = false;
+    intro.hidden = true;
+    showQuestion();
+  }
+
+  function showQuestion() {
+    panel.dataset.stage = "question";
+    const question = bank.questions[position];
+    const options = question.options ?? bank.options;
+    title.textContent = question.text;
+    progress.hidden = false;
+    updateProgress();
+    const fieldset = make("fieldset", "", "question-options");
+    fieldset.append(make("legend", "Выбери один вариант"));
+    const next = action(returnToReview ? "К проверке" : position === bank.questions.length - 1 ? "Проверить ответы" : "Дальше", advance);
+    next.disabled = answers[position] === null;
+    options.forEach((text, index) => {
+      const row = make("label", "", "question-option");
+      const radio = make("input", "");
+      radio.type = "radio";
+      radio.name = panel.id + "-answer";
+      radio.checked = answers[position] === index;
+      radio.addEventListener("change", () => {
+        answers[position] = index;
+        next.disabled = false;
+        updateProgress();
+      });
+      row.append(radio, make("span", text));
+      fieldset.append(row);
+    });
+    const back = action("Назад", () => { position -= 1; showQuestion(); }, true);
+    const close = action("Закрыть опросник", reset, true);
+    back.hidden = position === 0 || returnToReview;
+    body.replaceChildren(fieldset);
+    actions.replaceChildren(back, next, close);
+    focusStep();
+  }
+
+  function advance() {
+    if (answers[position] === null) return;
+    if (returnToReview || position === bank.questions.length - 1) {
+      showReview();
+      return;
+    }
+    position += 1;
+    showQuestion();
+  }
+
+  function showReview() {
+    panel.dataset.stage = "review";
+    title.textContent = "Проверь ответы";
+    positionText.textContent = "Отвечено на все вопросы";
+    progress.hidden = true;
+    const list = make("ol", "", "review-list");
+    bank.questions.forEach((question, index) => {
+      const row = make("li", "");
+      const options = question.options ?? bank.options;
+      const change = action("Изменить ответ", () => {
+        position = index;
+        returnToReview = true;
+        showQuestion();
+      }, true);
+      change.setAttribute("aria-label", "Изменить ответ на вопрос " + (index + 1));
+      row.append(make("strong", question.text), make("p", options[answers[index]]), change);
+      list.append(row);
+    });
+    body.replaceChildren(list);
+    actions.replaceChildren(action("Продолжить к скачиванию", showIdentity), action("Закрыть опросник", reset, true));
+    focusStep();
+  }
+
+  function showIdentity() {
+    panel.dataset.stage = "identity";
+    positionText.textContent = "Подготовка анкеты";
+    title.textContent = "Анкета для Ксении Геннадьевны";
+    const note = make("p", "Имя, фамилия и ответы попадут в зашифрованный файл. Сайт обрабатывает их в твоём браузере. Скачай файл и передай его Ксении Геннадьевне.");
+    const form = make("form", "", "report-form");
+    const fields = ["Имя", "Фамилия"].map(label => {
+      const wrapper = make("label", label);
+      const input = document.createElement("input");
+      input.type = "text";
+      input.autocomplete = "off";
+      input.maxLength = 100;
+      input.required = true;
+      input.addEventListener("input", () => input.setCustomValidity(""));
+      wrapper.append(input);
+      form.append(wrapper);
+      return input;
+    });
+    const [first, last] = fields;
+    const status = make("p", "");
+    status.setAttribute("role", "status");
+    const prepare = make("button", "Подготовить зашифрованный файл", "button");
+    prepare.type = "submit";
+    const back = action("К проверке ответов", showReview, true);
+    const close = action("Закрыть опросник", reset, true);
+    form.append(prepare, status);
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (prepare.disabled) return;
+      for (const input of fields) {
+        input.setCustomValidity(input.value.trim() ? "" : "Заполни это поле.");
+        if (!input.reportValidity()) return;
+      }
+      const report = {
+        firstName:first.value.trim(),
+        lastName:last.value.trim(),
+        sections:[{
+          quiz:panel.querySelector("h3").textContent,
+          responses:bank.questions.map((question,index) => ({
+            question:question.text,
+            options:question.options ?? bank.options,
+            selected:answers[index]
+          }))
+        }]
+      };
+      prepare.disabled = back.disabled = close.disabled = true;
+      for (const input of fields) input.readOnly = true;
+      status.textContent = "Шифруем анкету…";
+      try {
+        const envelope = await encryptReport(report);
+        const filename = "prof-navigator-" + crypto.randomUUID() + ".pnreport";
+        first.value = last.value = "";
+        showDownload(envelope, filename);
+      } catch {
+        status.textContent = "Не удалось подготовить файл. Попробуй ещё раз в актуальном браузере через HTTPS.";
+        prepare.disabled = back.disabled = close.disabled = false;
+        for (const input of fields) input.readOnly = false;
+      }
+    });
+    body.replaceChildren(note, form);
+    actions.replaceChildren(back, close);
+    focusStep();
+  }
+
+  function showDownload(envelope, filename) {
+    panel.dataset.stage = "result";
+    positionText.textContent = "Опросник завершён";
+    const completed = answers.length;
+    answers = [];
+    title.textContent = "Зашифрованная анкета готова";
+    const summary = make("div", "", "result-summary");
+    const count = make("p", "Ответов: " + completed + " из " + bank.questions.length, "result-count");
+    const file = make("p", "Защищённая анкета .pnreport", "result-file");
+    summary.append(count, file);
+    body.replaceChildren(
+      summary,
+      make("p", "Скачай анкету и передай её Ксении Геннадьевне. Она откроет файл и подготовит результат по ответам.", "result-note")
+    );
+    actions.replaceChildren(
+      action("Скачать анкету", () => downloadReport(envelope, filename)),
+      action("К описанию опросника", reset, true)
+    );
+    focusStep();
+  }
+
+  function reset() {
+    if (answers.some(value => value !== null) && !window.confirm("Закрыть опросник и очистить ответы?")) return;
+    answers = [];
+    delete panel.dataset.stage;
+    runner.hidden = true;
+    intro.hidden = false;
+    body.replaceChildren();
+    actions.replaceChildren();
+    focusStep(start, start);
+  }
+}
+
+
+for (const id of Object.keys(expectedCounts)) {
+  const bank = getBank(id);
+  if (bank) mountQuestionnaire(document.getElementById("panel-" + id), bank);
+}
+</script>
+</body>
+</html>
