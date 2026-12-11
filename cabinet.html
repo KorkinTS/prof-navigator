@@ -17,7 +17,7 @@ body{font-family:"Comic Sans MS","Comic Sans",cursive,system-ui}button{font-fami
 body{max-width:none;padding:0;background:#191121;color:#faf4ff;font:16px/1.6 Comfortaa,system-ui,sans-serif}
 header{background:#17101e;padding:0 24px}header div{max-width:980px;min-height:65px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #ffffff24}header a{color:#faf4ff;text-decoration:none}header a:hover{text-decoration:underline}header img{width:150px;display:block;filter:brightness(0) invert(1)}
 main{max-width:820px;margin:auto;padding:55px 24px 80px}h1{font-size:clamp(2.4rem,6vw,4rem);color:#e8dbff}h2{font-size:1.35rem;color:#e8dbff}main>p,.message{color:#d3c4df}section{margin-top:20px;padding:clamp(20px,4vw,36px);border:1px solid #6f527f;border-radius:23px;background:#30203e}label{color:#eee4f7}input,select{background:#24182f;color:#faf4ff;border:1px solid #806793}input[type=checkbox]{width:auto;margin:0;accent-color:#ffad63}button{background:#ffad63;color:#271326;font-family:inherit}button:hover:not(:disabled){background:#ffc287}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffad63;outline-offset:3px}.accent{background:#392750;color:#faf4ff}.update-card{display:none}#forget-key{background:transparent;color:#faf4ff;border-color:#806793}#remember-option{align-items:flex-start}a{color:#ffbd80}details summary{color:#e8dbff}#login-status{margin-top:10px}.login-note{font-size:.86rem;color:#d3c4df}
-.score-list{list-style:none;padding:0;display:grid;gap:12px;margin:20px 0}.score-row{display:grid;grid-template-columns:minmax(120px,1fr) minmax(100px,2fr) auto;gap:12px;align-items:center}.score-track{height:20px;background:#1f162b;border-radius:4px;overflow:hidden}.score-fill{height:100%;background:#ffad63}.score-value{min-width:3.5em;text-align:right;font-weight:700}@media(max-width:500px){.score-row{grid-template-columns:1fr auto;gap:5px}.score-track{grid-row:2;grid-column:1 / -1}.score-value{grid-row:1;grid-column:2}}
+.score-list{list-style:none;padding:0;display:grid;gap:12px;margin:20px 0}.score-row{display:grid;grid-template-columns:minmax(120px,1fr) minmax(100px,2fr) auto;gap:12px;align-items:center}.score-track{height:20px;background:#1f162b;border-radius:4px;overflow:hidden}.score-track{position:relative}.score-track::after{content:"";position:absolute;inset:0 auto 0 var(--zero,auto);width:1px;background:#d3c4df}.score-fill{height:100%;background:#ffad63}.score-negative{background:#bd9de6}.score-level{display:block;color:#d3c4df}.score-value{min-width:3.5em;text-align:right;font-weight:700}@media(max-width:500px){.score-row{grid-template-columns:1fr auto;gap:5px}.score-track{grid-row:2;grid-column:1 / -1}.score-value{grid-row:1;grid-column:2}}
 </style>
 </head>
 <body>
@@ -76,6 +76,142 @@ main{max-width:820px;margin:auto;padding:55px 24px 80px}h1{font-size:clamp(2.4re
 <div id="report-sections"></div>
 </section>
 </main>
+<!-- Scoring references: Psytests riasecB (Eliseev), mapQ, g7kl (Gretsov and Azbel),
+     and Rezapkina's published answer grid (psy.1sept.ru/view_article.php?ID=200900204).
+     Fingerprints match ordered question and option text in the published Talantiora forms. -->
+<script id="scoring-keys" type="application/json">{
+  "Карта интересов Голомштока (Голомшток А. Е., Мешковская О. П.)": {
+    "fingerprint": "pd6gafEVVbLdsLKgip45iHfchcSXRhil7+544UE3Xcc=",
+    "labels": [
+      "Физика и математика",
+      "Химия",
+      "Электро- и радиотехника",
+      "Геология и география",
+      "Техника",
+      "Филология и журналистика",
+      "Биология и сельское хозяйство",
+      "Педагогика и воспитание",
+      "История и общественная деятельность",
+      "Медицина",
+      "Сфера обслуживания",
+      "Искусство",
+      "Военное дело"
+    ],
+    "summary": "Самый высокий балл у сфер:",
+    "rules": [
+        [[0,2],[0,1],[0,0],[0,-1]], [[1,2],[1,1],[1,0],[1,-1]], [[2,2],[2,1],[2,0],[2,-1]], [[3,2],[3,1],[3,0],[3,-1]],
+        [[4,2],[4,1],[4,0],[4,-1]], [[5,2],[5,1],[5,0],[5,-1]], [[6,2],[6,1],[6,0],[6,-1]], [[7,2],[7,1],[7,0],[7,-1]],
+        [[8,2],[8,1],[8,0],[8,-1]], [[9,2],[9,1],[9,0],[9,-1]], [[10,2],[10,1],[10,0],[10,-1]], [[11,2],[11,1],[11,0],[11,-1]],
+        [[12,2],[12,1],[12,0],[12,-1]], [[0,2],[0,1],[0,0],[0,-1]], [[1,2],[1,1],[1,0],[1,-1]], [[2,2],[2,1],[2,0],[2,-1]],
+        [[3,2],[3,1],[3,0],[3,-1]], [[4,2],[4,1],[4,0],[4,-1]], [[5,2],[5,1],[5,0],[5,-1]], [[6,2],[6,1],[6,0],[6,-1]],
+        [[7,2],[7,1],[7,0],[7,-1]], [[8,2],[8,1],[8,0],[8,-1]], [[9,2],[9,1],[9,0],[9,-1]], [[10,2],[10,1],[10,0],[10,-1]],
+        [[11,2],[11,1],[11,0],[11,-1]], [[12,2],[12,1],[12,0],[12,-1]], [[0,2],[0,1],[0,0],[0,-1]], [[1,2],[1,1],[1,0],[1,-1]],
+        [[2,2],[2,1],[2,0],[2,-1]], [[3,2],[3,1],[3,0],[3,-1]], [[4,2],[4,1],[4,0],[4,-1]], [[5,2],[5,1],[5,0],[5,-1]],
+        [[6,2],[6,1],[6,0],[6,-1]], [[7,2],[7,1],[7,0],[7,-1]], [[8,2],[8,1],[8,0],[8,-1]], [[9,2],[9,1],[9,0],[9,-1]],
+        [[10,2],[10,1],[10,0],[10,-1]], [[11,2],[11,1],[11,0],[11,-1]], [[12,2],[12,1],[12,0],[12,-1]], [[0,2],[0,1],[0,0],[0,-1]],
+        [[1,2],[1,1],[1,0],[1,-1]], [[2,2],[2,1],[2,0],[2,-1]], [[3,2],[3,1],[3,0],[3,-1]], [[4,2],[4,1],[4,0],[4,-1]],
+        [[5,2],[5,1],[5,0],[5,-1]], [[6,2],[6,1],[6,0],[6,-1]], [[7,2],[7,1],[7,0],[7,-1]], [[8,2],[8,1],[8,0],[8,-1]],
+        [[9,2],[9,1],[9,0],[9,-1]], [[10,2],[10,1],[10,0],[10,-1]], [[11,2],[11,1],[11,0],[11,-1]], [[12,2],[12,1],[12,0],[12,-1]],
+        [[0,2],[0,1],[0,0],[0,-1]], [[1,2],[1,1],[1,0],[1,-1]], [[2,2],[2,1],[2,0],[2,-1]], [[3,2],[3,1],[3,0],[3,-1]],
+        [[4,2],[4,1],[4,0],[4,-1]], [[6,2],[6,1],[6,0],[6,-1]], [[7,2],[7,1],[7,0],[7,-1]], [[5,2],[5,1],[5,0],[5,-1]],
+        [[8,2],[8,1],[8,0],[8,-1]], [[9,2],[9,1],[9,0],[9,-1]], [[10,2],[10,1],[10,0],[10,-1]], [[11,2],[11,1],[11,0],[11,-1]],
+        [[12,2],[12,1],[12,0],[12,-1]], [[0,2],[0,1],[0,0],[0,-1]], [[1,2],[1,1],[1,0],[1,-1]], [[2,2],[2,1],[2,0],[2,-1]],
+        [[3,2],[3,1],[3,0],[3,-1]], [[4,2],[4,1],[4,0],[4,-1]], [[5,2],[5,1],[5,0],[5,-1]], [[6,2],[6,1],[6,0],[6,-1]],
+        [[7,2],[7,1],[7,0],[7,-1]], [[8,2],[8,1],[8,0],[8,-1]], [[9,2],[9,1],[9,0],[9,-1]], [[10,2],[10,1],[10,0],[10,-1]],
+        [[11,2],[11,1],[11,0],[11,-1]], [[12,2],[12,1],[12,0],[12,-1]]
+    ]
+  },
+  "Семь качеств личности (Грецов А. Г.)": {
+    "fingerprint": "jaV+9T5f1Mfm/HHirlrm8b4imjhCYXoyDvEAGgU2SYs=",
+    "labels": [
+      "Замкнутость — общительность",
+      "Эмоциональная неустойчивость — устойчивость",
+      "Склонность к подчинению — доминирование",
+      "Сдержанность — экспрессивность",
+      "Робость — смелость",
+      "Доверчивость — подозрительность",
+      "Уверенность в себе — тревожность"
+    ],
+    "summary": "Баллы от 0 до 4 ближе к первому полюсу, от 5 до 8 — середина шкалы, от 9 до 12 — ближе ко второму.",
+    "bipolar": true,
+    "rules": [
+        [[0,0],[0,1],[0,2]], [[1,2],[1,1],[1,0]], [[2,0],[2,1],[2,2]], [[3,0],[3,1],[3,2]],
+        [[4,2],[4,1],[4,0]], [[5,2],[5,1],[5,0]], [[6,0],[6,1],[6,2]], [[0,2],[0,1],[0,0]],
+        [[1,2],[1,1],[1,0]], [[2,0],[2,1],[2,2]], [[3,2],[3,1],[3,0]], [[4,0],[4,1],[4,2]],
+        [[5,0],[5,1],[5,2]], [[6,2],[6,1],[6,0]], [[0,0],[0,1],[0,2]], [[1,0],[1,1],[1,2]],
+        [[2,2],[2,1],[2,0]], [[3,0],[3,1],[3,2]], [[4,0],[4,1],[4,2]], [[5,0],[5,1],[5,2]],
+        [[6,0],[6,1],[6,2]], [[0,2],[0,1],[0,0]], [[1,2],[1,1],[1,0]], [[2,2],[2,1],[2,0]],
+        [[3,2],[3,1],[3,0]], [[4,2],[4,1],[4,0]], [[5,0],[5,1],[5,2]], [[6,2],[6,1],[6,0]],
+        [[0,2],[0,1],[0,0]], [[1,0],[1,1],[1,2]], [[2,0],[2,1],[2,2]], [[3,2],[3,1],[3,0]],
+        [[4,2],[4,1],[4,0]], [[5,2],[5,1],[5,0]], [[6,0],[6,1],[6,2]], [[0,0],[0,1],[0,2]],
+        [[1,0],[1,1],[1,2]], [[2,2],[2,1],[2,0]], [[3,0],[3,1],[3,2]], [[4,0],[4,1],[4,2]],
+        [[5,2],[5,1],[5,0]], [[6,2],[6,1],[6,0]]
+    ]
+  },
+  "Опросник профессиональных склонностей (Резапкина Г. В.)": {
+    "fingerprint": "0D/UTEyP6ZtOxAA+amZSBCAdhFcC2P8uJJNmMXbXF+0=",
+    "labels": [
+      "Работа с людьми",
+      "Исследовательская деятельность",
+      "Практическая деятельность",
+      "Творческая деятельность",
+      "Экстремальная деятельность",
+      "Планово-экономическая деятельность"
+    ],
+    "summary": "Больше всего баллов набрали направления:",
+    "levels": [
+      [
+        3,
+        "0–3 · склонность не выражена"
+      ],
+      [
+        6,
+        "4–6 · слабая"
+      ],
+      [
+        9,
+        "7–9 · умеренная"
+      ],
+      [
+        12,
+        "10–12 · высокая"
+      ]
+    ],
+    "rules": [
+        [[0,1],[3,1],[5,1]], [[1,1],[3,1],[4,1]], [[0,1],[1,1],[3,1]], [[2,1],[4,1],[5,1]],
+        [[0,1],[1,1],[2,1]], [[0,1],[1,1],[5,1]], [[1,1],[2,1],[3,1]], [[0,1],[4,1],[5,1]],
+        [[1,1],[3,1],[4,1]], [[3,1],[4,1],[5,1]], [[0,1],[1,1],[2,1]], [[2,1],[3,1],[4,1]],
+        [[0,1],[4,1],[5,1]], [[1,1],[3,1],[4,1]], [[0,1],[2,1],[4,1]], [[0,1],[2,1],[5,1]],
+        [[3,1],[4,1],[5,1]], [[0,1],[1,1],[2,1]], [[2,1],[4,1],[5,1]], [[0,1],[2,1],[5,1]],
+        [[1,1],[2,1],[3,1]], [[1,1],[2,1],[3,1]], [[1,1],[3,1],[5,1]], [[0,1],[4,1],[5,1]]
+    ]
+  },
+  "Тест по модели Голланда (Сукамяги А.)": {
+    "fingerprint": "8cFjIj/Jia6jIL5QVrUurWabZxGu2maUUYo09cgICo4=",
+    "labels": [
+      "Реалистичный (R)",
+      "Исследовательский (I)",
+      "Артистичный (A)",
+      "Социальный (S)",
+      "Предприимчивый (E)",
+      "Традиционный (C)"
+    ],
+    "summary": "Самые высокие баллы по типам:",
+    "rules": [
+        [[0,1],[1,1]], [[0,1],[3,1]], [[0,1],[5,1]], [[0,1],[4,1]],
+        [[0,1],[2,1]], [[1,1],[3,1]], [[1,1],[5,1]], [[1,1],[4,1]],
+        [[1,1],[2,1]], [[3,1],[5,1]], [[3,1],[4,1]], [[3,1],[2,1]],
+        [[5,1],[4,1]], [[5,1],[2,1]], [[4,1],[2,1]], [[0,1],[1,1]],
+        [[0,1],[3,1]], [[0,1],[5,1]], [[0,1],[2,1]], [[1,1],[3,1]],
+        [[0,1],[2,1]], [[1,1],[5,1]], [[1,1],[4,1]], [[1,1],[2,1]],
+        [[3,1],[5,1]], [[3,1],[4,1]], [[3,1],[2,1]], [[5,1],[4,1]],
+        [[5,1],[2,1]], [[4,1],[2,1]], [[0,1],[1,1]], [[0,1],[5,1]],
+        [[0,1],[4,1]], [[0,1],[2,1]], [[1,1],[4,1]], [[1,1],[3,1]],
+        [[1,1],[4,1]], [[3,1],[5,1]], [[3,1],[4,1]], [[5,1],[4,1]],
+        [[2,1],[3,1]], [[5,1],[2,1]]
+    ]
+  }
+}</script>
 <script>
 const subtle = globalThis.crypto?.subtle;
 const encoder = new TextEncoder();
@@ -266,7 +402,7 @@ async function decryptReport(privateKey, encrypted) {
     const plain = new Uint8Array(await subtle.decrypt({name:"AES-GCM",iv,additionalData:encoder.encode(encrypted.kind)}, sessionKey, fromBase64(encrypted.data)));
     try {
       const payload = JSON.parse(decoder.decode(plain));
-      if (encrypted.kind === versions[2]) return normalize(payload, describeResponses);
+      if (encrypted.kind === versions[2]) return normalizeResponses(payload);
       return normalize(encrypted.kind === versions[0]
         ? {firstName:payload.firstName,lastName:payload.lastName,sections:[payload]}
         : payload);
@@ -407,6 +543,48 @@ function describeResponses(section) {
   return {quiz:section.quiz,details};
 }
 
+const scoringKeys = JSON.parse(byId("scoring-keys").textContent);
+const scaleList = new Intl.ListFormat("ru");
+
+async function scoreResponses(section, described) {
+  if (!Object.hasOwn(scoringKeys, section.quiz)) return described;
+  const {fingerprint, labels, rules, summary, levels, bipolar} = scoringKeys[section.quiz];
+  const questions = section.responses.map(({question, options}) => [question, options]);
+  const digest = await subtle.digest("SHA-256", encoder.encode(JSON.stringify(questions)));
+  if (toBase64(digest) !== fingerprint) return described;
+
+  const scores = labels.map(label => ({label, total:0, min:0, max:0}));
+  rules.forEach((options, index) => {
+    const [scale, points] = options[section.responses[index].selected];
+    scores[scale].total += points;
+    const available = scores.map((_, scaleIndex) =>
+      options.map(([optionScale, value]) => optionScale === scaleIndex ? value : 0));
+    available.forEach((values, scaleIndex) => {
+      scores[scaleIndex].min += Math.min(...values);
+      scores[scaleIndex].max += Math.max(...values);
+    });
+  });
+  if (levels) {
+    for (const score of scores) {
+      score.level = levels.find(([upper]) => score.total <= upper)?.[1];
+    }
+  }
+  if (bipolar) return {...described, scores, takeaway:summary};
+  const highest = Math.max(...scores.map(score => score.total));
+  const leading = scores.filter(score => score.total === highest);
+  const takeaway = leading.length === scores.length
+    ? "По всем шкалам одинаковый балл."
+    : summary + " " + scaleList.format(leading.map(score => score.label)) + " (" + highest + ").";
+  return {...described, scores, takeaway};
+}
+
+async function normalizeResponses(payload) {
+  const report = normalize(payload, describeResponses);
+  report.sections = await Promise.all(report.sections.map((section, index) =>
+    scoreResponses(payload.sections[index], section)));
+  return report;
+}
+
 function normalize(report, describeSection = describe) {
   if (!isText(report?.firstName) || !isText(report.lastName) || !Array.isArray(report.sections) || !report.sections.length || report.sections.length > 4) throw Error("Unexpected report");
   return {name:report.firstName + " " + report.lastName,sections:report.sections.map(describeSection)};
@@ -419,23 +597,32 @@ function showReport(report) {
   for (const section of report.sections) {
     appendText(target,"h3",section.quiz).className = "accent";
     if (section.scores) {
+      appendText(target,"h4","Анализ результатов");
       appendText(target,"p",section.takeaway);
       const scores = appendText(target,"ul","");
       scores.className = "score-list";
       for (const score of section.scores) {
         const row = appendText(scores,"li","");
         row.className = "score-row";
-        appendText(row,"span",score.label);
+        const label = appendText(row,"span",score.label);
+        if (score.level) appendText(label,"small",score.level).className = "score-level";
         const track = appendText(row,"div","");
         track.className = "score-track";
         track.setAttribute("aria-hidden", "true");
         const fill = appendText(track,"div","");
         fill.className = "score-fill";
-        fill.style.width = (100 * score.total / score.max) + "%";
-        appendText(row,"span",score.total + " / " + score.max).className = "score-value";
+        const minimum = score.min ?? 0;
+        const range = score.max - minimum;
+        const zero = -100 * minimum / range;
+        if (minimum < 0) track.style.setProperty("--zero", zero + "%");
+        fill.style.marginLeft = (zero + 100 * Math.min(0, score.total) / range) + "%";
+        fill.style.width = (100 * Math.abs(score.total) / range) + "%";
+        if (score.total < 0) fill.classList.add("score-negative");
+        const bounds = minimum < 0 ? " (" + minimum + "…+" + score.max + ")" : " / " + score.max;
+        appendText(row,"span",score.total + bounds).className = "score-value";
       }
     } else {
-      appendText(target,"p","Баллы пока не рассчитаны. Для этой версии опросника нужны ключи подсчёта.").className = "message";
+      appendText(target,"p","Для этой версии бланка нет подтверждённого ключа подсчёта.").className = "message";
     }
     const disclosure = appendText(target,"details","");
     appendText(disclosure,"summary","Ответы на вопросы");
