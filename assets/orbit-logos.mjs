@@ -87,5 +87,4 @@ async function showLogo() {
 showLogo().catch(() => { canvas.hidden = true; poster.hidden = false; });
 
 }
-mount(document.querySelector('#logo-stage'),0xbcbcbc);
-mount(document.querySelector('#hero-logo-stage'),0xffad63);
+mount(document.querySelector('#logo-stage'),0x242727);
