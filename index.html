@@ -6,7 +6,7 @@
 <meta name="description" content="Четыре профориентационные методики: интересы, профессиональные склонности и личные качества.">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Talantiora — профориентация онлайн</title>
 <style>
 @font-face {
@@ -42,7 +42,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 85px; }
-body { margin: 0; font-size: 16px; line-height: 1.55; }
+body { margin: 0; font-size: 16px; line-height: 1.55; background: linear-gradient(#191121e8, #191121e8), url('assets/career-path.webp') center / cover fixed; }
 button, input { font: inherit; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible, input:focus-visible, [role="tabpanel"]:focus-visible {
@@ -58,7 +58,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [role="tabpanel"]:fo
 .nav nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 36px); font-size: .88rem; }
 .nav nav a { display: grid; min-height: 44px; place-items: center; color: #efe7f8; white-space: nowrap; }
 .nav nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: .26em; }
-.hero { background: var(--dark); color: #fefbf9; overflow: clip; }
+.hero { background: transparent; color: #fefbf9; overflow: clip; }
 .hero-grid { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(32px, 6vw, 104px); min-height: min(640px, 85vh); padding-block: clamp(65px, 9vw, 116px); }
 .hero-copy { position: relative; z-index: 1; }
 .eyebrow { margin: 0 0 17px; color: #cbbad9; font-size: .78rem; font-weight: 700; letter-spacing: .085em; }
@@ -66,7 +66,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [role="tabpanel"]:fo
 .hero h1 span { display: block; color: #d7bcff; }
 .hero-description { max-width: 39ch; margin: 24px 0 27px; color: #e2d7e8; font-size: clamp(1rem, 1.6vw, 1.16rem); }
 .hero-art { position: relative; isolation: isolate; margin: 0 12px 0 0; }
-.hero-art::before { position: absolute; z-index: -1; content: ""; inset: 14px -14px -14px 14px; border: 1px solid #9a72c6; border-radius: 26px; }
+.hero-art::before { position: absolute; z-index: 1; pointer-events: none; content: ""; inset: 0; border: 1px solid #9a72c6; border-radius: 26px; }
 .art-window { aspect-ratio: 1.12; overflow: hidden; border-radius: 26px; background: #21132b; }
 .art-window img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 58% center; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 50px; border: 1px solid transparent; border-radius: 999px; padding: 9px 22px; background: var(--violet); color: #fff; font-weight: 700; text-align: center; cursor: pointer; transition: background-color .22s ease, box-shadow .22s ease, transform .35s var(--ease); }
@@ -157,11 +157,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, [role="tabpanel"]:fo
 }
 .result-count { font-size: 1.07rem; font-weight: 700; }
 .result-file { font-size: .86rem; }
-.about { background: #231730; border-top: 1px solid var(--line); padding-block: clamp(40px, 6vw, 70px); }
+.about { background: #231730bb; border-top: 1px solid var(--line); padding-block: clamp(40px, 6vw, 70px); }
 .about .frame { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 32px; align-items: start; }
 .about h2 { margin: 0; color: var(--lilac); font-size: clamp(1.6rem, 4vw, 2.45rem); line-height: 1.08; letter-spacing: -.05em; }
 .about p { margin: 0; color: var(--muted); max-width: 64ch; }
-footer { background: #231730; color: var(--muted); font-size: .88rem; }
+footer { background: #231730bb; color: var(--muted); font-size: .88rem; }
 footer .frame { display: flex; justify-content: space-between; align-items: center; gap: 13px; min-height: 68px; border-top: 1px solid var(--line); }
 footer a { display: grid; min-height: 44px; place-items: center; }
 @keyframes rise { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
@@ -186,7 +186,7 @@ footer a { display: grid; min-height: 44px; place-items: center; }
   .hero h1 { font-size: clamp(2.75rem, 10.3vw, 4.65rem); letter-spacing: -.065em; }
   .hero-description { margin-block: 15px 19px; }
   .hero-art { width: min(100% - 8px, 510px); margin: 0 8px 0 0; }
-  .hero-art::before { inset: 8px -8px -8px 8px; border-radius: 17px; }
+  .hero-art::before { inset: 0; border-radius: 17px; }
   .art-window { border-radius: 17px; aspect-ratio: 1.65; }
   .tests { padding-block: 52px; }
   .tests-heading, .about .frame { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 12px; }
@@ -229,12 +229,14 @@ footer a { display: grid; min-height: 44px; place-items: center; }
 .method-runner progress::-moz-progress-bar { background: var(--orange); }
 .result-summary { border-left-color: var(--orange); }
 
+#logo-stage { display:block; position:relative; width:clamp(125px,14vw,173px); height:44px; }
+.logo-poster,.logo-canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
 </style>
 </head>
 <body id="top">
 <header class="site-header">
   <div class="frame nav">
-    <a class="wordmark" href="#top" aria-label="Talantiora, на главную"><img src="assets/talantiora-wordmark.webp" alt="Talantiora" width="900" height="151"></a>
+    <a class="wordmark" href="#top" aria-label="Talantiora, на главную"><span id="logo-stage"><img class="logo-poster" src="assets/talantiora-wordmark.webp" alt="" width="900" height="151"><canvas class="logo-canvas" hidden></canvas></span></a>
     <nav aria-label="Основное меню"><a href="#tests">Опросники</a></nav>
   </div>
 </header>
@@ -1679,5 +1681,6 @@ for (const id of Object.keys(expectedCounts)) {
   if (bank) mountQuestionnaire(document.getElementById("panel-" + id), bank);
 }
 </script>
+<script type="module" src="assets/talantiora-logo.js"></script>
 </body>
 </html>
