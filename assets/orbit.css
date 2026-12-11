@@ -44,7 +44,7 @@ footer a:hover { color: var(--orange) }
 .hero-grid { position: relative; text-align: center; padding-block: clamp(75px,8vw,140px) clamp(85px,9vw,155px) }
 .hero-copy { position: relative; z-index: 1; pointer-events: none }
 .hero-copy > * { pointer-events: auto; width: fit-content; margin-inline: auto }
-.hero h1 { font-size: min(6.7vw,107px); line-height: .99; letter-spacing: -.075em; font-weight: 700 }
+.hero h1 { font-size: min(6.35vw,101px); line-height: .99; letter-spacing: -.052em; font-weight: 700 }
 .hero h1 span { display: block }
 .hero h1 em { font-style: normal; position: relative; white-space: nowrap }
 .hero h1 em::after { content: ""; position: absolute; inset: auto -1% -10%; height: 12%; border-top: .068em solid #2c52eb; border-radius: 60%; transform: rotate(-2deg); z-index: -1 }
@@ -52,9 +52,9 @@ footer a:hover { color: var(--orange) }
 .buddy { width: 23%; position: absolute; top: 50%; transform: translateY(-42%); pointer-events: none }
 .blue { left: -2.7%; rotate: -4deg }
 .red { right: -2.5%; rotate: 4deg }
-.buddy > g[transform] { transform-origin: 150px 140px; animation: sway 4s ease-in-out infinite alternate }
-.red > g[transform] { animation-delay: -3s }
-@keyframes sway { from { rotate: -3deg } to { rotate: 3deg } }
+.buddy { animation: sway 4s ease-in-out infinite alternate }
+.red { animation-delay: -3s }
+@keyframes sway { from { translate: 0 -3px } to { translate: 0 4px } }
 .button,.cabinet button {
   display: inline-flex; align-items: center; justify-content: center;
   gap: 20px; padding: 13px 24px; min-height: 50px;
@@ -231,8 +231,9 @@ input[type=file]::file-selector-button { border: none; padding: 9px 13px; color:
   .method-tab b { font-size: .8rem; width: 30px }
 }
 @media (max-width: 680px) {
+  .frame { width: 90% }
   .hero-grid { padding: 50px 0 42px }
-  .hero h1 { font-size: 10vw }
+  .hero h1 { font-size: 9.6vw }
   .hero-description { margin: 24px auto 0; width: 87%; max-width: 30ch; font-size: 17px }
   .hero-button { margin-top: 45vw; font-size: 1rem }
   .buddy { top: auto; bottom: calc(86px + 3.5vw); width: 37%; transform: none }
