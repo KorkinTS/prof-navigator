@@ -84,7 +84,7 @@ nav a:last-child:hover { background: #ffffff10; border-color: currentColor }
 .hero-art { position: relative; aspect-ratio: 760/600; margin-inline: -5% -9%; isolation: isolate }
 .hero-art::before {
   content: ""; position: absolute; inset: -4% -10%; z-index: -1;
-  background: url(career-path.webp) center / contain no-repeat;
+  background: url(career-path.png) center / contain no-repeat;
   mask-image: radial-gradient(ellipse closest-side,#000 38%, transparent 100%);
   opacity: .63;
 }
